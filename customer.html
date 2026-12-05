@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - प्रिंट पोर्टल</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+      @keyframes popIn {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .animate-pop {
+        animation: popIn 0.5s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 font-sans p-4">
+    <div
+      class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-6 border border-gray-200"
+    >
+      <!-- AI Printer Logo -->
+      <div class="text-center border-b pb-3 mb-4">
+        <div
+          class="w-16 h-16 mx-auto bg-gradient-to-tr from-red-600 to-yellow-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg mb-2"
+        >
+          🖨️⚡
+        </div>
+        <h1 class="text-sm font-black text-red-600 tracking-wide">
+          शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+        </h1>
+        <p class="text-[11px] text-gray-500 font-medium mt-1">
+          ✨ CSC | आपले सरकार सेवा केंद्र | Instant Print Kiosk
+        </p>
+      </div>
+
+      <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-3">
+        <div>
+          <label class="block text-gray-700 text-xs font-bold mb-1"
+            >तुमचे नाव:</label
+          >
+          <input
+            type="text"
+            id="customer_name"
+            class="w-full border rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-red-500"
+            placeholder="पूर्ण नाव टाका"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-xs font-bold mb-1"
+            >📁 फाईल्स निवडा (PDF / Photos):</label
+          >
+          <input
+            type="file"
+            id="files"
+            class="w-full border rounded-lg p-2 text-sm bg-gray-50 cursor-pointer"
+            multiple
+            required
+            onchange="handleFileSelect()"
+          />
+          <div
+            id="fileCountDisplay"
+            class="text-xs text-blue-600 font-bold mt-1"
+          ></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-gray-700 text-xs font-bold mb-1"
+              >प्रिंट प्रकार:</label
+            >
+            <select
+              id="print_type"
+              class="w-full border rounded-lg p-2 text-sm bg-white"
+              onchange="calculateTotal()"
+            >
+              <option value="B/W">Black & White</option>
+              <option value="Color">Full Colour</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-xs font-bold mb-1"
+              >बाजू (Sides):</label
+            >
+            <select
+              id="print_side"
+              class="w-full border rounded-lg p-2 text-sm bg-white"
+              onchange="calculateTotal()"
+            >
+              <option value="Single Side">Single Side</option>
+              <option value="Double Side">Double Side</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-gray-700 text-xs font-bold mb-1"
+              >पेपर साईज:</label
+            >
+            <select
+              id="paper_size"
+              class="w-full border rounded-lg p-2 text-sm bg-white"
+              onchange="calculateTotal()"
+            >
+              <option value="A4">A4 Size</option>
+              <option value="A3">A3 Size</option>
+              <option value="A5">A5 Size</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-xs font-bold mb-1"
+              >कॉपी संख्या:</label
+            >
+            <input
+              type="number"
+              id="copies"
+              class="w-full border rounded-lg p-2 text-sm"
+              value="1"
+              min="1"
+              oninput="calculateTotal()"
+              required
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-xs font-bold mb-1"
+            >एकूण पेजेस:</label
+          >
+          <input
+            type="number"
+            id="total_pages"
+            class="w-full border rounded-lg p-2 text-sm font-bold text-blue-600 bg-blue-50"
+            value="1"
+            min="1"
+            oninput="calculateTotal()"
+            required
+          />
+        </div>
+
+        <div
+          class="grid grid-cols-2 gap-2 bg-red-50 p-3 rounded-xl border border-red-200 text-center"
+        >
+          <div>
+            <span class="text-[10px] text-gray-600 font-bold block"
+              >एकूण बिल:</span
+            >
+            <div
+              id="systemCalcDisplay"
+              class="text-lg font-black text-gray-700 mt-1"
+            >
+              ₹2.00
+            </div>
+          </div>
+          <div>
+            <span class="text-[10px] text-red-600 font-bold block"
+              >तुम्ही देणार असलेली रक्कम:</span
+            >
+            <input
+              type="number"
+              id="editableAmount"
+              class="w-full mt-1 border-2 border-red-500 rounded-lg p-1 text-lg font-black text-red-600 text-center bg-white outline-none"
+              value="2"
+              step="0.5"
+              oninput="updateQRFromCustom()"
+              required
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-xs font-bold mb-1"
+            >पेमेंट पद्धत निवडा:</label
+          >
+          <select
+            id="payment_mode"
+            class="w-full border rounded-lg p-2 text-sm bg-white font-bold text-red-600"
+            onchange="togglePaymentSection()"
+          >
+            <option value="Cash" selected>💵 Pay Cash at Counter (कॅश)</option>
+            <option value="UPI">
+              📱 Pay via GPay / PhonePe / Paytm (Online)
+            </option>
+          </select>
+        </div>
+
+        <!-- UPI QR Section -->
+        <div
+          id="upiSection"
+          class="hidden bg-blue-50 p-3 rounded-xl border border-blue-200 text-center space-y-2"
+        >
+          <p class="text-xs font-bold text-blue-800">
+            स्कॅन करून वा खालील बटणावरून पेमेंट करा:
+          </p>
+          <p class="text-xs font-extrabold text-gray-800">
+            UPI ID: <span class="text-red-600">9325742074@ybl</span>
+          </p>
+          <div id="qrcode" class="flex justify-center my-2"></div>
+          <a
+            id="upiAppRedirect"
+            href="#"
+            class="inline-block bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-bold shadow hover:bg-blue-700"
+            >🚀 Pay via GPay / PhonePe / Paytm</a
+          >
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full bg-red-600 text-white font-bold p-3 rounded-xl hover:bg-red-700 text-sm shadow-lg"
+        >
+          🔒 Pay & Send to Counter
+        </button>
+      </form>
+
+      <!-- 3D Animation Success Box -->
+      <div
+        id="resultBox"
+        class="mt-4 hidden text-center p-6 bg-green-50 border-2 border-green-400 rounded-3xl shadow-2xl animate-pop"
+      >
+        <div class="text-4xl mb-2">🎉</div>
+        <h3 class="text-xl font-extrabold text-green-700">धन्यवाद!</h3>
+        <p class="text-xs text-gray-600 mt-1 font-semibold">
+          आपली प्रिंट थेट मशीनकडे पाठवली आहे.
+        </p>
+        <div
+          class="my-3 bg-white p-3 rounded-xl border border-green-200 inline-block"
+        >
+          <span class="text-xs text-gray-500 block">टोकन नंबर:</span>
+          <div
+            id="tokenDisplay"
+            class="text-3xl font-black text-red-600 tracking-wider"
+          ></div>
+        </div>
+        <button
+          onclick="location.reload()"
+          class="mt-4 bg-gray-800 text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-black shadow"
+        >
+          🔄 नवीन ऑर्डर करा
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // नवीन क्लाउडफ्लेअर लाईव्ह URL इथे सेट केली आहे
+      const API_URL = "https://sig-equipment-plans-friends.trycloudflare.com";
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+      let shopRates = {
+        bw_single: 2.0,
+        bw_double: 3.5,
+        color_single: 10.0,
+        color_double: 18.0,
+      };
+
+      async function fetchShopRates() {
+        try {
+          let res = await fetch(`${API_URL}/get-rates`, {
+            headers: { "Bypass-Tunnel-Reminder": "true" },
+          });
+          let data = await res.json();
+          shopRates = data;
+          calculateTotal();
+        } catch (e) {
+          console.error("Rates fetch error", e);
+        }
+      }
+
+      let qrCodeInstance = null;
+      function generateQR(amount) {
+        document.getElementById("qrcode").innerHTML = "";
+        let upiString = `upi://pay?pa=9325742074@ybl&pn=Shiv%20Xerox%20Digital&am=${amount}&cu=INR`;
+        qrCodeInstance = new QRCode(document.getElementById("qrcode"), {
+          text: upiString,
+          width: 110,
+          height: 110,
+        });
+        document.getElementById("upiAppRedirect").href = upiString;
+      }
+
+      function togglePaymentSection() {
+        let mode = document.getElementById("payment_mode").value;
+        let section = document.getElementById("upiSection");
+        if (mode === "UPI") {
+          section.classList.remove("hidden");
+          generateQR(document.getElementById("editableAmount").value);
+        } else {
+          section.classList.add("hidden");
+        }
+      }
+
+      async function handleFileSelect() {
+        const fileInput = document.getElementById("files");
+        const countDisplay = document.getElementById("fileCountDisplay");
+        if (fileInput.files.length > 0) {
+          let totalPagesSum = 0;
+          for (let i = 0; i < fileInput.files.length; i++) {
+            let file = fileInput.files[i];
+            if (file.type === "application/pdf") {
+              try {
+                let arrayBuffer = await file.arrayBuffer();
+                let pdf = await pdfjsLib.getDocument({ data: arrayBuffer })
+                  .promise;
+                totalPagesSum += pdf.numPages;
+              } catch (err) {
+                totalPagesSum += 1;
+              }
+            } else {
+              totalPagesSum += 1;
+            }
+          }
+          document.getElementById("total_pages").value = totalPagesSum;
+          countDisplay.innerText = `✅ एकूण ${fileInput.files.length} फाईल्स | एकूण पेजेस: ${totalPagesSum}`;
+          calculateTotal();
+        }
+      }
+
+      function calculateTotal() {
+        const type = document.getElementById("print_type").value;
+        const side = document.getElementById("print_side").value;
+        const size = document.getElementById("paper_size").value;
+        const pages =
+          parseInt(document.getElementById("total_pages").value) || 1;
+        const copies = parseInt(document.getElementById("copies").value) || 1;
+
+        let rateKey = "bw_single";
+        if (type === "Color" && side === "Single Side")
+          rateKey = "color_single";
+        else if (type === "Color" && side === "Double Side")
+          rateKey = "color_double";
+        else if (type === "B/W" && side === "Double Side")
+          rateKey = "bw_double";
+
+        let baseRate = shopRates[rateKey] || 2.0;
+        if (size === "A3") baseRate *= 2;
+
+        let total = baseRate * pages * copies;
+        document.getElementById("systemCalcDisplay").innerText = `₹${total}.00`;
+        document.getElementById("editableAmount").value = total;
+
+        if (document.getElementById("payment_mode").value === "UPI") {
+          generateQR(total);
+        }
+      }
+
+      function updateQRFromCustom() {
+        let customAmt = document.getElementById("editableAmount").value;
+        if (document.getElementById("payment_mode").value === "UPI") {
+          generateQR(customAmt);
+        }
+      }
+
+      window.onload = function () {
+        fetchShopRates();
+        generateQR(2);
+      };
+
+      async function submitOrder(event) {
+        event.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.innerText = "प्रोसेस होत आहे...";
+        btn.disabled = true;
+
+        const selectedMode = document.getElementById("payment_mode").value;
+        const formData = new FormData();
+        formData.append(
+          "customer_name",
+          document.getElementById("customer_name").value,
+        );
+        formData.append(
+          "print_type",
+          document.getElementById("print_type").value,
+        );
+        formData.append(
+          "print_side",
+          document.getElementById("print_side").value,
+        );
+
+        const paperSize = document.getElementById("paper_size").value;
+        const totalPages = document.getElementById("total_pages").value;
+        const copies = document.getElementById("copies").value;
+
+        formData.append(
+          "pages_info",
+          `Size: ${paperSize}, Copies: ${copies}, Pages: ${totalPages}`,
+        );
+        formData.append("total_pages", totalPages);
+        formData.append("payment_mode", selectedMode);
+
+        let finalAmount =
+          parseFloat(document.getElementById("editableAmount").value) || 0;
+        formData.append("amount", finalAmount);
+        formData.append(
+          "paid_amount",
+          selectedMode === "UPI" ? finalAmount : 0,
+        );
+
+        const fileInput = document.getElementById("files");
+        for (let i = 0; i < fileInput.files.length; i++) {
+          formData.append("files", fileInput.files[i]);
+        }
+
+        try {
+          let response = await fetch(`${API_URL}/upload-order`, {
+            method: "POST",
+            headers: { "Bypass-Tunnel-Reminder": "true" },
+            body: formData,
+          });
+          let result = await response.json();
+
+          if (result.status === "success") {
+            document.getElementById("orderForm").classList.add("hidden");
+            document.getElementById("resultBox").classList.remove("hidden");
+            document.getElementById("tokenDisplay").innerText = result.token_no;
+          }
+        } catch (err) {
+          alert("एरर आला!");
+          btn.innerText = "🔒 Pay & Send to Counter";
+          btn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>
