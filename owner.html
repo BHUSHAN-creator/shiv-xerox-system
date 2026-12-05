@@ -1,341 +1,673 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="mr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - ओनर डॅशबोर्ड</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-</head>
-<body class="bg-gray-100 font-sans flex flex-col min-h-screen">
-
+  </head>
+  <body class="bg-gray-100 font-sans flex flex-col min-h-screen">
     <!-- Login Screen -->
-    <div id="loginScreen" class="flex items-center justify-center min-h-screen bg-gray-900 absolute inset-0 z-50">
-        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center space-y-4">
-            <h2 class="text-xl font-extrabold text-red-600">🛡️ ओनर / स्टाफ लॉगिन</h2>
-            <p class="text-xs text-gray-500">आपला मोबाईल नंबर प्रविष्ट करा:</p>
-            <input type="text" id="ownerMobile" class="w-full border-2 border-gray-300 rounded-xl p-3 text-sm text-center font-bold tracking-widest outline-none focus:border-red-500" placeholder="9325742074" maxlength="10">
-            <button onclick="ownerLogin()" class="w-full bg-red-600 text-white font-bold p-3 rounded-xl hover:bg-red-700 shadow-lg">डॅशबोर्ड उघडा</button>
-        </div>
+    <div
+      id="loginScreen"
+      class="flex items-center justify-center min-h-screen bg-gray-900 absolute inset-0 z-50"
+    >
+      <div
+        class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center space-y-4"
+      >
+        <h2 class="text-xl font-extrabold text-red-600">
+          🛡️ ओनर / स्टाफ लॉगिन
+        </h2>
+        <p class="text-xs text-gray-500">आपला मोबाईल नंबर प्रविष्ट करा:</p>
+        <input
+          type="text"
+          id="ownerMobile"
+          class="w-full border-2 border-gray-300 rounded-xl p-3 text-sm text-center font-bold tracking-widest outline-none focus:border-red-500"
+          placeholder="9325742074"
+          maxlength="10"
+        />
+        <button
+          onclick="ownerLogin()"
+          class="w-full bg-red-600 text-white font-bold p-3 rounded-xl hover:bg-red-700 shadow-lg"
+        >
+          डॅशबोर्ड उघडा
+        </button>
+      </div>
     </div>
 
     <div id="dashboardScreen" class="hidden flex flex-col min-h-screen">
-        
-        <header class="bg-red-700 text-white shadow-lg">
-            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-red-600 text-xl font-black shadow">🖨️</div>
-                    <div>
-                        <h1 class="text-base font-black tracking-wide uppercase">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h1>
-                        <p class="text-[11px] text-red-200">CSC | आपले सरकार सेवा केंद्र | Live Auto-Sync Dashboard</p>
-                    </div>
-                </div>
-                <div class="text-right">
-                    <span class="text-xs bg-red-800 px-3 py-1 rounded-full font-bold">👤 वापरकर्ता: <span id="loggedMobile"></span></span>
-                    <button onclick="location.reload()" class="ml-2 bg-black text-white px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-gray-800">लॉगआऊट</button>
-                </div>
+      <header class="bg-red-700 text-white shadow-lg">
+        <div
+          class="container mx-auto px-4 py-3 flex justify-between items-center"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-red-600 text-xl font-black shadow"
+            >
+              🖨️
             </div>
-            
-            <nav class="bg-red-900 px-4 py-2.5 text-xs font-bold flex flex-wrap gap-4 text-red-100 border-t border-red-800">
-                <button onclick="switchTab('xerox')" class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition">🖨️ झेरॉक्स व प्रिंट्स</button>
-                <button onclick="switchTab('udhari')" class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition">📒 उधारी (KhataBook)</button>
-                <button onclick="switchTab('ratemaster')" class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition">⚙️ रेट मास्टर (दर बदला)</button>
-                <button onclick="switchTab('shopqr')" class="bg-yellow-500 text-black px-3 py-1.5 rounded-lg hover:bg-yellow-400 transition">📱 दुकान QR कोड</button>
-            </nav>
-        </header>
-
-        <main class="container mx-auto p-4 space-y-4 flex-grow">
-            
-            <!-- 1. Shop QR Code Section -->
-            <div id="tab-shopqr" class="tab-content hidden bg-white p-6 rounded-2xl shadow border border-gray-200 text-center space-y-4 max-w-md mx-auto">
-                <h3 class="text-base font-black text-red-600 uppercase">📱 दुकान लाँच QR कोड (Shop QR Code)</h3>
-                <p class="text-xs text-gray-500">कस्टमर मोबाईलने हा QR कोड स्कॅन करताच थेट प्रिंट पोर्टल उघडेल:</p>
-                
-                <div>
-                    <input type="text" id="shopPortalUrl" class="w-full border-2 border-red-400 rounded-lg p-2 text-xs text-center font-bold bg-yellow-50" value="https://shiv-xerox-system.onrender.com/customer.html" oninput="generateCustomQR()">
-                </div>
-
-                <div class="flex justify-center">
-                    <div id="shopQRCodeBox" class="p-4 bg-white border-4 border-red-600 rounded-2xl shadow-lg"></div>
-                </div>
-                
-                <p class="text-[11px] text-green-700 font-bold">✨ कायमस्वरूपी फिक्स QR कोड! प्रिंट करून दुकानात लावा.</p>
-                <button onclick="window.print()" class="w-full bg-black text-white py-2.5 rounded-xl text-xs font-bold shadow">🖨️ हा QR कोड प्रिंट करा</button>
+            <div>
+              <h1 class="text-base font-black tracking-wide uppercase">
+                शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+              </h1>
+              <p class="text-[11px] text-red-200">
+                CSC | आपले सरकार सेवा केंद्र | Live Auto-Sync Dashboard
+              </p>
             </div>
-
-            <!-- 2. Rate Master Section -->
-            <div id="tab-ratemaster" class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-3">
-                <h3 class="text-sm font-black text-red-600 uppercase tracking-wide">⚙️ रेट मास्टर (दुकानाचे दर बदला)</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                    <div><label class="font-bold">B/W Single (₹):</label><input type="number" id="rate_bw_single" class="w-full border rounded p-1.5 font-bold bg-yellow-50" step="0.5" onchange="updateRate('bw_single', this.value)"></div>
-                    <div><label class="font-bold">B/W Double (₹):</label><input type="number" id="rate_bw_double" class="w-full border rounded p-1.5 font-bold bg-yellow-50" step="0.5" onchange="updateRate('bw_double', this.value)"></div>
-                    <div><label class="font-bold">Color Single (₹):</label><input type="number" id="rate_color_single" class="w-full border rounded p-1.5 font-bold bg-yellow-50" step="0.5" onchange="updateRate('color_single', this.value)"></div>
-                    <div><label class="font-bold">Color Double (₹):</label><input type="number" id="rate_color_double" class="w-full border rounded p-1.5 font-bold bg-yellow-50" step="0.5" onchange="updateRate('color_double', this.value)"></div>
-                </div>
-            </div>
-
-            <!-- 3. Udhari / KhataBook Section -->
-            <div id="tab-udhari" class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4">
-                <div class="flex justify-between items-center border-b pb-2">
-                    <h3 class="text-sm font-black text-red-600 uppercase">📒 उधारी आणि खाताबुक (KhataBook Ledger)</h3>
-                    <button onclick="openAddUdhariModal()" class="bg-red-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-700">➕ नवीन उधारी नोंदवा</button>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full border-collapse text-left text-xs">
-                        <thead>
-                            <tr class="bg-gray-100 border-b">
-                                <th class="p-2.5">ग्राहकाचे नाव</th>
-                                <th class="p-2.5">सेवा / डॉक्युमेंट्स तपशील</th>
-                                <th class="p-2.5">एकूण रक्कम</th>
-                                <th class="p-2.5">जमा केले</th>
-                                <th class="p-2.5">उधारी बाकी</th>
-                                <th class="p-2.5">दिनांक</th>
-                                <th class="p-2.5">कृती</th>
-                            </tr>
-                        </thead>
-                        <tbody id="udhariTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 4. Xerox & Print Orders Section -->
-            <div id="tab-xerox" class="tab-content space-y-4">
-                
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="bg-white p-4 rounded-2xl shadow border-l-4 border-green-600 flex justify-between items-center">
-                        <div><p class="text-xs text-gray-500 font-bold">एकूण कमाई</p><h2 id="boxTotal" class="text-xl font-black text-green-700 mt-1">₹0</h2></div>
-                        <span class="text-2xl">💰</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl shadow border-l-4 border-blue-600 flex justify-between items-center">
-                        <div><p class="text-xs text-gray-500 font-bold">💵 कॅश जमा</p><h2 id="boxCash" class="text-xl font-black text-blue-700 mt-1">₹0</h2></div>
-                        <span class="text-2xl">💵</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl shadow border-l-4 border-purple-600 flex justify-between items-center">
-                        <div><p class="text-xs text-gray-500 font-bold">📱 ऑनलाईन जमा</p><h2 id="boxOnline" class="text-xl font-black text-purple-700 mt-1">₹0</h2></div>
-                        <span class="text-2xl">📱</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl shadow border-l-4 border-red-600 flex justify-between items-center">
-                        <div><p class="text-xs text-gray-500 font-bold">⚠️ एकूण उधारी (Due)</p><h2 id="boxDue" class="text-xl font-black text-red-700 mt-1">₹0</h2></div>
-                        <span class="text-2xl">📒</span>
-                    </div>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl shadow flex flex-wrap justify-between items-center gap-4">
-                    <div class="flex items-center gap-2">
-                        <label class="text-xs font-bold text-gray-700">📅 तारीख फिल्टर:</label>
-                        <input type="date" id="filterDate" class="border rounded-lg p-1.5 text-xs bg-gray-50" onchange="fetchOrders()">
-                        <button onclick="document.getElementById('filterDate').value=''; fetchOrders();" class="bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-bold">सर्व दाखवा</button>
-                    </div>
-                    <div class="flex gap-2">
-                        <a href="https://shiv-xerox-system.onrender.com/download-excel-report" target="_blank" class="bg-green-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-green-700 shadow flex items-center gap-1">📊 रिपोर्ट डाउनलोड (Excel)</a>
-                        <button onclick="deleteSelected()" class="bg-red-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-red-700 shadow">🗑️ निवडलेली हिस्ट्री डिलीट करा (<span id="selectedCount">0</span>)</button>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow overflow-x-auto border border-gray-200">
-                    <table class="w-full border-collapse text-left">
-                        <thead>
-                            <tr class="bg-gray-100 text-gray-700 text-xs border-b">
-                                <th class="p-3"><input type="checkbox" id="selectAll" onclick="toggleSelectAll()" class="w-4 h-4 cursor-pointer"></th>
-                                <th class="p-3">टोकन नं</th>
-                                <th class="p-3">ग्राहकाचे नाव (Click for History)</th>
-                                <th class="p-3">फाईल्स ग्रुप (HD Clear)</th>
-                                <th class="p-3">तपशील</th>
-                                <th class="p-3">रक्कम, जमा & उधारी</th>
-                                <th class="p-3">स्टेटस (Completed / Due / Cancelled)</th>
-                                <th class="p-3">कृती (डिलीट / बिल)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ordersTable" class="text-xs divide-y divide-gray-200"></tbody>
-                    </table>
-                </div>
-            </div>
-        </main>
-
-        <!-- Add Udhari Modal -->
-        <div id="udhariModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
-                <button onclick="closeAddUdhariModal()" class="absolute top-4 right-4 text-gray-500 font-bold text-lg">✕</button>
-                <h3 class="text-base font-black text-red-600 border-b pb-2">नवीन उधारी नोंदवा (KhataBook Entry)</h3>
-                <form onsubmit="submitUdhari(event)" class="space-y-3 text-xs">
-                    <div><label class="font-bold">ग्राहकाचे नाव:</label><input type="text" id="u_name" class="w-full border rounded p-2" placeholder="उदा. शुभम डोमिसिल" required></div>
-                    <div><label class="font-bold">सेवा / डॉक्युमेंट्स तपशील:</label><input type="text" id="u_desc" class="w-full border rounded p-2" placeholder="उदा. Domicile, Income & Xerox" required></div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div><label class="font-bold">एकूण रक्कम (₹):</label><input type="number" id="u_total" class="w-full border rounded p-2" value="300" required></div>
-                        <div><label class="font-bold">जमा केलेले (₹):</label><input type="number" id="u_paid" class="w-full border rounded p-2" value="200" required></div>
-                    </div>
-                    <button type="submit" class="w-full bg-red-600 text-white py-2.5 rounded-xl font-bold">उधारी सेव्ह करा</button>
-                </form>
-            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs bg-red-800 px-3 py-1 rounded-full font-bold"
+              >👤 वापरकर्ता: <span id="loggedMobile"></span
+            ></span>
+            <button
+              onclick="location.reload()"
+              class="ml-2 bg-black text-white px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-gray-800"
+            >
+              लॉगआऊट
+            </button>
+          </div>
         </div>
 
-        <!-- Customer History Modal -->
-        <div id="ledgerModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
-                <button onclick="closeLedger()" class="absolute top-4 right-4 text-gray-500 font-bold text-lg">✕</button>
-                <h3 id="modalCustomerName" class="text-lg font-black text-red-600 border-b pb-2">ग्राहकाची संपूर्ण हिस्ट्री</h3>
-                <div id="modalLedgerContent" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
-            </div>
+        <nav
+          class="bg-red-900 px-4 py-2.5 text-xs font-bold flex flex-wrap gap-4 text-red-100 border-t border-red-800"
+        >
+          <button
+            onclick="switchTab('xerox')"
+            class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition"
+          >
+            🖨️ झेरॉक्स व प्रिंट्स
+          </button>
+          <button
+            onclick="switchTab('udhari')"
+            class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition"
+          >
+            📒 उधारी (KhataBook)
+          </button>
+          <button
+            onclick="switchTab('ratemaster')"
+            class="bg-red-800 px-3 py-1.5 rounded-lg hover:bg-red-600 transition"
+          >
+            ⚙️ रेट मास्टर (दर बदला)
+          </button>
+          <button
+            onclick="switchTab('shopqr')"
+            class="bg-yellow-500 text-black px-3 py-1.5 rounded-lg hover:bg-yellow-400 transition"
+          >
+            📱 दुकान QR कोड
+          </button>
+        </nav>
+      </header>
+
+      <main class="container mx-auto p-4 space-y-4 flex-grow">
+        <!-- 1. Shop QR Code Section -->
+        <div
+          id="tab-shopqr"
+          class="tab-content hidden bg-white p-6 rounded-2xl shadow border border-gray-200 text-center space-y-4 max-w-md mx-auto"
+        >
+          <h3 class="text-base font-black text-red-600 uppercase">
+            📱 दुकान लाँच QR कोड (Shop QR Code)
+          </h3>
+          <p class="text-xs text-gray-500">
+            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच थेट प्रिंट पोर्टल उघडेल:
+          </p>
+
+          <div>
+            <input
+              type="text"
+              id="shopPortalUrl"
+              class="w-full border-2 border-red-400 rounded-lg p-2 text-xs text-center font-bold bg-yellow-50"
+              value="https://shiv-xerox-system.onrender.com/customer.html"
+              oninput="generateCustomQR()"
+            />
+          </div>
+
+          <div class="flex justify-center">
+            <div
+              id="shopQRCodeBox"
+              class="p-4 bg-white border-4 border-red-600 rounded-2xl shadow-lg"
+            ></div>
+          </div>
+
+          <p class="text-[11px] text-green-700 font-bold">
+            ✨ कायमस्वरूपी फिक्स QR कोड! प्रिंट करून दुकानात लावा.
+          </p>
+          <button
+            onclick="window.print()"
+            class="w-full bg-black text-white py-2.5 rounded-xl text-xs font-bold shadow"
+          >
+            🖨️ हा QR कोड प्रिंट करा
+          </button>
         </div>
 
-        <!-- Digital Bill Modal -->
-        <div id="billModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative border-4 border-red-600">
-                <button onclick="closeBill()" class="absolute top-4 right-4 text-gray-500 font-bold text-lg">✕</button>
-                <div class="text-center border-b pb-2">
-                    <h2 class="font-black text-red-600 text-sm uppercase">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h2>
-                    <p class="text-[10px] text-gray-500">CSC | आपले सरकार सेवा केंद्र</p>
-                </div>
-                <div id="billContent" class="text-xs space-y-2"></div>
-                <div class="text-center border-t pt-2">
-                    <p class="text-[10px] font-bold text-gray-600">Authorized Digital Signature</p>
-                    <p class="text-xs font-black text-blue-800 mt-1">🔏 [ शिव डिजिटल स्वाक्षरीित ]</p>
-                </div>
-                <button onclick="window.print()" class="w-full bg-black text-white py-2 rounded-xl text-xs font-bold">🖨️ प्रिंट बिल</button>
+        <!-- 2. Rate Master Section -->
+        <div
+          id="tab-ratemaster"
+          class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-3"
+        >
+          <h3 class="text-sm font-black text-red-600 uppercase tracking-wide">
+            ⚙️ रेट मास्टर (दुकानाचे दर बदला)
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="font-bold">B/W Single (₹):</label
+              ><input
+                type="number"
+                id="rate_bw_single"
+                class="w-full border rounded p-1.5 font-bold bg-yellow-50"
+                step="0.5"
+                onchange="updateRate('bw_single', this.value)"
+              />
             </div>
+            <div>
+              <label class="font-bold">B/W Double (₹):</label
+              ><input
+                type="number"
+                id="rate_bw_double"
+                class="w-full border rounded p-1.5 font-bold bg-yellow-50"
+                step="0.5"
+                onchange="updateRate('bw_double', this.value)"
+              />
+            </div>
+            <div>
+              <label class="font-bold">Color Single (₹):</label
+              ><input
+                type="number"
+                id="rate_color_single"
+                class="w-full border rounded p-1.5 font-bold bg-yellow-50"
+                step="0.5"
+                onchange="updateRate('color_single', this.value)"
+              />
+            </div>
+            <div>
+              <label class="font-bold">Color Double (₹):</label
+              ><input
+                type="number"
+                id="rate_color_double"
+                class="w-full border rounded p-1.5 font-bold bg-yellow-50"
+                step="0.5"
+                onchange="updateRate('color_double', this.value)"
+              />
+            </div>
+          </div>
         </div>
 
-        <footer class="bg-gray-800 text-gray-300 text-center py-3 text-xs border-t border-gray-700 mt-auto">
-            <p>© 2026 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | All rights reserved.</p>
-        </footer>
+        <!-- 3. Udhari / KhataBook Section -->
+        <div
+          id="tab-udhari"
+          class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4"
+        >
+          <div class="flex justify-between items-center border-b pb-2">
+            <h3 class="text-sm font-black text-red-600 uppercase">
+              📒 उधारी आणि खाताबुक (KhataBook Ledger)
+            </h3>
+            <button
+              onclick="openAddUdhariModal()"
+              class="bg-red-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-700"
+            >
+              ➕ नवीन उधारी नोंदवा
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="bg-gray-100 border-b">
+                  <th class="p-2.5">ग्राहकाचे नाव</th>
+                  <th class="p-2.5">सेवा / डॉक्युमेंट्स तपशील</th>
+                  <th class="p-2.5">एकूण रक्कम</th>
+                  <th class="p-2.5">जमा केले</th>
+                  <th class="p-2.5">उधारी बाकी</th>
+                  <th class="p-2.5">दिनांक</th>
+                  <th class="p-2.5">कृती</th>
+                </tr>
+              </thead>
+              <tbody id="udhariTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Xerox & Print Orders Section -->
+        <div id="tab-xerox" class="tab-content space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div
+              class="bg-white p-4 rounded-2xl shadow border-l-4 border-green-600 flex justify-between items-center"
+            >
+              <div>
+                <p class="text-xs text-gray-500 font-bold">एकूण कमाई</p>
+                <h2
+                  id="boxTotal"
+                  class="text-xl font-black text-green-700 mt-1"
+                >
+                  ₹0
+                </h2>
+              </div>
+              <span class="text-2xl">💰</span>
+            </div>
+            <div
+              class="bg-white p-4 rounded-2xl shadow border-l-4 border-blue-600 flex justify-between items-center"
+            >
+              <div>
+                <p class="text-xs text-gray-500 font-bold">💵 कॅश जमा</p>
+                <h2 id="boxCash" class="text-xl font-black text-blue-700 mt-1">
+                  ₹0
+                </h2>
+              </div>
+              <span class="text-2xl">💵</span>
+            </div>
+            <div
+              class="bg-white p-4 rounded-2xl shadow border-l-4 border-purple-600 flex justify-between items-center"
+            >
+              <div>
+                <p class="text-xs text-gray-500 font-bold">📱 ऑनलाईन जमा</p>
+                <h2
+                  id="boxOnline"
+                  class="text-xl font-black text-purple-700 mt-1"
+                >
+                  ₹0
+                </h2>
+              </div>
+              <span class="text-2xl">📱</span>
+            </div>
+            <div
+              class="bg-white p-4 rounded-2xl shadow border-l-4 border-red-600 flex justify-between items-center"
+            >
+              <div>
+                <p class="text-xs text-gray-500 font-bold">
+                  ⚠️ एकूण उधारी (Due)
+                </p>
+                <h2 id="boxDue" class="text-xl font-black text-red-700 mt-1">
+                  ₹0
+                </h2>
+              </div>
+              <span class="text-2xl">📒</span>
+            </div>
+          </div>
+
+          <div
+            class="bg-white p-4 rounded-xl shadow flex flex-wrap justify-between items-center gap-4"
+          >
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-gray-700"
+                >📅 तारीख फिल्टर:</label
+              >
+              <input
+                type="date"
+                id="filterDate"
+                class="border rounded-lg p-1.5 text-xs bg-gray-50"
+                onchange="fetchOrders()"
+              />
+              <button
+                onclick="
+                  document.getElementById('filterDate').value = '';
+                  fetchOrders();
+                "
+                class="bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-bold"
+              >
+                सर्व दाखवा
+              </button>
+            </div>
+            <div class="flex gap-2">
+              <a
+                href="https://shiv-xerox-system.onrender.com/download-excel-report"
+                target="_blank"
+                class="bg-green-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-green-700 shadow flex items-center gap-1"
+                >📊 रिपोर्ट डाउनलोड (Excel)</a
+              >
+              <button
+                onclick="deleteSelected()"
+                class="bg-red-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-red-700 shadow"
+              >
+                🗑️ निवडलेली हिस्ट्री डिलीट करा (<span id="selectedCount">0</span
+                >)
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl shadow overflow-x-auto border border-gray-200"
+          >
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-gray-100 text-gray-700 text-xs border-b">
+                  <th class="p-3">
+                    <input
+                      type="checkbox"
+                      id="selectAll"
+                      onclick="toggleSelectAll()"
+                      class="w-4 h-4 cursor-pointer"
+                    />
+                  </th>
+                  <th class="p-3">टोकन नं</th>
+                  <th class="p-3">ग्राहकाचे नाव (Click for History)</th>
+                  <th class="p-3">फाईल्स ग्रुप (HD Clear)</th>
+                  <th class="p-3">तपशील</th>
+                  <th class="p-3">रक्कम, जमा & उधारी</th>
+                  <th class="p-3">स्टेटस (Completed / Due / Cancelled)</th>
+                  <th class="p-3">कृती (डिलीट / बिल)</th>
+                </tr>
+              </thead>
+              <tbody
+                id="ordersTable"
+                class="text-xs divide-y divide-gray-200"
+              ></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- Add Udhari Modal -->
+      <div
+        id="udhariModal"
+        class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative"
+        >
+          <button
+            onclick="closeAddUdhariModal()"
+            class="absolute top-4 right-4 text-gray-500 font-bold text-lg"
+          >
+            ✕
+          </button>
+          <h3 class="text-base font-black text-red-600 border-b pb-2">
+            नवीन उधारी नोंदवा (KhataBook Entry)
+          </h3>
+          <form onsubmit="submitUdhari(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="font-bold">ग्राहकाचे नाव:</label
+              ><input
+                type="text"
+                id="u_name"
+                class="w-full border rounded p-2"
+                placeholder="उदा. शुभम डोमिसिल"
+                required
+              />
+            </div>
+            <div>
+              <label class="font-bold">सेवा / डॉक्युमेंट्स तपशील:</label
+              ><input
+                type="text"
+                id="u_desc"
+                class="w-full border rounded p-2"
+                placeholder="उदा. Domicile, Income & Xerox"
+                required
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold">एकूण रक्कम (₹):</label
+                ><input
+                  type="number"
+                  id="u_total"
+                  class="w-full border rounded p-2"
+                  value="300"
+                  required
+                />
+              </div>
+              <div>
+                <label class="font-bold">जमा केलेले (₹):</label
+                ><input
+                  type="number"
+                  id="u_paid"
+                  class="w-full border rounded p-2"
+                  value="200"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-red-600 text-white py-2.5 rounded-xl font-bold"
+            >
+              उधारी सेव्ह करा
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Customer History Modal -->
+      <div
+        id="ledgerModal"
+        class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative"
+        >
+          <button
+            onclick="closeLedger()"
+            class="absolute top-4 right-4 text-gray-500 font-bold text-lg"
+          >
+            ✕
+          </button>
+          <h3
+            id="modalCustomerName"
+            class="text-lg font-black text-red-600 border-b pb-2"
+          >
+            ग्राहकाची संपूर्ण हिस्ट्री
+          </h3>
+          <div
+            id="modalLedgerContent"
+            class="space-y-2 max-h-60 overflow-y-auto text-xs"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Digital Bill Modal -->
+      <div
+        id="billModal"
+        class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative border-4 border-red-600"
+        >
+          <button
+            onclick="closeBill()"
+            class="absolute top-4 right-4 text-gray-500 font-bold text-lg"
+          >
+            ✕
+          </button>
+          <div class="text-center border-b pb-2">
+            <h2 class="font-black text-red-600 text-sm uppercase">
+              शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+            </h2>
+            <p class="text-[10px] text-gray-500">
+              CSC | आपले सरकार सेवा केंद्र
+            </p>
+          </div>
+          <div id="billContent" class="text-xs space-y-2"></div>
+          <div class="text-center border-t pt-2">
+            <p class="text-[10px] font-bold text-gray-600">
+              Authorized Digital Signature
+            </p>
+            <p class="text-xs font-black text-blue-800 mt-1">
+              🔏 [ शिव डिजिटल स्वाक्षरीित ]
+            </p>
+          </div>
+          <button
+            onclick="window.print()"
+            class="w-full bg-black text-white py-2 rounded-xl text-xs font-bold"
+          >
+            🖨️ प्रिंट बिल
+          </button>
+        </div>
+      </div>
+
+      <footer
+        class="bg-gray-800 text-gray-300 text-center py-3 text-xs border-t border-gray-700 mt-auto"
+      >
+        <p>
+          © 2026 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | All rights reserved.
+        </p>
+      </footer>
     </div>
 
     <script>
-        const API_URL = "https://shiv-xerox-system.onrender.com";
-        let allOrdersData = [];
-        let allUdhariData = [];
-        
-        // स्मार्ट सिलेक्शन मेमरी (Auto-Refresh दरम्यान सिलेक्शन टिकवून ठेवण्यासाठी)
-        let selectedOrderIds = new Set();
+      const API_URL = "https://shiv-xerox-system.onrender.com";
+      let allOrdersData = [];
+      let allUdhariData = [];
 
-        function ownerLogin() {
-            let mob = document.getElementById('ownerMobile').value.trim();
-            if(mob.length === 10) {
-                document.getElementById('loginScreen').classList.add('hidden');
-                document.getElementById('dashboardScreen').classList.remove('hidden');
-                document.getElementById('loggedMobile').innerText = mob;
-                fetchOrders();
-                fetchRates();
-                generateCustomQR();
-            } else { alert("योग्य मोबाईल नंबर टाका!"); }
+      function ownerLogin() {
+        let mob = document.getElementById("ownerMobile").value.trim();
+        if (mob.length === 10) {
+          document.getElementById("loginScreen").classList.add("hidden");
+          document.getElementById("dashboardScreen").classList.remove("hidden");
+          document.getElementById("loggedMobile").innerText = mob;
+          fetchOrders();
+          fetchRates();
+          generateCustomQR();
+        } else {
+          alert("योग्य मोबाईल नंबर टाका!");
         }
+      }
 
-        function generateCustomQR() {
-            let portalUrl = document.getElementById("shopPortalUrl").value.trim();
-            let qrBox = document.getElementById("shopQRCodeBox");
-            qrBox.innerHTML = "";
-            if(portalUrl) {
-                new QRCode(qrBox, {
-                    text: portalUrl,
-                    width: 180,
-                    height: 180,
-                });
+      function generateCustomQR() {
+        let portalUrl = document.getElementById("shopPortalUrl").value.trim();
+        let qrBox = document.getElementById("shopQRCodeBox");
+        qrBox.innerHTML = "";
+        if (portalUrl) {
+          new QRCode(qrBox, {
+            text: portalUrl,
+            width: 180,
+            height: 180,
+          });
+        }
+      }
+
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((el) => el.classList.add("hidden"));
+        if (tabName === "xerox")
+          document.getElementById("tab-xerox").classList.remove("hidden");
+        if (tabName === "udhari")
+          document.getElementById("tab-udhari").classList.remove("hidden");
+        if (tabName === "ratemaster")
+          document.getElementById("tab-ratemaster").classList.remove("hidden");
+        if (tabName === "shopqr") {
+          document.getElementById("tab-shopqr").classList.remove("hidden");
+          generateCustomQR();
+        }
+      }
+
+      async function fetchRates() {
+        try {
+          let res = await fetch(`${API_URL}/get-rates`);
+          let rates = await res.json();
+          document.getElementById("rate_bw_single").value = rates.bw_single;
+          document.getElementById("rate_bw_double").value = rates.bw_double;
+          document.getElementById("rate_color_single").value =
+            rates.color_single;
+          document.getElementById("rate_color_double").value =
+            rates.color_double;
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function updateRate(serviceName, newRate) {
+        await fetch(`${API_URL}/update-rate/${serviceName}/${newRate}`, {
+          method: "POST",
+        });
+      }
+
+      // स्मार्ट फंक्शन: रिफ्रेश होण्यापूर्वी कोणते चेकबॉक्स टिक केले होते ते शोधून काढणे
+      function getCurrentlySelectedIds() {
+        let selected = [];
+        document.querySelectorAll(".orderCheckbox:checked").forEach((cb) => {
+          selected.push(cb.value);
+        });
+        return selected;
+      }
+
+      async function fetchOrders() {
+        try {
+          let previouslySelected = getCurrentlySelectedIds();
+
+          let response = await fetch(`${API_URL}/owner-orders`);
+          let data = await response.json();
+          document.getElementById("boxTotal").innerText =
+            `₹${data.total_income}`;
+          document.getElementById("boxCash").innerText = `₹${data.total_cash}`;
+          document.getElementById("boxOnline").innerText =
+            `₹${data.total_online}`;
+          document.getElementById("boxDue").innerText = `₹${data.total_due}`;
+
+          allOrdersData = data.orders;
+          allUdhariData = data.udhari;
+
+          renderTable();
+          renderUdhariTable();
+
+          // नवीन टेबल बनल्यावर मगाशी सेव्ह केलेले बॉक्स पुन्हा टिक करणे
+          previouslySelected.forEach((id) => {
+            let checkbox = document.querySelector(
+              `.orderCheckbox[value="${id}"]`,
+            );
+            if (checkbox) {
+              checkbox.checked = true;
             }
+          });
+          updateSelectedCounter();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      function toggleSelectAll() {
+        let selectAllCheckbox = document.getElementById("selectAll");
+        let checkboxes = document.querySelectorAll(".orderCheckbox");
+        checkboxes.forEach((cb) => {
+          cb.checked = selectAllCheckbox.checked;
+        });
+        updateSelectedCounter();
+      }
+
+      function updateSelectedCounter() {
+        let selectedCount = document.querySelectorAll(
+          ".orderCheckbox:checked",
+        ).length;
+        document.getElementById("selectedCount").innerText = selectedCount;
+      }
+
+      function renderTable() {
+        let tbody = document.getElementById("ordersTable");
+        tbody.innerHTML = "";
+        let filterDate = document.getElementById("filterDate").value;
+        let filteredOrders = allOrdersData;
+        if (filterDate) {
+          filteredOrders = allOrdersData.filter((o) =>
+            o.order_time.startsWith(filterDate),
+          );
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            if(tabName === 'xerox') document.getElementById('tab-xerox').classList.remove('hidden');
-            if(tabName === 'udhari') document.getElementById('tab-udhari').classList.remove('hidden');
-            if(tabName === 'ratemaster') document.getElementById('tab-ratemaster').classList.remove('hidden');
-            if(tabName === 'shopqr') {
-                document.getElementById('tab-shopqr').classList.remove('hidden');
-                generateCustomQR();
-            }
+        if (filteredOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="text-center p-6 text-gray-400 font-bold">कोणतीही ऑर्डर उपलब्ध नाही.</td></tr>`;
+          updateSelectedCounter();
+          return;
         }
 
-        async function fetchRates() {
-            try {
-                let res = await fetch(`${API_URL}/get-rates`);
-                let rates = await res.json();
-                document.getElementById('rate_bw_single').value = rates.bw_single;
-                document.getElementById('rate_bw_double').value = rates.bw_double;
-                document.getElementById('rate_color_single').value = rates.color_single;
-                document.getElementById('rate_color_double').value = rates.color_double;
-            } catch (e) { console.error(e); }
-        }
+        filteredOrders.forEach((order) => {
+          let tr = document.createElement("tr");
+          tr.className =
+            order.status === "Completed"
+              ? "bg-green-50/60"
+              : order.status === "Due"
+                ? "bg-red-50/60"
+                : "bg-gray-100 text-gray-400";
 
-        async function updateRate(serviceName, newRate) {
-            await fetch(`${API_URL}/update-rate/${serviceName}/${newRate}`, { method: 'POST' });
-        }
+          let filesArray = order.file_names.split(",");
+          let fileListHTML = `<details class="bg-blue-50 border border-blue-200 rounded-lg p-1.5 cursor-pointer" open><summary class="font-bold text-blue-700 text-xs">📁 फाईल्स (${filesArray.length})</summary><div class="mt-1 space-y-1 pl-2 border-t border-blue-200 pt-1">`;
+          filesArray.forEach((f, index) => {
+            let cleanName = f.trim();
+            fileListHTML += `<div><a href="${API_URL}/files/${cleanName}" target="_blank" class="text-blue-600 underline font-bold text-[11px]">📄 क्लिअर फाईल ${index + 1} उघडा</a></div>`;
+          });
+          fileListHTML += `</div></details>`;
 
-        async function fetchOrders() {
-            try {
-                let response = await fetch(`${API_URL}/owner-orders`);
-                let data = await response.json();
-                document.getElementById('boxTotal').innerText = `₹${data.total_income}`;
-                document.getElementById('boxCash').innerText = `₹${data.total_cash}`;
-                document.getElementById('boxOnline').innerText = `₹${data.total_online}`;
-                document.getElementById('boxDue').innerText = `₹${data.total_due}`;
-                allOrdersData = data.orders;
-                allUdhariData = data.udhari;
-                renderTable();
-                renderUdhariTable();
-            } catch (err) { console.error(err); }
-        }
-
-        // प्रत्येक सिंगल चेकबॉक्स टिक/अनटिक झाल्यावर मेमरीमध्ये सेव्ह करणे
-        function handleSingleCheckbox(checkbox) {
-            let id = String(checkbox.value);
-            if (checkbox.checked) {
-                selectedOrderIds.add(id);
-            } else {
-                selectedOrderIds.delete(id);
-                document.getElementById('selectAll').checked = false;
-            }
-            updateSelectedCounter();
-        }
-
-        // Select All चेकबॉक्स काम करणे
-        function toggleSelectAll() {
-            let selectAllCheckbox = document.getElementById('selectAll');
-            let checkboxes = document.querySelectorAll('.orderCheckbox');
-            checkboxes.forEach(cb => {
-                cb.checked = selectAllCheckbox.checked;
-                let id = String(cb.value);
-                if (selectAllCheckbox.checked) {
-                    selectedOrderIds.add(id);
-                } else {
-                    selectedOrderIds.delete(id);
-                }
-            });
-            updateSelectedCounter();
-        }
-
-        function updateSelectedCounter() {
-            document.getElementById('selectedCount').innerText = selectedOrderIds.size;
-        }
-
-        function renderTable() {
-            let tbody = document.getElementById('ordersTable');
-            tbody.innerHTML = "";
-            let filterDate = document.getElementById('filterDate').value;
-            let filteredOrders = allOrdersData;
-            if (filterDate) { filteredOrders = allOrdersData.filter(o => o.order_time.startsWith(filterDate)); }
-
-            if (filteredOrders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center p-6 text-gray-400 font-bold">कोणतीही ऑर्डर उपलब्ध नाही.</td></tr>`;
-                selectedOrderIds.clear();
-                document.getElementById('selectAll').checked = false;
-                updateSelectedCounter();
-                return;
-            }
-
-            filteredOrders.forEach(order => {
-                let isChecked = selectedOrderIds.has(String(order.id)) ? 'checked' : '';
-                let tr = document.createElement('tr');
-                tr.className = order.status === 'Completed' ? 'bg-green-50/60' : order.status === 'Due' ? 'bg-red-50/60' : 'bg-gray-100 text-gray-400';
-                
-                let filesArray = order.file_names.split(',');
-                let fileListHTML = `<details class="bg-blue-50 border border-blue-200 rounded-lg p-1.5 cursor-pointer" open><summary class="font-bold text-blue-700 text-xs">📁 फाईल्स (${filesArray.length})</summary><div class="mt-1 space-y-1 pl-2 border-t border-blue-200 pt-1">`;
-                filesArray.forEach((f, index) => {
-                    let cleanName = f.trim();
-                    fileListHTML += `<div><a href="${API_URL}/files/${cleanName}" target="_blank" class="text-blue-600 underline font-bold text-[11px]">📄 क्लिअर फाईल ${index + 1} उघडा</a></div>`;
-                });
-                fileListHTML += `</div></details>`;
-
-                tr.innerHTML = `
-                    <td class="p-3"><input type="checkbox" class="orderCheckbox w-4 h-4 cursor-pointer" value="${order.id}" ${isChecked} onchange="handleSingleCheckbox(this)"></td>
+          tr.innerHTML = `
+                    <td class="p-3"><input type="checkbox" class="orderCheckbox w-4 h-4 cursor-pointer" value="${order.id}" onchange="updateSelectedCounter()"></td>
                     <td class="p-3 font-extrabold text-red-600">${order.token_no}</td>
                     <td class="p-3 font-semibold text-blue-600 cursor-pointer underline" onclick="openCustomerLedger('${order.customer_name}')">${order.customer_name}<br><span class="text-[10px] text-gray-400">${order.order_time}</span></td>
                     <td class="p-3 max-w-xs">${fileListHTML}</td>
@@ -346,10 +678,10 @@
                         <div class="text-red-600 text-[10px]">उधारी: ₹${order.due_amount}</div>
                     </td>
                     <td class="p-3">
-                        <select onchange="changeOrderStatus(${order.id}, this.value)" class="border rounded p-1 font-bold text-xs ${order.status === 'Completed' ? 'bg-green-200 text-green-800' : order.status === 'Due' ? 'bg-red-200 text-red-800' : 'bg-gray-300 text-gray-700'}">
-                            <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed (पूर्ण)</option>
-                            <option value="Due" ${order.status === 'Due' ? 'selected' : ''}>Due (उधारी बाकी)</option>
-                            <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled (रद्द)</option>
+                        <select onchange="changeOrderStatus(${order.id}, this.value)" class="border rounded p-1 font-bold text-xs ${order.status === "Completed" ? "bg-green-200 text-green-800" : order.status === "Due" ? "bg-red-200 text-red-800" : "bg-gray-300 text-gray-700"}">
+                            <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed (पूर्ण)</option>
+                            <option value="Due" ${order.status === "Due" ? "selected" : ""}>Due (उधारी बाकी)</option>
+                            <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled (रद्द)</option>
                         </select>
                     </td>
                     <td class="p-3 space-x-1 whitespace-nowrap">
@@ -357,28 +689,19 @@
                         <button onclick="deleteSingleOrder(${order.id})" class="bg-red-500 text-white px-2 py-1 rounded font-bold hover:bg-red-600 text-[11px]">🗑️ डिलीट</button>
                     </td>
                 `;
-                tbody.appendChild(tr);
-            });
+          tbody.appendChild(tr);
+        });
+      }
 
-            // जर सर्व बॉक्स टिक असतील तर Select All बॉक्सही टिक ठेवणे
-            let allCheckboxes = document.querySelectorAll('.orderCheckbox');
-            if (allCheckboxes.length > 0 && Array.from(allCheckboxes).every(cb => cb.checked)) {
-                document.getElementById('selectAll').checked = true;
-            } else {
-                document.getElementById('selectAll').checked = false;
-            }
-            updateSelectedCounter();
+      function renderUdhariTable() {
+        let tbody = document.getElementById("udhariTableBody");
+        tbody.innerHTML = "";
+        if (allUdhariData.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-gray-400 font-bold">कोणतीही उधारी नोंदवलेली नाही.</td></tr>`;
+          return;
         }
-
-        function renderUdhariTable() {
-            let tbody = document.getElementById('udhariTableBody');
-            tbody.innerHTML = "";
-            if(allUdhariData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-gray-400 font-bold">कोणतीही उधारी नोंदवलेली नाही.</td></tr>`;
-                return;
-            }
-            allUdhariData.forEach(item => {
-                tbody.innerHTML += `
+        allUdhariData.forEach((item) => {
+          tbody.innerHTML += `
                     <tr class="border-b">
                         <td class="p-2.5 font-bold">${item.customer_name}</td>
                         <td class="p-2.5">${item.service_desc}</td>
@@ -389,69 +712,96 @@
                         <td class="p-2.5"><button onclick="deleteUdhari(${item.id})" class="bg-red-500 text-white px-2 py-1 rounded text-[10px]">डिलीट</button></td>
                     </tr>
                 `;
-            });
+        });
+      }
+
+      function openAddUdhariModal() {
+        document.getElementById("udhariModal").classList.remove("hidden");
+      }
+      function closeAddUdhariModal() {
+        document.getElementById("udhariModal").classList.add("hidden");
+      }
+
+      async function submitUdhari(event) {
+        event.preventDefault();
+        let formData = new FormData();
+        formData.append(
+          "customer_name",
+          document.getElementById("u_name").value,
+        );
+        formData.append(
+          "service_desc",
+          document.getElementById("u_desc").value,
+        );
+        formData.append(
+          "total_amount",
+          document.getElementById("u_total").value,
+        );
+        formData.append("paid_amount", document.getElementById("u_paid").value);
+
+        await fetch(`${API_URL}/add-udhari`, {
+          method: "POST",
+          body: formData,
+        });
+        closeAddUdhariModal();
+        fetchOrders();
+      }
+
+      async function deleteUdhari(id) {
+        if (confirm("ही उधारी डिलीट करायची का?")) {
+          await fetch(`${API_URL}/delete-udhari/${id}`, { method: "DELETE" });
+          fetchOrders();
         }
+      }
 
-        function openAddUdhariModal() { document.getElementById('udhariModal').classList.remove('hidden'); }
-        function closeAddUdhariModal() { document.getElementById('udhariModal').classList.add('hidden'); }
+      async function changeOrderStatus(orderId, newStatus) {
+        await fetch(`${API_URL}/update-status/${orderId}/${newStatus}`, {
+          method: "POST",
+        });
+        fetchOrders();
+      }
 
-        async function submitUdhari(event) {
-            event.preventDefault();
-            let formData = new FormData();
-            formData.append("customer_name", document.getElementById('u_name').value);
-            formData.append("service_desc", document.getElementById('u_desc').value);
-            formData.append("total_amount", document.getElementById('u_total').value);
-            formData.append("paid_amount", document.getElementById('u_paid').value);
-
-            await fetch(`${API_URL}/add-udhari`, { method: 'POST', body: formData });
-            closeAddUdhariModal();
-            fetchOrders();
+      async function deleteSingleOrder(id) {
+        if (confirm("ही ऑर्डर खरोखर डिलीट करायची का?")) {
+          await fetch(`${API_URL}/delete-order/${id}`, { method: "DELETE" });
+          fetchOrders();
         }
+      }
 
-        async function deleteUdhari(id) {
-            if(confirm("ही उधारी डिलीट करायची का?")) {
-                await fetch(`${API_URL}/delete-udhari/${id}`, { method: 'DELETE' });
-                fetchOrders();
-            }
-        }
+      function openCustomerLedger(custName) {
+        document.getElementById("modalCustomerName").innerText =
+          `ग्राहक: ${custName} यांची संपूर्ण हिस्ट्री`;
+        let content = document.getElementById("modalLedgerContent");
+        content.innerHTML = "";
+        let custOrders = allOrdersData.filter(
+          (o) => o.customer_name === custName,
+        );
+        let custUdhari = allUdhariData.filter(
+          (u) => u.customer_name === custName,
+        );
+        let totalSpent = 0,
+          totalDue = 0;
 
-        async function changeOrderStatus(orderId, newStatus) {
-            await fetch(`${API_URL}/update-status/${orderId}/${newStatus}`, { method: 'POST' });
-            fetchOrders();
-        }
+        custOrders.forEach((o) => {
+          totalSpent += o.amount;
+          totalDue += o.due_amount;
+          content.innerHTML += `<div class="border-b pb-1">⏱️ ${o.order_time} | टोकन: ${o.token_no} | बिल: ₹${o.amount} | जमा: ₹${o.paid_amount} | उधारी: ₹${o.due_amount} | स्टेटस: ${o.status}</div>`;
+        });
+        custUdhari.forEach((u) => {
+          totalSpent += u.total_amount;
+          totalDue += u.due_amount;
+          content.innerHTML += `<div class="border-b pb-1">📒 (उधारी नोंद) ${u.entry_date} | सेवा: ${u.service_desc} | बिल: ₹${u.total_amount} | उधारी: ₹${u.due_amount}</div>`;
+        });
 
-        async function deleteSingleOrder(id) {
-            if(confirm("ही ऑर्डर खरोखर डिलीट करायची का?")) {
-                await fetch(`${API_URL}/delete-order/${id}`, { method: 'DELETE' });
-                selectedOrderIds.delete(String(id));
-                fetchOrders();
-            }
-        }
+        content.innerHTML += `<div class="font-black text-sm text-red-600 mt-2">एकूण व्यवहार: ₹${totalSpent} | एकूण उधारी बाकी: ₹${totalDue}</div>`;
+        document.getElementById("ledgerModal").classList.remove("hidden");
+      }
+      function closeLedger() {
+        document.getElementById("ledgerModal").classList.add("hidden");
+      }
 
-        function openCustomerLedger(custName) {
-            document.getElementById('modalCustomerName').innerText = `ग्राहक: ${custName} यांची संपूर्ण हिस्ट्री`;
-            let content = document.getElementById('modalLedgerContent');
-            content.innerHTML = "";
-            let custOrders = allOrdersData.filter(o => o.customer_name === custName);
-            let custUdhari = allUdhariData.filter(u => u.customer_name === custName);
-            let totalSpent = 0, totalDue = 0;
-            
-            custOrders.forEach(o => {
-                totalSpent += o.amount; totalDue += o.due_amount;
-                content.innerHTML += `<div class="border-b pb-1">⏱️ ${o.order_time} | टोकन: ${o.token_no} | बिल: ₹${o.amount} | जमा: ₹${o.paid_amount} | उधारी: ₹${o.due_amount} | स्टेटस: ${o.status}</div>`;
-            });
-            custUdhari.forEach(u => {
-                totalSpent += u.total_amount; totalDue += u.due_amount;
-                content.innerHTML += `<div class="border-b pb-1">📒 (उधारी नोंद) ${u.entry_date} | सेवा: ${u.service_desc} | बिल: ₹${u.total_amount} | उधारी: ₹${u.due_amount}</div>`;
-            });
-
-            content.innerHTML += `<div class="font-black text-sm text-red-600 mt-2">एकूण व्यवहार: ₹${totalSpent} | एकूण उधारी बाकी: ₹${totalDue}</div>`;
-            document.getElementById('ledgerModal').classList.remove('hidden');
-        }
-        function closeLedger() { document.getElementById('ledgerModal').classList.add('hidden'); }
-
-        function generateBill(token, name, amount, time) {
-            document.getElementById('billContent').innerHTML = `
+      function generateBill(token, name, amount, time) {
+        document.getElementById("billContent").innerHTML = `
                 <p><b>टोकन नंबर:</b> ${token}</p>
                 <p><b>ग्राहकाचे नाव:</b> ${name}</p>
                 <p><b>वेळ:</b> ${time}</p>
@@ -459,34 +809,45 @@
                 <p class="font-bold"><b>सेवा:</b> झेरॉक्स / डिजिटल प्रिंटिंग</p>
                 <p class="text-base font-black text-red-600 mt-2"><b>फायनल बिल रक्कम:</b> ₹${amount}</p>
             `;
-            document.getElementById('billModal').classList.remove('hidden');
-        }
-        function closeBill() { document.getElementById('billModal').classList.add('hidden'); }
+        document.getElementById("billModal").classList.remove("hidden");
+      }
+      function closeBill() {
+        document.getElementById("billModal").classList.add("hidden");
+      }
 
-        // सिलेक्ट केलेल्या सर्व ऑर्डर्स एकाच वेळी डिलीट करणे
-        async function deleteSelected() {
-            if (selectedOrderIds.size === 0) { 
-                alert("कृपया डिलीट करण्यासाठी किमान एक ऑर्डर निवडा!"); 
-                return; 
-            }
-            if(confirm(`निवडलेल्या ${selectedOrderIds.size} ऑर्डर्स डिलीट करायच्या का?`)) {
-                let idsToDelete = Array.from(selectedOrderIds);
-                for (let id of idsToDelete) { 
-                    await fetch(`${API_URL}/delete-order/${id}`, { method: 'DELETE' }); 
-                    selectedOrderIds.delete(id);
-                }
-                document.getElementById('selectAll').checked = false;
-                updateSelectedCounter();
-                fetchOrders();
-            }
+      async function deleteSelected() {
+        let selectedCheckboxes = document.querySelectorAll(
+          ".orderCheckbox:checked",
+        );
+        if (selectedCheckboxes.length === 0) {
+          alert("कृपया डिलीट करण्यासाठी किमान एक ऑर्डर निवडा!");
+          return;
         }
+        if (
+          confirm(
+            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स डिलीट करायच्या का?`,
+          )
+        ) {
+          for (let cb of selectedCheckboxes) {
+            await fetch(`${API_URL}/delete-order/${cb.value}`, {
+              method: "DELETE",
+            });
+          }
+          document.getElementById("selectAll").checked = false;
+          fetchOrders();
+        }
+      }
 
-        // दर २ सेकंदांनी Auto-Refresh चालू राहील (सिलेक्शन न घालवता)
-        setInterval(() => {
-            if(!document.getElementById('dashboardScreen').classList.contains('hidden')) {
-                fetchOrders();
-            }
-        }, 2000);
+      // दर २ सेकंदांनी लाईव्ह ऑटो-रिफ्रेश
+      setInterval(() => {
+        if (
+          !document
+            .getElementById("dashboardScreen")
+            .classList.contains("hidden")
+        ) {
+          fetchOrders();
+        }
+      }, 2000);
     </script>
-</body>
+  </body>
 </html>
