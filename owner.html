@@ -120,7 +120,7 @@
               type="text"
               id="shopPortalUrl"
               class="w-full border-2 border-red-400 rounded-lg p-2 text-xs text-center font-bold bg-yellow-50"
-              value="https://sig-equipment-plans-friends.trycloudflare.com/customer.html"
+              value="https://shiv-xerox-system.onrender.com/customer.html"
               oninput="generateCustomQR()"
             />
           </div>
@@ -133,7 +133,7 @@
           </div>
 
           <p class="text-[11px] text-green-700 font-bold">
-            ✨ स्कॅन करताच १ सेकंदात पेज उघडेल!
+            ✨ कायमस्वरूपी फिक्स QR कोड! प्रिंट करून दुकानात लावा.
           </p>
           <button
             onclick="window.print()"
@@ -311,7 +311,7 @@
             </div>
             <div class="flex gap-2">
               <a
-                href="http://127.0.0.1:8000/download-excel-report"
+                href="https://shiv-xerox-system.onrender.com/download-excel-report"
                 target="_blank"
                 class="bg-green-600 text-white px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-green-700 shadow flex items-center gap-1"
                 >📊 रिपोर्ट डाउनलोड (Excel)</a
@@ -340,7 +340,7 @@
                   </th>
                   <th class="p-3">टोकन नं</th>
                   <th class="p-3">ग्राहकाचे नाव (Click for History)</th>
-                  <th class="p-3">फाईल्स ग्रुप</th>
+                  <th class="p-3">फाईल्स ग्रुप (HD Clear)</th>
                   <th class="p-3">तपशील</th>
                   <th class="p-3">रक्कम, जमा & उधारी</th>
                   <th class="p-3">स्टेटस (Completed / Due / Cancelled)</th>
@@ -503,7 +503,8 @@
     </div>
 
     <script>
-      const API_URL = "http://127.0.0.1:8000";
+      // कायमस्वरूपी Render Live URL
+      const API_URL = "https://shiv-xerox-system.onrender.com";
       let allOrdersData = [];
       let allUdhariData = [];
 
@@ -616,10 +617,10 @@
                 : "bg-gray-100 text-gray-400";
 
           let filesArray = order.file_names.split(",");
-          let fileListHTML = `<details class="bg-blue-50 border border-blue-200 rounded-lg p-1.5 cursor-pointer"><summary class="font-bold text-blue-700 text-xs">📁 फाईल्स (${filesArray.length})</summary><div class="mt-1 space-y-1 pl-2 border-t border-blue-200 pt-1">`;
+          let fileListHTML = `<details class="bg-blue-50 border border-blue-200 rounded-lg p-1.5 cursor-pointer" open><summary class="font-bold text-blue-700 text-xs">📁 फाईल्स (${filesArray.length})</summary><div class="mt-1 space-y-1 pl-2 border-t border-blue-200 pt-1">`;
           filesArray.forEach((f, index) => {
             let cleanName = f.trim();
-            fileListHTML += `<div><a href="${API_URL}/files/${cleanName}" target="_blank" class="text-blue-600 underline font-bold text-[11px]">📄 फाईल ${index + 1}</a></div>`;
+            fileListHTML += `<div><a href="${API_URL}/files/${cleanName}" target="_blank" class="text-blue-600 underline font-bold text-[11px]">📄 क्लिअर फाईल ${index + 1} उघडा</a></div>`;
           });
           fileListHTML += `</div></details>`;
 

@@ -235,7 +235,7 @@
         <div class="text-4xl mb-2">🎉</div>
         <h3 class="text-xl font-extrabold text-green-700">धन्यवाद!</h3>
         <p class="text-xs text-gray-600 mt-1 font-semibold">
-          आपली प्रिंट थेट मशीनकडे पाठवली आहे.
+          आपली प्रिंट थेट काउंटरवर पाठवली आहे.
         </p>
         <div
           class="my-3 bg-white p-3 rounded-xl border border-green-200 inline-block"
@@ -256,8 +256,8 @@
     </div>
 
     <script>
-      // नवीन क्लाउडफ्लेअर लाईव्ह URL इथे सेट केली आहे
-      const API_URL = "https://sig-equipment-plans-friends.trycloudflare.com";
+      // कायमस्वरूपी Render Live URL
+      const API_URL = "https://shiv-xerox-system.onrender.com";
 
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
@@ -271,9 +271,7 @@
 
       async function fetchShopRates() {
         try {
-          let res = await fetch(`${API_URL}/get-rates`, {
-            headers: { "Bypass-Tunnel-Reminder": "true" },
-          });
+          let res = await fetch(`${API_URL}/get-rates`);
           let data = await res.json();
           shopRates = data;
           calculateTotal();
@@ -374,7 +372,7 @@
       async function submitOrder(event) {
         event.preventDefault();
         const btn = document.getElementById("submitBtn");
-        btn.innerText = "प्रोसेस होत आहे...";
+        btn.innerText = "प्रोसेस होत आहे... (कृपया थांबा)";
         btn.disabled = true;
 
         const selectedMode = document.getElementById("payment_mode").value;
@@ -419,7 +417,6 @@
         try {
           let response = await fetch(`${API_URL}/upload-order`, {
             method: "POST",
-            headers: { "Bypass-Tunnel-Reminder": "true" },
             body: formData,
           });
           let result = await response.json();
@@ -428,9 +425,15 @@
             document.getElementById("orderForm").classList.add("hidden");
             document.getElementById("resultBox").classList.remove("hidden");
             document.getElementById("tokenDisplay").innerText = result.token_no;
+          } else {
+            alert("काहीतरी तांत्रिक अडचण आली. पुन्हा प्रयत्न करा.");
+            btn.innerText = "🔒 Pay & Send to Counter";
+            btn.disabled = false;
           }
         } catch (err) {
-          alert("एरर आला!");
+          alert(
+            "सर्व्हर कनेक्ट होत नाहीये. कृपया १० सेकंदांनी पुन्हा प्रयत्न करा!",
+          );
           btn.innerText = "🔒 Pay & Send to Counter";
           btn.disabled = false;
         }
