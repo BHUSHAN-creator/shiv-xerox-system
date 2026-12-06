@@ -780,7 +780,9 @@
         if (isDropdownOpen) return;
         try {
           let previouslySelected = getCurrentlySelectedIds();
-          let response = await fetch(`${API_URL}/owner-orders`);
+          let response = await fetch(`${API_URL}/owner-orders`, {
+            cache: "no-store",
+          });
           let data = await response.json();
 
           document.getElementById("boxTotal").innerText =
@@ -1219,7 +1221,7 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर २ सेकंदांनी जलद ऑटो-सिंक (Quick Sync)
+      // दर २ सेकंदांनी अत्यंत जलद ऑटो-सिंक (Quick Sync without cache)
       setInterval(() => {
         if (
           !document
