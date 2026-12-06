@@ -81,7 +81,6 @@
             multiple
             onchange="handleFileSelect()"
           />
-          <!-- Selected Files Preview List -->
           <div id="selectedFilesList" class="mt-2 space-y-1"></div>
           <div
             id="fileCountDisplay"
@@ -242,7 +241,7 @@
         </button>
       </form>
 
-      <!-- Success Box with Auto WhatsApp Save & Receipt -->
+      <!-- Success Box with Auto WhatsApp Redirect -->
       <div
         id="resultBox"
         class="mt-4 hidden text-center p-6 bg-green-50 border-2 border-green-400 rounded-3xl shadow-2xl animate-pop"
@@ -263,16 +262,19 @@
         </div>
         <div
           id="orderSummaryBadge"
-          class="text-[11px] font-bold text-blue-800 bg-blue-50 p-2 rounded-lg mb-3"
+          class="text-[11px] font-bold text-blue-800 bg-blue-50 p-2 rounded-lg mb-2"
         ></div>
+        <p class="text-[11px] text-green-700 font-bold mb-3 animate-pulse">
+          ⏳ तुमचा WhatsApp आपोआप उघडत आहे (दुकानाची माहिती व टोकन
+          पाठवण्यासाठी)...
+        </p>
         <div class="space-y-2">
           <a
             id="whatsappAutoLink"
             href="#"
-            target="_blank"
             class="block w-full bg-green-600 text-white px-4 py-2.5 rounded-xl text-xs font-black hover:bg-green-700 shadow"
           >
-            📲 WhatsApp वर टोकन पाठवा व दुकान नंबर सेव्ह करा
+            📲 WhatsApp उघडा व टोकन पाठवा
           </a>
           <button
             onclick="location.reload()"
@@ -484,10 +486,26 @@
               `मोड: ${printType} | साईज: ${paperSize} | फाईल्स: ${accumulatedFiles.length} | बिल: ₹${finalAmount}`;
 
             let waMsg = encodeURIComponent(
-              `नमस्कार *शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस* (पिंपळगाव हरेश्वर),\nमाझी प्रिंट ऑर्डर यशस्वी झाली आहे.\n\n*टोकन नं:* ${result.token_no}\n*नाव:* ${custName}\n*प्रकार:* ${printType} (${paperSize})\n*एकूण बिल:* ₹${finalAmount}\n\n(संपर्क: 9325742074)`,
+              `🙏 *धन्यवाद! पुन्हा नक्की भेट द्या!* 🙏\n\n` +
+                `*शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस*\n` +
+                `📍 पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
+                `✨ CSC | आपले सरकार सेवा केंद्र | सर्व ऑनलाईन कामे\n` +
+                `📞 प्रो. भूषण भिका भोई: 9325742074\n` +
+                `----------------------------------\n` +
+                `✅ *प्रिंट ऑर्डर तपशील:*\n` +
+                `🎫 *टोकन नं:* ${result.token_no}\n` +
+                `👤 *नाव:* ${custName}\n` +
+                `🖨️ *प्रकार:* ${printType} (${paperSize})\n` +
+                `💰 *एकूण बिल:* ₹${finalAmount}\n\n` +
+                `_"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"_`,
             );
-            document.getElementById("whatsappAutoLink").href =
-              `https://wa.me/919325742074?text=${waMsg}`;
+            let waUrl = `https://wa.me/919325742074?text=${waMsg}`;
+            document.getElementById("whatsappAutoLink").href = waUrl;
+
+            // 1.5 सेकंदांनी आपोआप WhatsApp वर रीडायरेक्ट होईल
+            setTimeout(() => {
+              window.location.href = waUrl;
+            }, 1500);
           } else {
             alert("काहीतरी तांत्रिक अडचण आली. पुन्हा प्रयत्न करा.");
             btn.innerText = "🔒 Pay & Send to Counter";
