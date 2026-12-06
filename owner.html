@@ -73,7 +73,7 @@
                 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
               </h1>
               <p class="text-[11px] text-red-200">
-                CSC | आपले सरकार सेवा केंद्र | Live Auto-Sync Dashboard
+                CSC | आपले सरकार सेवा केंद्र | Live Quick-Sync Dashboard (2s)
               </p>
             </div>
           </div>
@@ -142,7 +142,7 @@
             📱 दुकान लाँच QR कोड (Shop QR Code)
           </h3>
           <p class="text-xs text-gray-500">
-            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच थेट प्रिंट पोर्टल उघडेल:
+            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच थेट नवीन प्रिंट पोर्टल उघडेल:
           </p>
           <div>
             <input
@@ -170,24 +170,24 @@
           </button>
         </div>
 
-        <!-- 2. Rate Master Section (With Explicit Save Button) -->
+        <!-- 2. Rate Master Section (A4 Single/Double, Color, Photo Print, A3) -->
         <div
           id="tab-ratemaster"
           class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4"
         >
           <div class="flex justify-between items-center border-b pb-2">
             <h3 class="text-sm font-black text-red-600 uppercase tracking-wide">
-              ⚙️ रेट मास्टर (दुकानाचे दर बदला)
+              ⚙️ रेट मास्टर (सर्व प्रकारचे दर बदला)
             </h3>
             <span
               id="rateSaveMsg"
               class="text-xs font-bold text-green-600 hidden"
-              >✅ सर्व दर यशस्वीरित्या सेव्ह झाले!</span
+              >✅ सर्व दर यशस्वीरित्या सेव्ह व सिंक झाले!</span
             >
           </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
             <div>
-              <label class="font-bold">B/W Single (₹):</label>
+              <label class="font-bold">A4 B/W Single (₹):</label>
               <input
                 type="number"
                 id="rate_bw_single"
@@ -196,7 +196,7 @@
               />
             </div>
             <div>
-              <label class="font-bold">B/W Double (₹):</label>
+              <label class="font-bold">A4 B/W Double (₹):</label>
               <input
                 type="number"
                 id="rate_bw_double"
@@ -205,7 +205,7 @@
               />
             </div>
             <div>
-              <label class="font-bold">Color Single (₹):</label>
+              <label class="font-bold">A4 Color Single (₹):</label>
               <input
                 type="number"
                 id="rate_color_single"
@@ -214,11 +214,29 @@
               />
             </div>
             <div>
-              <label class="font-bold">Color Double (₹):</label>
+              <label class="font-bold">A4 Color Double (₹):</label>
               <input
                 type="number"
                 id="rate_color_double"
                 class="w-full border-2 border-gray-300 rounded p-2 font-bold bg-yellow-50"
+                step="0.5"
+              />
+            </div>
+            <div>
+              <label class="font-bold">🖼️ Photo Print JPG/PNG (₹):</label>
+              <input
+                type="number"
+                id="rate_photo_print"
+                class="w-full border-2 border-gray-300 rounded p-2 font-bold bg-blue-50"
+                step="0.5"
+              />
+            </div>
+            <div>
+              <label class="font-bold">📄 A3 साईज पटीत दर (x):</label>
+              <input
+                type="number"
+                id="rate_a3_multiplier"
+                class="w-full border-2 border-gray-300 rounded p-2 font-bold bg-blue-50"
                 step="0.5"
               />
             </div>
@@ -227,11 +245,11 @@
             onclick="saveAllRates()"
             class="bg-red-600 text-white px-5 py-2.5 rounded-xl text-xs font-black hover:bg-red-700 shadow"
           >
-            💾 नवीन दर सेव्ह करा (Update Rates)
+            💾 नवीन दर सेव्ह करा व कस्टमर पोर्टलवर सिंक करा
           </button>
         </div>
 
-        <!-- 3. Government Schemes Hub (Full CRUD) -->
+        <!-- 3. Government Schemes Hub -->
         <div
           id="tab-schemes"
           class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4"
@@ -259,7 +277,7 @@
           class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4"
         >
           <h3 class="text-sm font-black text-gray-700 uppercase">
-            🗑️ रिसायकल बिन (डिलीट केलेल्या नोंदी Restore / Permanent Delete करा)
+            🗑️ रिसायकल बिन (Restore / Permanent Delete)
           </h3>
           <div class="overflow-x-auto">
             <table class="w-full border-collapse text-left text-xs">
@@ -276,7 +294,7 @@
           </div>
         </div>
 
-        <!-- 5. Udhari / KhataBook Section (Full Edit + Delete) -->
+        <!-- 5. Udhari / KhataBook Section -->
         <div
           id="tab-udhari"
           class="tab-content hidden bg-white p-5 rounded-2xl shadow border border-gray-200 space-y-4"
@@ -425,7 +443,7 @@
                   <th class="p-3">टोकन नं</th>
                   <th class="p-3">ग्राहकाचे नाव (Click for History)</th>
                   <th class="p-3">फाईल्स ग्रुप & डायरेक्ट प्रिंट</th>
-                  <th class="p-3">तपशील (Color / B&W)</th>
+                  <th class="p-3">तपशील (प्रत्येक फाईलची सेटिंग)</th>
                   <th class="p-3">रक्कम, जमा & उधारी</th>
                   <th class="p-3">स्टेटस</th>
                   <th class="p-3">कृती</th>
@@ -715,12 +733,18 @@
         try {
           let res = await fetch(`${API_URL}/get-rates`);
           let rates = await res.json();
-          document.getElementById("rate_bw_single").value = rates.bw_single;
-          document.getElementById("rate_bw_double").value = rates.bw_double;
+          document.getElementById("rate_bw_single").value =
+            rates.bw_single ?? 2.0;
+          document.getElementById("rate_bw_double").value =
+            rates.bw_double ?? 3.5;
           document.getElementById("rate_color_single").value =
-            rates.color_single;
+            rates.color_single ?? 10.0;
           document.getElementById("rate_color_double").value =
-            rates.color_double;
+            rates.color_double ?? 18.0;
+          document.getElementById("rate_photo_print").value =
+            rates.photo_print ?? 10.0;
+          document.getElementById("rate_a3_multiplier").value =
+            rates.a3_multiplier ?? 2.0;
         } catch (e) {
           console.error(e);
         }
@@ -732,6 +756,8 @@
           "bw_double",
           "color_single",
           "color_double",
+          "photo_print",
+          "a3_multiplier",
         ];
         for (let f of fields) {
           let val = document.getElementById(`rate_${f}`).value;
@@ -862,8 +888,8 @@
             <td class="p-3 font-semibold text-blue-600 cursor-pointer underline" onclick="openCustomerLedger('${order.customer_name}')">${order.customer_name}<br><span class="text-[10px] text-gray-400">${order.order_time}</span></td>
             <td class="p-3 max-w-xs">${fileListHTML}</td>
             <td class="p-3">
-              <span class="px-2 py-0.5 rounded font-black text-[10px] ${order.print_type === "Color" ? "bg-purple-600 text-white" : "bg-gray-800 text-white"}">${order.print_type}</span>
-              <div class="mt-1 font-bold">${order.pages_info}</div>
+              <span class="px-2 py-0.5 rounded font-black text-[10px] ${order.print_type.includes("Color") || order.print_type.includes("Photo") ? "bg-purple-600 text-white" : "bg-gray-800 text-white"}">${order.print_type}</span>
+              <div class="mt-1 font-bold text-[11px]">${order.pages_info}</div>
             </td>
             <td class="p-3 font-extrabold text-xs">
               <div>एकूण: ₹${order.amount}</div>
@@ -1193,7 +1219,7 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर ३ सेकंदांनी लाईव्ह ऑटो-रिफ्रेश (स्टेटस ड्रॉपडाउन उघडे असल्यास १५ सेकंद थांबेल)
+      // दर २ सेकंदांनी जलद ऑटो-सिंक (Quick Sync)
       setInterval(() => {
         if (
           !document
@@ -1202,9 +1228,9 @@
         ) {
           fetchOrders();
         }
-      }, 3000);
+      }, 2000);
 
-      // सर्व्हर झोपू नये म्हणून दर ४ मिनिटांनी पिंग
+      // सर्व्हर ऑन ठेवण्यासाठी दर ४ मिनिटांनी पिंग
       setInterval(() => {
         fetch(`${API_URL}/ping`).catch(() => {});
       }, 240000);

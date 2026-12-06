@@ -72,7 +72,8 @@
 
         <div>
           <label class="block text-gray-700 text-xs font-bold mb-1">
-            📁 फाईल्स निवडा (PDF / Photos - पुन्हा निवडल्यास आधीच्या राहतील):
+            📁 फाईल्स निवडा (ग्रुप किंवा एक-एक निवडल्यास प्रत्येक फाईलची वेगळी
+            सेटिंग करता येईल):
           </label>
           <input
             type="file"
@@ -81,75 +82,87 @@
             multiple
             onchange="handleFileSelect()"
           />
-          <div id="selectedFilesList" class="mt-2 space-y-1"></div>
           <div
             id="fileCountDisplay"
             class="text-xs text-blue-600 font-bold mt-1"
           ></div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-gray-700 text-xs font-bold mb-1"
-              >प्रिंट प्रकार:</label
-            >
-            <select
-              id="print_type"
-              class="w-full border rounded-lg p-2 text-sm bg-white font-bold"
-              onchange="calculateTotal()"
-            >
-              <option value="B/W">Black & White</option>
-              <option value="Color">Full Colour (कलर प्रिंट)</option>
-            </select>
+        <!-- Master Group Setting (Apply to all files quickly) -->
+        <div
+          class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 space-y-2"
+        >
+          <p class="text-[10px] font-black text-gray-500 uppercase">
+            ⚡ ग्रुप सेटिंग (सर्व फाईल्सना एकत्र लागू करा):
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-gray-700 text-[11px] font-bold mb-0.5"
+                >प्रिंट प्रकार:</label
+              >
+              <select
+                id="print_type"
+                class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
+                onchange="applyMasterToAll()"
+              >
+                <option value="B/W">Black & White</option>
+                <option value="Color">Full Colour (कलर प्रिंट)</option>
+                <option value="Photo">🖼️ Photo Print (JPG/PNG)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-gray-700 text-[11px] font-bold mb-0.5"
+                >बाजू (Sides):</label
+              >
+              <select
+                id="print_side"
+                class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
+                onchange="applyMasterToAll()"
+              >
+                <option value="Single Side">Single Side</option>
+                <option value="Double Side">Double Side</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="block text-gray-700 text-xs font-bold mb-1"
-              >बाजू (Sides):</label
-            >
-            <select
-              id="print_side"
-              class="w-full border rounded-lg p-2 text-sm bg-white"
-              onchange="calculateTotal()"
-            >
-              <option value="Single Side">Single Side</option>
-              <option value="Double Side">Double Side</option>
-            </select>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-gray-700 text-[11px] font-bold mb-0.5"
+                >पेपर साईज:</label
+              >
+              <select
+                id="paper_size"
+                class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
+                onchange="applyMasterToAll()"
+              >
+                <option value="A4">A4 Size</option>
+                <option value="A3">A3 Size</option>
+                <option value="A5">A5 Size</option>
+                <option value="Aadhaar 2-in-1">🆔 आधार कार्ड (2-in-1)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-gray-700 text-[11px] font-bold mb-0.5"
+                >कॉपी संख्या:</label
+              >
+              <input
+                type="number"
+                id="copies"
+                class="w-full border rounded-lg p-1.5 text-xs font-bold"
+                value="1"
+                min="1"
+                oninput="applyMasterToAll()"
+                required
+              />
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-gray-700 text-xs font-bold mb-1"
-              >पेपर साईज:</label
-            >
-            <select
-              id="paper_size"
-              class="w-full border rounded-lg p-2 text-sm bg-white font-bold"
-              onchange="calculateTotal()"
-            >
-              <option value="A4">A4 Size</option>
-              <option value="A3">A3 Size</option>
-              <option value="A5">A5 Size</option>
-              <option value="Aadhaar 2-in-1 (1 Page)">
-                🆔 आधार कार्ड (दोन्ही बाजू एका पानावर)
-              </option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-gray-700 text-xs font-bold mb-1"
-              >कॉपी संख्या:</label
-            >
-            <input
-              type="number"
-              id="copies"
-              class="w-full border rounded-lg p-2 text-sm"
-              value="1"
-              min="1"
-              oninput="calculateTotal()"
-              required
-            />
-          </div>
-        </div>
+        <!-- Per-File Individual Settings & Exact Price Breakdown -->
+        <div
+          id="selectedFilesList"
+          class="space-y-2 max-h-64 overflow-y-auto pr-1"
+        ></div>
 
         <div>
           <label class="block text-gray-700 text-xs font-bold mb-1"
@@ -161,8 +174,7 @@
             class="w-full border rounded-lg p-2 text-sm font-bold text-blue-600 bg-blue-50"
             value="1"
             min="1"
-            oninput="calculateTotal()"
-            required
+            readonly
           />
         </div>
 
@@ -171,7 +183,7 @@
         >
           <div>
             <span class="text-[10px] text-gray-600 font-bold block"
-              >एकूण बिल:</span
+              >एकूण अचूक बिल:</span
             >
             <div
               id="systemCalcDisplay"
@@ -296,15 +308,19 @@
         bw_double: 3.5,
         color_single: 10.0,
         color_double: 18.0,
+        photo_print: 10.0,
+        a3_multiplier: 2.0,
       };
-      let accumulatedFiles = [];
+
+      // Each item: { file: File, pages: number, print_type: string, print_side: string, paper_size: string, copies: number }
+      let fileItems = [];
 
       async function fetchShopRates() {
         try {
           let res = await fetch(`${API_URL}/get-rates`);
           let data = await res.json();
-          shopRates = data;
-          calculateTotal();
+          shopRates = { ...shopRates, ...data };
+          recalculateAll();
         } catch (e) {
           console.error("Rates fetch error", e);
         }
@@ -335,86 +351,161 @@
       async function handleFileSelect() {
         const fileInput = document.getElementById("files");
         if (fileInput.files.length > 0) {
+          const defaultType = document.getElementById("print_type").value;
+          const defaultSide = document.getElementById("print_side").value;
+          const defaultSize = document.getElementById("paper_size").value;
+          const defaultCopies =
+            parseInt(document.getElementById("copies").value) || 1;
+
           for (let i = 0; i < fileInput.files.length; i++) {
-            accumulatedFiles.push(fileInput.files[i]);
+            let file = fileInput.files[i];
+            let pagesInFile = 1;
+            if (file.type === "application/pdf") {
+              try {
+                let arrayBuffer = await file.arrayBuffer();
+                let pdf = await pdfjsLib.getDocument({ data: arrayBuffer })
+                  .promise;
+                pagesInFile = pdf.numPages;
+              } catch (err) {
+                pagesInFile = 1;
+              }
+            }
+            fileItems.push({
+              file: file,
+              pages: pagesInFile,
+              print_type: defaultType,
+              print_side: defaultSide,
+              paper_size: defaultSize,
+              copies: defaultCopies,
+            });
           }
           fileInput.value = "";
-          await renderSelectedFiles();
+          recalculateAll();
         }
       }
 
-      async function removeSelectedFile(index) {
-        accumulatedFiles.splice(index, 1);
-        await renderSelectedFiles();
+      function applyMasterToAll() {
+        const mType = document.getElementById("print_type").value;
+        const mSide = document.getElementById("print_side").value;
+        const mSize = document.getElementById("paper_size").value;
+        const mCopies = parseInt(document.getElementById("copies").value) || 1;
+
+        fileItems.forEach((item) => {
+          item.print_type = mType;
+          item.print_side = mSide;
+          item.paper_size = mSize;
+          item.copies = mCopies;
+        });
+        recalculateAll();
       }
 
-      async function renderSelectedFiles() {
+      function updateSingleFileSetting(index, key, value) {
+        if (key === "copies") value = Math.max(1, parseInt(value) || 1);
+        fileItems[index][key] = value;
+        recalculateAll();
+      }
+
+      function removeSelectedFile(index) {
+        fileItems.splice(index, 1);
+        recalculateAll();
+      }
+
+      function getItemCost(item) {
+        let unitRate = shopRates.bw_single || 2.0;
+        if (item.print_type === "Photo") {
+          unitRate = shopRates.photo_print || 10.0;
+        } else if (item.print_type === "Color") {
+          unitRate =
+            item.print_side === "Double Side"
+              ? shopRates.color_double || 18.0
+              : shopRates.color_single || 10.0;
+        } else {
+          unitRate =
+            item.print_side === "Double Side"
+              ? shopRates.bw_double || 3.5
+              : shopRates.bw_single || 2.0;
+        }
+
+        if (item.paper_size === "A3") {
+          unitRate *= shopRates.a3_multiplier || 2.0;
+        }
+
+        // For Double Side, 2 pages = 1 sheet (or rate per double-sided sheet)
+        let billableUnits = item.pages;
+        if (item.print_side === "Double Side" && item.print_type !== "Photo") {
+          billableUnits = Math.ceil(item.pages / 2);
+        }
+        return unitRate * billableUnits * item.copies;
+      }
+
+      function recalculateAll() {
         const listDiv = document.getElementById("selectedFilesList");
         const countDisplay = document.getElementById("fileCountDisplay");
         listDiv.innerHTML = "";
 
-        if (accumulatedFiles.length === 0) {
+        if (fileItems.length === 0) {
           countDisplay.innerText = "";
           document.getElementById("total_pages").value = 1;
-          calculateTotal();
+          let fallbackTotal = getItemCost({
+            pages: 1,
+            print_type: document.getElementById("print_type").value,
+            print_side: document.getElementById("print_side").value,
+            paper_size: document.getElementById("paper_size").value,
+            copies: parseInt(document.getElementById("copies").value) || 1,
+          });
+          document.getElementById("systemCalcDisplay").innerText =
+            `₹${fallbackTotal.toFixed(2)}`;
+          document.getElementById("editableAmount").value = fallbackTotal;
           return;
         }
 
+        let grandTotal = 0;
         let totalPagesSum = 0;
-        for (let i = 0; i < accumulatedFiles.length; i++) {
-          let file = accumulatedFiles[i];
-          let pagesInFile = 1;
-          if (file.type === "application/pdf") {
-            try {
-              let arrayBuffer = await file.arrayBuffer();
-              let pdf = await pdfjsLib.getDocument({ data: arrayBuffer })
-                .promise;
-              pagesInFile = pdf.numPages;
-            } catch (err) {
-              pagesInFile = 1;
-            }
-          }
-          totalPagesSum += pagesInFile;
+
+        fileItems.forEach((item, idx) => {
+          let itemCost = getItemCost(item);
+          grandTotal += itemCost;
+          totalPagesSum += item.pages * item.copies;
 
           listDiv.innerHTML += `
-            <div class="flex justify-between items-center bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg text-[11px]">
-              <span class="font-bold text-gray-700 truncate max-w-[210px]">📄 ${i + 1}. ${file.name} (${pagesInFile} पान)</span>
-              <button type="button" onclick="removeSelectedFile(${i})" class="text-red-600 font-black ml-2">✕</button>
+            <div class="bg-blue-50/70 border border-blue-200 p-2.5 rounded-xl text-[11px] space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="font-black text-gray-800 truncate max-w-[200px]">📄 ${idx + 1}. ${item.file.name} (${item.pages} पान)</span>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-red-600">₹${itemCost.toFixed(1)}</span>
+                  <button type="button" onclick="removeSelectedFile(${idx})" class="bg-red-100 text-red-600 px-1.5 py-0.5 rounded font-black">✕</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <select onchange="updateSingleFileSetting(${idx}, 'print_type', this.value)" class="border rounded p-1 bg-white font-bold text-[10px]">
+                  <option value="B/W" ${item.print_type === "B/W" ? "selected" : ""}>B/W</option>
+                  <option value="Color" ${item.print_type === "Color" ? "selected" : ""}>Color</option>
+                  <option value="Photo" ${item.print_type === "Photo" ? "selected" : ""}>Photo</option>
+                </select>
+                <select onchange="updateSingleFileSetting(${idx}, 'print_side', this.value)" class="border rounded p-1 bg-white font-bold text-[10px]">
+                  <option value="Single Side" ${item.print_side === "Single Side" ? "selected" : ""}>1-Side</option>
+                  <option value="Double Side" ${item.print_side === "Double Side" ? "selected" : ""}>2-Side</option>
+                </select>
+                <select onchange="updateSingleFileSetting(${idx}, 'paper_size', this.value)" class="border rounded p-1 bg-white font-bold text-[10px]">
+                  <option value="A4" ${item.paper_size === "A4" ? "selected" : ""}>A4</option>
+                  <option value="A3" ${item.paper_size === "A3" ? "selected" : ""}>A3</option>
+                  <option value="A5" ${item.paper_size === "A5" ? "selected" : ""}>A5</option>
+                  <option value="Aadhaar 2-in-1" ${item.paper_size === "Aadhaar 2-in-1" ? "selected" : ""}>Aadhaar</option>
+                </select>
+                <input type="number" min="1" value="${item.copies}" oninput="updateSingleFileSetting(${idx}, 'copies', this.value)" class="border rounded p-1 bg-white font-bold text-[10px] text-center" title="Copies" />
+              </div>
             </div>
           `;
-        }
+        });
 
         document.getElementById("total_pages").value = totalPagesSum;
-        countDisplay.innerText = `✅ निवडलेल्या फाईल्स: ${accumulatedFiles.length} | एकूण पेजेस: ${totalPagesSum}`;
-        calculateTotal();
-      }
-
-      function calculateTotal() {
-        const type = document.getElementById("print_type").value;
-        const side = document.getElementById("print_side").value;
-        const size = document.getElementById("paper_size").value;
-        const pages =
-          parseInt(document.getElementById("total_pages").value) || 1;
-        const copies = parseInt(document.getElementById("copies").value) || 1;
-
-        let rateKey = "bw_single";
-        if (type === "Color" && side === "Single Side")
-          rateKey = "color_single";
-        else if (type === "Color" && side === "Double Side")
-          rateKey = "color_double";
-        else if (type === "B/W" && side === "Double Side")
-          rateKey = "bw_double";
-
-        let baseRate = shopRates[rateKey] || 2.0;
-        if (size === "A3") baseRate *= 2;
-
-        let total = baseRate * pages * copies;
+        countDisplay.innerText = `✅ निवडलेल्या फाईल्स: ${fileItems.length} | एकूण पेजेस: ${totalPagesSum}`;
         document.getElementById("systemCalcDisplay").innerText =
-          `₹${total.toFixed(2)}`;
-        document.getElementById("editableAmount").value = total;
+          `₹${grandTotal.toFixed(2)}`;
+        document.getElementById("editableAmount").value = grandTotal;
 
         if (document.getElementById("payment_mode").value === "UPI") {
-          generateQR(total);
+          generateQR(grandTotal);
         }
       }
 
@@ -432,7 +523,7 @@
 
       async function submitOrder(event) {
         event.preventDefault();
-        if (accumulatedFiles.length === 0) {
+        if (fileItems.length === 0) {
           alert("कृपया किमान एक फाईल निवडा!");
           return;
         }
@@ -442,23 +533,24 @@
         btn.disabled = true;
 
         const custName = document.getElementById("customer_name").value;
-        const printType = document.getElementById("print_type").value;
-        const printSide = document.getElementById("print_side").value;
-        const paperSize = document.getElementById("paper_size").value;
-        const totalPages = document.getElementById("total_pages").value;
-        const copies = document.getElementById("copies").value;
         const selectedMode = document.getElementById("payment_mode").value;
         const finalAmount =
           parseFloat(document.getElementById("editableAmount").value) || 0;
+        const totalPages = document.getElementById("total_pages").value;
+
+        let summaryParts = fileItems.map(
+          (it, i) =>
+            `F${i + 1}:${it.print_type}/${it.print_side}/${it.paper_size}x${it.copies}`,
+        );
+        let uniqueTypes = [
+          ...new Set(fileItems.map((it) => it.print_type)),
+        ].join("+");
 
         const formData = new FormData();
         formData.append("customer_name", custName);
-        formData.append("print_type", printType);
-        formData.append("print_side", printSide);
-        formData.append(
-          "pages_info",
-          `Size: ${paperSize}, Copies: ${copies}, Pages: ${totalPages}`,
-        );
+        formData.append("print_type", uniqueTypes);
+        formData.append("print_side", "Mixed/Custom");
+        formData.append("pages_info", summaryParts.join(" | "));
         formData.append("total_pages", totalPages);
         formData.append("payment_mode", selectedMode);
         formData.append("amount", finalAmount);
@@ -466,9 +558,20 @@
           "paid_amount",
           selectedMode === "UPI" ? finalAmount : 0,
         );
+        formData.append(
+          "file_settings_json",
+          JSON.stringify(
+            fileItems.map((it) => ({
+              print_type: it.print_type,
+              print_side: it.print_side,
+              paper_size: it.paper_size,
+              copies: it.copies,
+            })),
+          ),
+        );
 
-        for (let i = 0; i < accumulatedFiles.length; i++) {
-          formData.append("files", accumulatedFiles[i]);
+        for (let i = 0; i < fileItems.length; i++) {
+          formData.append("files", fileItems[i].file);
         }
 
         try {
@@ -483,7 +586,7 @@
             document.getElementById("resultBox").classList.remove("hidden");
             document.getElementById("tokenDisplay").innerText = result.token_no;
             document.getElementById("orderSummaryBadge").innerText =
-              `मोड: ${printType} | साईज: ${paperSize} | फाईल्स: ${accumulatedFiles.length} | बिल: ₹${finalAmount}`;
+              `प्रकार: ${uniqueTypes} | फाईल्स: ${fileItems.length} | एकूण बिल: ₹${finalAmount}`;
 
             let waMsg = encodeURIComponent(
               `🙏 *धन्यवाद! पुन्हा नक्की भेट द्या!* 🙏\n\n` +
@@ -495,14 +598,13 @@
                 `✅ *प्रिंट ऑर्डर तपशील:*\n` +
                 `🎫 *टोकन नं:* ${result.token_no}\n` +
                 `👤 *नाव:* ${custName}\n` +
-                `🖨️ *प्रकार:* ${printType} (${paperSize})\n` +
+                `🖨️ *प्रकार:* ${uniqueTypes}\n` +
                 `💰 *एकूण बिल:* ₹${finalAmount}\n\n` +
                 `_"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"_`,
             );
             let waUrl = `https://wa.me/919325742074?text=${waMsg}`;
             document.getElementById("whatsappAutoLink").href = waUrl;
 
-            // 1.5 सेकंदांनी आपोआप WhatsApp वर रीडायरेक्ट होईल
             setTimeout(() => {
               window.location.href = waUrl;
             }, 1500);

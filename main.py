@@ -5,6 +5,7 @@ from fastapi.responses import FileResponse
 import sqlite3
 import os
 import shutil
+import json
 from datetime import datetime
 from typing import List, Optional
 import pandas as pd
@@ -35,11 +36,11 @@ def ping():
 @app.get("/")
 @app.get("/customer.html")
 def serve_customer():
-    return FileResponse("customer.html")
+    return FileResponse("customer.html", headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
 
 @app.get("/owner.html")
 def serve_owner():
-    return FileResponse("owner.html")
+    return FileResponse("owner.html", headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
 
 @app.get("/logo.png")
 def serve_logo():
@@ -104,7 +105,9 @@ def init_db():
         ("bw_single", 2.0),
         ("bw_double", 3.5),
         ("color_single", 10.0),
-        ("color_double", 18.0)
+        ("color_double", 18.0),
+        ("photo_print", 10.0),
+        ("a3_multiplier", 2.0)
     ]
     for name, r in default_rates:
         cursor.execute("INSERT OR IGNORE INTO shop_rates (service_name, rate) VALUES (?, ?)", (name, r))
@@ -122,7 +125,7 @@ def init_db():
         default_schemes = [
             ("MahaDBT पोर्टल", "https://mahadbt.maharashtra.gov.in/", "शेतकरी व विद्यार्थी शिष्यवृत्ती व विविध अनुदान योजना"),
             ("MahaSARTHI (सारथी)", "https://mahasarthi.maharashtra.gov.in/", "छत्रपती शाहू महाराज संशोधन, प्रशिक्षण व मानव विकास संस्था योजना"),
-            ("आपले सरकार सेवा केंद्र", "https://cscservices.mahaonline.gov.in/Dashboard/Login.aspx", "जात, उत्पन्न, रहिवासी दाखला व सर्व शासकीय प्रमाणपत्रे")
+            ("आपले सरकार सेवा केंद्र", "https://aaplesarkar.mahaonline.gov.in/", "जात, उत्पन्न, रहिवासी दाखला व सर्व शासकीय प्रमाणपत्रे")
         ]
         cursor.executemany("INSERT INTO gov_schemes (title, url, description) VALUES (?, ?, ?)", default_schemes)
 
@@ -181,11 +184,16 @@ async def upload_order(
     amount: float = Form(...),
     paid_amount: float = Form(0.0),
     payment_mode: str = Form(...),
+    file_settings_json: Optional[str] = Form("[]"),
     files: List[UploadFile] = File(...)
 ):
     try:
         saved_filenames = []
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        try:
+            settings_list = json.loads(file_settings_json)
+        except Exception:
+            settings_list = []
 
         for idx, file in enumerate(files):
             raw_name = f"raw_{timestamp}_{idx}_{file.filename}"
@@ -197,7 +205,8 @@ async def upload_order(
             clean_name = f"clean_{timestamp}_{idx}_{file.filename}"
             clean_path = os.path.join(UPLOAD_DIR, clean_name)
 
-            enhance_image_for_xerox(raw_path, clean_path, print_type)
+            f_type = settings_list[idx].get("print_type", print_type) if idx < len(settings_list) else print_type
+            enhance_image_for_xerox(raw_path, clean_path, f_type)
             saved_filenames.append(clean_name)
 
         files_str = ",".join(saved_filenames)
