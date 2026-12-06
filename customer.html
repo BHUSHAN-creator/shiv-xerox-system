@@ -72,8 +72,7 @@
 
         <div>
           <label class="block text-gray-700 text-xs font-bold mb-1">
-            📁 फाईल्स निवडा (ग्रुप किंवा एक-एक निवडल्यास प्रत्येक फाईलची वेगळी
-            सेटिंग करता येईल):
+            📁 फाईल्स निवडा (एक-एक किंवा ग्रुप करून):
           </label>
           <input
             type="file"
@@ -88,7 +87,7 @@
           ></div>
         </div>
 
-        <!-- Master Group Setting (Apply to all files quickly) -->
+        <!-- Master Group Setting -->
         <div
           class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 space-y-2"
         >
@@ -158,7 +157,7 @@
           </div>
         </div>
 
-        <!-- Per-File Individual Settings & Exact Price Breakdown -->
+        <!-- Per-File Individual Settings & Price -->
         <div
           id="selectedFilesList"
           class="space-y-2 max-h-64 overflow-y-auto pr-1"
@@ -311,8 +310,6 @@
         photo_print: 10.0,
         a3_multiplier: 2.0,
       };
-
-      // Each item: { file: File, pages: number, print_type: string, print_side: string, paper_size: string, copies: number }
       let fileItems = [];
 
       async function fetchShopRates() {
@@ -430,7 +427,6 @@
           unitRate *= shopRates.a3_multiplier || 2.0;
         }
 
-        // For Double Side, 2 pages = 1 sheet (or rate per double-sided sheet)
         let billableUnits = item.pages;
         if (item.print_side === "Double Side" && item.print_type !== "Photo") {
           billableUnits = Math.ceil(item.pages / 2);
