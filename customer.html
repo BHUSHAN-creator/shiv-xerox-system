@@ -268,7 +268,7 @@
         </button>
       </form>
 
-      <!-- Success Box with Auto WhatsApp Redirect -->
+      <!-- Success Box with Direct WhatsApp App Trigger -->
       <div
         id="resultBox"
         class="mt-4 hidden text-center p-6 bg-green-50 border-2 border-green-400 rounded-3xl shadow-2xl animate-pop"
@@ -292,8 +292,7 @@
           class="text-[11px] font-bold text-blue-800 bg-blue-50 p-2 rounded-lg mb-2"
         ></div>
         <p class="text-[11px] text-green-700 font-bold mb-3 animate-pulse">
-          ⏳ तुमचा WhatsApp आपोआप उघडत आहे (दुकानाची माहिती व टोकन
-          पाठवण्यासाठी)...
+          ⏳ तुमचे WhatsApp ॲप आपोआप उघडत आहे...
         </p>
         <div class="space-y-2">
           <a
@@ -301,7 +300,7 @@
             href="#"
             class="block w-full bg-green-600 text-white px-4 py-2.5 rounded-xl text-xs font-black hover:bg-green-700 shadow"
           >
-            📲 WhatsApp उघडा व टोकन पाठवा
+            📲 WhatsApp मध्ये मेसेज पाठवा
           </a>
           <button
             onclick="location.reload()"
@@ -569,7 +568,7 @@
         }
 
         const btn = document.getElementById("submitBtn");
-        btn.innerText = "प्रोसेस होत आहे... (कृपया थांबा)";
+        btn.innerText = "⏳ फाईल अपलोड होत आहे... कृपया थांबा";
         btn.disabled = true;
 
         const custName = document.getElementById("customer_name").value;
@@ -628,26 +627,30 @@
             document.getElementById("orderSummaryBadge").innerText =
               `प्रकार: ${uniqueTypes} | फाईल्स: ${fileItems.length} | एकूण बिल: ₹${finalAmount}`;
 
-            let waMsg = encodeURIComponent(
-              `🙏 *धन्यवाद! पुन्हा नक्की भेट द्या!* 🙏\n\n` +
-                `*शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस*\n` +
-                `📍 पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
-                `✨ CSC | आपले सरकार सेवा केंद्र | सर्व ऑनलाईन कामे\n` +
-                `📞 प्रो. भूषण भिका भोई: 9325742074\n` +
-                `----------------------------------\n` +
-                `✅ *प्रिंट ऑर्डर तपशील:*\n` +
-                `🎫 *टोकन नं:* ${result.token_no}\n` +
-                `👤 *नाव:* ${custName}\n` +
-                `🖨️ *प्रकार:* ${uniqueTypes}\n` +
-                `💰 *एकूण बिल:* ₹${finalAmount}\n\n` +
-                `_"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"_`,
-            );
-            let waUrl = `https://wa.me/919325742074?text=${waMsg}`;
-            document.getElementById("whatsappAutoLink").href = waUrl;
+            let waText =
+              `🙏 धन्यवाद! पुन्हा नक्की भेट द्या! 🙏\n\n` +
+              `शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस\n` +
+              `पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
+              `CSC | आपले सरकार सेवा केंद्र\n` +
+              `प्रो. भूषण भिका भोई: 9325742074\n` +
+              `----------------------------------\n` +
+              `✅ प्रिंट ऑर्डर तपशील:\n` +
+              `🎫 टोकन नं: ${result.token_no}\n` +
+              `👤 नाव: ${custName}\n` +
+              `🖨️ प्रकार: ${uniqueTypes}\n` +
+              `💰 एकूण बिल: ₹${finalAmount}\n\n` +
+              `"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"`;
 
+            // थेट मोबाईलमधील WhatsApp ॲप ट्रिगर करण्यासाठी URI Scheme
+            let waAppUrl = `whatsapp://send?phone=919325742074&text=${encodeURIComponent(waText)}`;
+            let waWebFallback = `https://wa.me/919325742074?text=${encodeURIComponent(waText)}`;
+
+            document.getElementById("whatsappAutoLink").href = waAppUrl;
+
+            // आपोआप WhatsApp ॲप ओपन करण्याचा प्रयत्न
             setTimeout(() => {
-              window.location.href = waUrl;
-            }, 1500);
+              window.location.href = waAppUrl;
+            }, 800);
           } else {
             alert("काहीतरी तांत्रिक अडचण आली. पुन्हा प्रयत्न करा.");
             btn.innerText = "🔒 Pay & Send to Counter";
