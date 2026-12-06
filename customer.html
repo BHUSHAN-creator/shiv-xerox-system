@@ -102,7 +102,10 @@
               <select
                 id="print_type"
                 class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
-                onchange="applyMasterToAll()"
+                onchange="
+                  updateSideRateLabels();
+                  applyMasterToAll();
+                "
               >
                 <option value="B/W">Black & White</option>
                 <option value="Color">Full Colour (कलर प्रिंट)</option>
@@ -110,16 +113,26 @@
               </select>
             </div>
             <div>
-              <label class="block text-gray-700 text-[11px] font-bold mb-0.5"
-                >बाजू (Sides):</label
-              >
+              <label class="block text-gray-700 text-[11px] font-bold mb-0.5">
+                बाजू (Sides):
+                <span id="activeSideRateBadge" class="text-red-600 font-black"
+                  >(₹2/पान)</span
+                >
+              </label>
               <select
                 id="print_side"
                 class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
-                onchange="applyMasterToAll()"
+                onchange="
+                  updateSideRateLabels();
+                  applyMasterToAll();
+                "
               >
-                <option value="Single Side">Single Side</option>
-                <option value="Double Side">Double Side</option>
+                <option id="optSingleSide" value="Single Side">
+                  Single Side (₹2/पान)
+                </option>
+                <option id="optDoubleSide" value="Double Side">
+                  Double Side (₹3.5/पान)
+                </option>
               </select>
             </div>
           </div>
@@ -132,7 +145,10 @@
               <select
                 id="paper_size"
                 class="w-full border rounded-lg p-1.5 text-xs bg-white font-bold"
-                onchange="applyMasterToAll()"
+                onchange="
+                  updateSideRateLabels();
+                  applyMasterToAll();
+                "
               >
                 <option value="A4">A4 Size</option>
                 <option value="A3">A3 Size</option>
@@ -157,7 +173,7 @@
           </div>
         </div>
 
-        <!-- Per-File Individual Settings & Price -->
+        <!-- Per-File Individual Settings & Exact Price -->
         <div
           id="selectedFilesList"
           class="space-y-2 max-h-64 overflow-y-auto pr-1"
@@ -317,10 +333,49 @@
           let res = await fetch(`${API_URL}/get-rates`);
           let data = await res.json();
           shopRates = { ...shopRates, ...data };
+          updateSideRateLabels();
           recalculateAll();
         } catch (e) {
           console.error("Rates fetch error", e);
         }
+      }
+
+      function getRateForConfig(pType, pSide, pSize) {
+        let rate = shopRates.bw_single || 2.0;
+        if (pType === "Photo") {
+          rate = shopRates.photo_print || 10.0;
+        } else if (pType === "Color") {
+          rate =
+            pSide === "Double Side"
+              ? shopRates.color_double || 18.0
+              : shopRates.color_single || 10.0;
+        } else {
+          rate =
+            pSide === "Double Side"
+              ? shopRates.bw_double || 3.5
+              : shopRates.bw_single || 2.0;
+        }
+        if (pSize === "A3") {
+          rate = rate * (shopRates.a3_multiplier || 2.0);
+        }
+        return rate;
+      }
+
+      function updateSideRateLabels() {
+        const pType = document.getElementById("print_type").value;
+        const pSide = document.getElementById("print_side").value;
+        const pSize = document.getElementById("paper_size").value;
+
+        const singleRate = getRateForConfig(pType, "Single Side", pSize);
+        const doubleRate = getRateForConfig(pType, "Double Side", pSize);
+        const currentRate = getRateForConfig(pType, pSide, pSize);
+
+        document.getElementById("optSingleSide").innerText =
+          `Single Side (₹${singleRate}/पान)`;
+        document.getElementById("optDoubleSide").innerText =
+          `Double Side (₹${doubleRate}/पान)`;
+        document.getElementById("activeSideRateBadge").innerText =
+          `(₹${currentRate}/पान)`;
       }
 
       function generateQR(amount) {
@@ -408,30 +463,12 @@
       }
 
       function getItemCost(item) {
-        let unitRate = shopRates.bw_single || 2.0;
-        if (item.print_type === "Photo") {
-          unitRate = shopRates.photo_print || 10.0;
-        } else if (item.print_type === "Color") {
-          unitRate =
-            item.print_side === "Double Side"
-              ? shopRates.color_double || 18.0
-              : shopRates.color_single || 10.0;
-        } else {
-          unitRate =
-            item.print_side === "Double Side"
-              ? shopRates.bw_double || 3.5
-              : shopRates.bw_single || 2.0;
-        }
-
-        if (item.paper_size === "A3") {
-          unitRate *= shopRates.a3_multiplier || 2.0;
-        }
-
-        let billableUnits = item.pages;
-        if (item.print_side === "Double Side" && item.print_type !== "Photo") {
-          billableUnits = Math.ceil(item.pages / 2);
-        }
-        return unitRate * billableUnits * item.copies;
+        let unitRate = getRateForConfig(
+          item.print_type,
+          item.print_side,
+          item.paper_size,
+        );
+        return unitRate * item.pages * item.copies;
       }
 
       function recalculateAll() {
@@ -459,15 +496,21 @@
         let totalPagesSum = 0;
 
         fileItems.forEach((item, idx) => {
-          let itemCost = getItemCost(item);
+          let unitRate = getRateForConfig(
+            item.print_type,
+            item.print_side,
+            item.paper_size,
+          );
+          let itemCost = unitRate * item.pages * item.copies;
           grandTotal += itemCost;
           totalPagesSum += item.pages * item.copies;
 
           listDiv.innerHTML += `
             <div class="bg-blue-50/70 border border-blue-200 p-2.5 rounded-xl text-[11px] space-y-1.5">
               <div class="flex justify-between items-center">
-                <span class="font-black text-gray-800 truncate max-w-[200px]">📄 ${idx + 1}. ${item.file.name} (${item.pages} पान)</span>
-                <div class="flex items-center gap-2">
+                <span class="font-black text-gray-800 truncate max-w-[185px]">📄 ${idx + 1}. ${item.file.name} (${item.pages} पान)</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-gray-500">₹${unitRate}×${item.pages}</span>
                   <span class="font-black text-red-600">₹${itemCost.toFixed(1)}</span>
                   <button type="button" onclick="removeSelectedFile(${idx})" class="bg-red-100 text-red-600 px-1.5 py-0.5 rounded font-black">✕</button>
                 </div>
@@ -479,8 +522,8 @@
                   <option value="Photo" ${item.print_type === "Photo" ? "selected" : ""}>Photo</option>
                 </select>
                 <select onchange="updateSingleFileSetting(${idx}, 'print_side', this.value)" class="border rounded p-1 bg-white font-bold text-[10px]">
-                  <option value="Single Side" ${item.print_side === "Single Side" ? "selected" : ""}>1-Side</option>
-                  <option value="Double Side" ${item.print_side === "Double Side" ? "selected" : ""}>2-Side</option>
+                  <option value="Single Side" ${item.print_side === "Single Side" ? "selected" : ""}>1-Side (₹${getRateForConfig(item.print_type, "Single Side", item.paper_size)})</option>
+                  <option value="Double Side" ${item.print_side === "Double Side" ? "selected" : ""}>2-Side (₹${getRateForConfig(item.print_type, "Double Side", item.paper_size)})</option>
                 </select>
                 <select onchange="updateSingleFileSetting(${idx}, 'paper_size', this.value)" class="border rounded p-1 bg-white font-bold text-[10px]">
                   <option value="A4" ${item.paper_size === "A4" ? "selected" : ""}>A4</option>
@@ -513,6 +556,7 @@
       }
 
       window.onload = function () {
+        updateSideRateLabels();
         fetchShopRates();
         generateQR(2);
       };
