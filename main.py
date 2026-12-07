@@ -31,7 +31,7 @@ app.mount("/reports_download", StaticFiles(directory=REPORT_DIR), name="reports_
 
 @app.get("/ping")
 def ping():
-    return {"status": "alive", "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+    return {"status": "alive", "time": datetime.now().strftime("%d-%m-%Y %H:%M")}
 
 @app.get("/")
 @app.get("/customer.html")
@@ -220,7 +220,7 @@ async def upload_order(
         cursor.execute("SELECT COUNT(*) FROM print_orders")
         count = cursor.fetchone()[0] + 101
         token_no = f"SHIV-{count}"
-        current_time = datetime.now().strftime("%Y-%m-%d %H:%M")
+        current_time = datetime.now().strftime("%d-%m-%Y %H:%M")
 
         cursor.execute("""
             INSERT INTO print_orders (token_no, customer_name, file_names, print_type, print_side, pages_info, total_pages, amount, paid_amount, due_amount, payment_mode, status, order_time, is_deleted)
@@ -314,7 +314,7 @@ def add_udhari(
     due_amount = max(0.0, total_amount - paid_amount)
     status = "Due" if due_amount > 0 else "Completed"
     if not entry_date:
-        entry_date = datetime.now().strftime("%Y-%m-%d %H:%M")
+        entry_date = datetime.now().strftime("%d-%m-%Y %H:%M")
 
     cursor.execute("""
         INSERT INTO customer_udhari (customer_name, service_desc, total_amount, paid_amount, due_amount, entry_date, status, is_deleted)

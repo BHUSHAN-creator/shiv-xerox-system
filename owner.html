@@ -63,10 +63,25 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
       }
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #printArea,
+        #printArea * {
+          visibility: visible;
+        }
+        #printArea {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body class="font-sans flex flex-col min-h-screen text-gray-800">
-    <!-- Stylish Glass Login Screen -->
+    <!-- Login Screen -->
     <div
       id="loginScreen"
       class="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-900 via-red-950 to-black absolute inset-0 z-50 p-4"
@@ -105,12 +120,12 @@
     </div>
 
     <div id="dashboardScreen" class="hidden flex flex-col min-h-screen">
-      <!-- Modern Energetic Header -->
+      <!-- Modern Energetic Header with Large Shop Name -->
       <header class="glass-header text-white shadow-xl sticky top-0 z-40">
         <div
-          class="container mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3"
+          class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3"
         >
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-4">
             <div class="relative">
               <div
                 class="absolute inset-0 bg-yellow-400 rounded-full blur opacity-40"
@@ -123,41 +138,42 @@
                     'flex';
                 "
                 alt="Logo"
-                class="relative w-12 h-12 rounded-full bg-white object-cover border-2 border-yellow-300 shadow-lg logo-float"
+                class="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-white object-cover border-2 border-yellow-300 shadow-lg logo-float"
               />
             </div>
             <div
               id="ownerFallbackIcon"
               style="display: none"
-              class="w-12 h-12 bg-white rounded-2xl items-center justify-center text-red-600 text-2xl font-black shadow-lg"
+              class="w-14 h-14 bg-white rounded-2xl items-center justify-center text-red-600 text-2xl font-black shadow-lg"
             >
               🖨️
             </div>
             <div>
               <h1
-                class="text-lg md:text-xl font-black tracking-wide uppercase drop-shadow"
+                class="text-xl md:text-3xl font-black tracking-wide uppercase drop-shadow-md text-yellow-100"
               >
                 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
               </h1>
               <p
-                class="text-xs text-yellow-200 font-semibold flex items-center gap-1.5"
+                class="text-xs md:text-sm text-yellow-200 font-bold flex items-center gap-1.5 mt-0.5"
               >
                 <span
-                  class="inline-block w-2 h-2 bg-green-400 rounded-full animate-ping"
+                  class="inline-block w-2.5 h-2.5 bg-green-400 rounded-full animate-ping"
                 ></span>
-                CSC | आपले सरकार सेवा केंद्र | Live Quick-Sync (2s)
+                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | Quick-Sync
+                (2s)
               </p>
             </div>
           </div>
           <div class="flex items-center gap-2">
             <span
-              class="text-xs md:text-sm bg-black/40 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full font-bold"
+              class="text-xs md:text-sm bg-black/40 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full font-bold"
             >
               👤 ओनर: <span id="loggedMobile" class="text-yellow-300"></span>
             </span>
             <button
               onclick="location.reload()"
-              class="bg-black text-white px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-bold hover:bg-gray-900 shadow border border-gray-700 transition"
+              class="bg-black text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-gray-900 shadow border border-gray-700 transition"
             >
               लॉगआऊट
             </button>
@@ -184,7 +200,7 @@
             onclick="switchTab('schemes')"
             class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
           >
-            🏛️ सरकारी योजना (MahaDBT / MahaSARTHI)
+            🏛️ शासकीय योजना (MahaDBT / MahaSARTHI)
           </button>
           <button
             onclick="switchTab('recycle')"
@@ -772,12 +788,53 @@
       </footer>
     </div>
 
+    <!-- WhatsApp Choice Modal (Personal / Business) -->
+    <div
+      id="waChoiceModal"
+      class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl animate-card border-2 border-green-500"
+      >
+        <div class="text-4xl">📱</div>
+        <h3 class="text-base font-black text-gray-800">
+          कोणत्या WhatsApp वरून पाठवायचे?
+        </h3>
+        <p class="text-xs text-gray-500">
+          तुमच्याकडे Personal की Business WhatsApp वापरत आहात निवडा:
+        </p>
+        <div class="space-y-2 pt-2">
+          <button
+            onclick="triggerSelectedWhatsApp('personal')"
+            class="w-full bg-green-600 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-green-700 shadow"
+          >
+            🟢 Personal WhatsApp
+          </button>
+          <button
+            onclick="triggerSelectedWhatsApp('business')"
+            class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-blue-700 shadow"
+          >
+            🔵 Business WhatsApp
+          </button>
+          <button
+            onclick="
+              document.getElementById('waChoiceModal').classList.add('hidden')
+            "
+            class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-xs"
+          >
+            रद्द करा
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script>
       const API_URL = "";
       let allOrdersData = [];
       let allUdhariData = [];
       let allSchemesData = [];
       let isDropdownOpen = false;
+      let pendingWaMsg = "";
 
       function ownerLogin() {
         let mob = document.getElementById("ownerMobile").value.trim();
@@ -923,25 +980,34 @@
         document.getElementById("selectedCount").innerText = count;
       }
 
-      // ओनरच्या क्लिकवर थेट WhatsApp उघडून ग्रीटिंग्स व डिजिटल बिल पाठवणे
-      function sendWhatsAppBillFromOwner(token, custName, printType, amount) {
-        let waMsg =
-          `🙏 *धन्यवाद! पुन्हा नक्की भेट द्या!* 🙏\n\n` +
-          `*शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस*\n` +
-          `📍 पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
-          `✨ CSC | आपले सरकार सेवा केंद्र\n` +
-          `📞 प्रो. भूषण भिका भोई: 9325742074\n` +
+      // ओनर क्लिकवर WhatsApp निवड विंडो दाखवणे
+      function promptWhatsAppChoice(token, custName, printType, amount) {
+        pendingWaMsg =
+          `🙏 धन्यवाद! पुन्हा नक्की भेट द्या! 🙏\n\n` +
+          `शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस\n` +
+          `पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
+          `CSC | आपले सरकार सेवा केंद्र\n` +
+          `प्रो. भूषण भिका भोई: 9325742074\n` +
           `----------------------------------\n` +
-          `✅ *प्रिंट ऑर्डर तपशील (Digital Signed Receipt):*\n` +
-          `🎫 *टोकन नं:* ${token}\n` +
-          `👤 *नाव:* ${custName}\n` +
-          `🖨️ *प्रकार:* ${printType}\n` +
-          `💰 *एकूण बिल:* ₹${amount}\n` +
-          `🔏 *स्वाक्षरी:* शिव डिजिटल स्वाक्षरीत\n\n` +
-          `_"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"_`;
+          `✅ प्रिंट ऑर्डर तपशील (Digital Signed Receipt):\n` +
+          `🎫 टोकन नं: ${token}\n` +
+          `👤 नाव: ${custName}\n` +
+          `🖨️ प्रकार: ${printType}\n` +
+          `💰 एकूण बिल: ₹${amount}\n` +
+          `🔏 स्वाक्षरी: शिव डिजिटल स्वाक्षरीत\n\n` +
+          `"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"`;
 
-        let waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`;
-        window.open(waUrl, "_blank");
+        document.getElementById("waChoiceModal").classList.remove("hidden");
+      }
+
+      function triggerSelectedWhatsApp(type) {
+        document.getElementById("waChoiceModal").classList.add("hidden");
+        let encoded = encodeURIComponent(pendingWaMsg);
+        let url =
+          type === "business"
+            ? `https://wa.me/?text=${encoded}`
+            : `https://api.whatsapp.com/send?text=${encoded}`;
+        window.open(url, "_blank");
       }
 
       function directPrintFiles(filesCsv, isAadhaar) {
@@ -950,10 +1016,12 @@
           .map((f) => `${API_URL}/files/${f.trim()}`);
         let printWin = window.open("", "_blank");
         let html = `<html><head><title>Print Document</title><style>
-          body { margin: 0; padding: 10px; text-align: center; }
-          img { max-width: ${isAadhaar ? "48%" : "98%"}; margin: 4px; border: ${isAadhaar ? "1px solid #000" : "none"}; }
-          iframe { width: 100%; height: 95vh; border: none; }
-        </style></head><body>`;
+          @page { size: A4; margin: 10mm; }
+          body { margin: 0; padding: 0; text-align: center; font-family: sans-serif; }
+          .print-container { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+          img { max-width: ${isAadhaar ? "48%" : "100%"}; max-height: 98vh; margin: 5px auto; border: ${isAadhaar ? "1px solid #000" : "none"}; page-break-inside: avoid; }
+          iframe { width: 100%; height: 100vh; border: none; page-break-inside: avoid; }
+        </style></head><body><div class="print-container">`;
 
         files.forEach((url) => {
           if (url.toLowerCase().endsWith(".pdf")) {
@@ -963,7 +1031,7 @@
           }
         });
 
-        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 600); };<\/script></body></html>`;
+        html += `</div><script>window.onload = function() { setTimeout(function(){ window.print(); }, 600); };<\/script></body></html>`;
         printWin.document.write(html);
         printWin.document.close();
       }
@@ -1027,7 +1095,7 @@
               </select>
             </td>
             <td class="p-3.5 space-x-1 whitespace-nowrap">
-              <button onclick="sendWhatsAppBillFromOwner('${order.token_no}', '${order.customer_name}', '${order.print_type}', ${order.amount})" class="bg-green-600 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-green-700 text-xs shadow-sm" title="WhatsApp वर बिल व ग्रीटिंग पाठवा">📲 WhatsApp बिल</button>
+              <button onclick="promptWhatsAppChoice('${order.token_no}', '${order.customer_name}', '${order.print_type}', ${order.amount})" class="bg-green-600 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-green-700 text-xs shadow-sm">📲 WhatsApp बिल</button>
               <button onclick="generateBill('${order.token_no}', '${order.customer_name}', ${order.amount}, '${order.order_time}')" class="bg-gray-900 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-black text-xs shadow-sm">📄 बिल</button>
               <button onclick="deleteSingleOrder(${order.id})" class="bg-red-500 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-red-600 text-xs shadow-sm">🗑️</button>
             </td>
@@ -1069,10 +1137,10 @@
         document.getElementById("u_desc").value = "";
         document.getElementById("u_total").value = "";
         document.getElementById("u_paid").value = "";
-        document.getElementById("u_date").value = new Date()
-          .toISOString()
-          .slice(0, 16)
-          .replace("T", " ");
+        document.getElementById("u_date").value =
+          new Date().toISOString().slice(0, 10).split("-").reverse().join("-") +
+          " " +
+          new Date().toTimeString().slice(0, 5);
         document.getElementById("udhariModal").classList.remove("hidden");
       }
 
@@ -1337,13 +1405,12 @@
           <p class="font-bold"><b>सेवा:</b> झेरॉक्स / डिजिटल प्रिंटिंग</p>
           <p class="text-lg font-black text-red-600 mt-2"><b>फायनल बिल रक्कम:</b> ₹${amount}</p>
         `;
-        document.getElementById("billModal").classList.remove("hidden");
+        document.getElementById("billModal").classList.add("hidden");
       }
       function closeBill() {
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर २ सेकंदांनी अत्यंत जलद ऑटो-सिंक (Quick Sync without cache)
       setInterval(() => {
         if (
           !document
@@ -1354,7 +1421,6 @@
         }
       }, 2000);
 
-      // सर्व्हर ऑन ठेवण्यासाठी दर ४ मिनिटांनी पिंग
       setInterval(() => {
         fetch(`${API_URL}/ping`).catch(() => {});
       }, 240000);
