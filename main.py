@@ -217,9 +217,9 @@ async def upload_order(
         conn = sqlite3.connect("shiv_xerox_smart.db")
         cursor = conn.cursor()
 
-        cursor.execute("SELECT COUNT(*) FROM print_orders")
-        count = cursor.fetchone()[0] + 101
-        token_no = f"SHIV-{count}"
+        cursor.execute("SELECT COALESCE(MAX(id), 0) FROM print_orders")
+        next_num = cursor.fetchone()[0] + 101
+        token_no = f"SHIV-{next_num}"
         current_time = datetime.now().strftime("%d-%m-%Y %H:%M")
 
         cursor.execute("""

@@ -63,42 +63,6 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
       }
-      /* प्रिंट फिक्स: एकही पेज कट होणार नाही आणि फाईल/फोटो अचूक एका पानावर बसेल */
-      @media print {
-        body * {
-          visibility: hidden;
-        }
-        .print-container,
-        .print-container * {
-          visibility: visible;
-        }
-        .print-container {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          height: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        img {
-          max-width: 100%;
-          max-height: 100vh;
-          object-fit: contain;
-          page-break-inside: avoid;
-          page-break-after: always;
-        }
-        iframe {
-          width: 100vw;
-          height: 100vh;
-          border: none;
-        }
-        @page {
-          size: auto;
-          margin: 0mm;
-        }
-      }
     </style>
   </head>
   <body class="font-sans flex flex-col min-h-screen text-gray-800">
@@ -141,7 +105,7 @@
     </div>
 
     <div id="dashboardScreen" class="hidden flex flex-col min-h-screen">
-      <!-- Modern Energetic Header with Large Shop Name -->
+      <!-- Modern Energetic Header -->
       <header class="glass-header text-white shadow-xl sticky top-0 z-40">
         <div
           class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3"
@@ -181,8 +145,7 @@
                 <span
                   class="inline-block w-2.5 h-2.5 bg-green-400 rounded-full animate-ping"
                 ></span>
-                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | Quick-Sync
-                (2s)
+                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | Live Auto-Sync
               </p>
             </div>
           </div>
@@ -221,7 +184,7 @@
             onclick="switchTab('schemes')"
             class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
           >
-            🏛️ शासकीय योजना (MahaDBT / MahaSARTHI)
+            🏛️ सरकारी योजना (MahaDBT / MahaSARTHI)
           </button>
           <button
             onclick="switchTab('recycle')"
@@ -909,7 +872,7 @@
 
       async function fetchRates() {
         try {
-          let res = await fetch(`${API_URL}/get-rates`);
+          let res = await fetch(`${API_URL}/get-rates?t=${Date.now()}`);
           let rates = await res.json();
           document.getElementById("rate_bw_single").value =
             rates.bw_single ?? 2.0;
@@ -958,9 +921,12 @@
         if (isDropdownOpen) return;
         try {
           let previouslySelected = getCurrentlySelectedIds();
-          let response = await fetch(`${API_URL}/owner-orders`, {
-            cache: "no-store",
-          });
+          let response = await fetch(
+            `${API_URL}/owner-orders?t=${Date.now()}`,
+            {
+              cache: "no-store",
+            },
+          );
           let data = await response.json();
 
           document.getElementById("boxTotal").innerText =
@@ -1030,29 +996,52 @@
         window.open(url, "_blank");
       }
 
-      // परफेक्ट ऑटो-फिट प्रिंट फिक्स: एकही पेज कट होणार नाही, अचूक एका पानावर बसेल
+      // परफेक्ट ऑटो-फिट प्रिंट फिक्स (आजूबाजूने कट न होता अचूक एका पानावर बसेल)
       function directPrintFiles(filesCsv, isAadhaar) {
         let files = filesCsv
           .split(",")
           .map((f) => `${API_URL}/files/${f.trim()}`);
         let printWin = window.open("", "_blank");
-        let html = `<html><head><title>Print Document</title><style>
-          @page { size: auto; margin: 0mm; }
-          body { margin: 0; padding: 0; text-align: center; background: #fff; }
-          .print-wrap { width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; page-break-after: always; page-break-inside: avoid; }
-          img { max-width: ${isAadhaar ? "48%" : "100%"}; max-height: 100vh; width: auto; height: auto; object-fit: contain; margin: auto; display: block; }
-          iframe { width: 100vw; height: 100vh; border: none; }
+        let html = `<!doctype html><html><head><title>Print Document</title><style>
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+          @page { size: auto; margin: 4mm; }
+          html, body { width: 100%; height: 100%; background: #fff; text-align: center; }
+          .page-box {
+            width: 100%;
+            height: 98vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: hidden;
+          }
+          .page-box:last-child { page-break-after: auto; }
+          img {
+            max-width: ${isAadhaar ? "48%" : "98%"};
+            max-height: 96vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+          }
+          iframe {
+            width: 100%;
+            height: 98vh;
+            border: none;
+          }
         </style></head><body>`;
 
         files.forEach((url) => {
           if (url.toLowerCase().endsWith(".pdf")) {
-            html += `<div class="print-wrap"><iframe src="${url}"></iframe></div>`;
+            html += `<div class="page-box"><iframe src="${url}"></iframe></div>`;
           } else {
-            html += `<div class="print-wrap"><img src="${url}" /></div>`;
+            html += `<div class="page-box"><img src="${url}" /></div>`;
           }
         });
 
-        html += `</div><script>window.onload = function() { setTimeout(function(){ window.print(); }, 800); };<\/script></body></html>`;
+        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 700); };<\/script></body></html>`;
         printWin.document.write(html);
         printWin.document.close();
       }
@@ -1063,8 +1052,12 @@
         let filterDate = document.getElementById("filterDate").value;
         let filteredOrders = allOrdersData;
         if (filterDate) {
-          filteredOrders = allOrdersData.filter((o) =>
-            o.order_time.startsWith(filterDate),
+          let parts = filterDate.split("-");
+          let ddmmyyyy = `${parts[2]}-${parts[1]}-${parts[0]}`;
+          filteredOrders = allOrdersData.filter(
+            (o) =>
+              o.order_time.startsWith(ddmmyyyy) ||
+              o.order_time.startsWith(filterDate),
           );
         }
 
@@ -1255,7 +1248,7 @@
       }
 
       async function fetchSchemes() {
-        let res = await fetch(`${API_URL}/schemes`);
+        let res = await fetch(`${API_URL}/schemes?t=${Date.now()}`);
         allSchemesData = await res.json();
         let grid = document.getElementById("schemesGrid");
         grid.innerHTML = "";
@@ -1327,7 +1320,7 @@
       }
 
       async function fetchRecycleBin() {
-        let res = await fetch(`${API_URL}/recycle-bin`);
+        let res = await fetch(`${API_URL}/recycle-bin?t=${Date.now()}`);
         let data = await res.json();
         let tbody = document.getElementById("recycleTableBody");
         tbody.innerHTML = "";
@@ -1426,12 +1419,13 @@
           <p class="font-bold"><b>सेवा:</b> झेरॉक्स / डिजिटल प्रिंटिंग</p>
           <p class="text-lg font-black text-red-600 mt-2"><b>फायनल बिल रक्कम:</b> ₹${amount}</p>
         `;
-        document.getElementById("billModal").classList.add("hidden");
+        document.getElementById("billModal").classList.remove("hidden");
       }
       function closeBill() {
         document.getElementById("billModal").classList.add("hidden");
       }
 
+      // दर १.५ सेकंदांनी अत्यंत जलद ऑटो-सिंक (बिना बटण)
       setInterval(() => {
         if (
           !document
@@ -1440,8 +1434,9 @@
         ) {
           fetchOrders();
         }
-      }, 2000);
+      }, 1500);
 
+      // सर्व्हर स्लीप होऊ नये म्हणून दर ४ मिनिटांनी पिंग
       setInterval(() => {
         fetch(`${API_URL}/ping`).catch(() => {});
       }, 240000);
