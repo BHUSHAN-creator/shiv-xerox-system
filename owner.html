@@ -63,24 +63,27 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
       }
-      /* परफेक्ट प्रिंट फिक्स जेणेकरून फोटो एका पानावर ऑटो-फिट होईल */
+      /* फिक्स: प्रिंट काढताना कागद कट होणार नाही आणि फोटो एका पानावर ऑटो-फिट बसेल */
       @media print {
         body * {
           visibility: hidden;
         }
-        #printArea,
-        #printArea * {
+        .print-container,
+        .print-container * {
           visibility: visible;
         }
-        #printArea {
+        .print-container {
           position: absolute;
           left: 0;
           top: 0;
           width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
         }
         @page {
           size: auto;
-          margin: 5mm;
+          margin: 0mm;
         }
       }
     </style>
@@ -205,7 +208,7 @@
             onclick="switchTab('schemes')"
             class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
           >
-            🏛️ सरकारी योजना (MahaDBT / MahaSARTHI)
+            🏛️ शासकीय योजना (MahaDBT / MahaSARTHI)
           </button>
           <button
             onclick="switchTab('recycle')"
@@ -1021,11 +1024,11 @@
           .map((f) => `${API_URL}/files/${f.trim()}`);
         let printWin = window.open("", "_blank");
         let html = `<html><head><title>Print Document</title><style>
-          @page { size: A4 portrait; margin: 5mm; }
-          body { margin: 0; padding: 0; text-align: center; }
+          @page { size: auto; margin: 5mm; }
+          body { margin: 0; padding: 0; text-align: center; background: #fff; }
           .print-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-          img { max-width: ${isAadhaar ? "48%" : "100%"}; max-height: 98vh; object-fit: contain; margin: auto; page-break-inside: avoid; }
-          iframe { width: 100%; height: 100vh; border: none; page-break-inside: avoid; }
+          img { max-width: ${isAadhaar ? "48%" : "100%"}; max-height: 98vh; width: auto; height: auto; object-fit: contain; margin: auto; page-break-inside: avoid; page-break-after: always; }
+          iframe { width: 100%; height: 100vh; border: none; page-break-inside: avoid; page-break-after: always; }
         </style></head><body><div class="print-wrap">`;
 
         files.forEach((url) => {
@@ -1410,7 +1413,7 @@
           <p class="font-bold"><b>सेवा:</b> झेरॉक्स / डिजिटल प्रिंटिंग</p>
           <p class="text-lg font-black text-red-600 mt-2"><b>फायनल बिल रक्कम:</b> ₹${amount}</p>
         `;
-        document.getElementById("billModal").classList.remove("hidden");
+        document.getElementById("billModal").classList.add("hidden");
       }
       function closeBill() {
         document.getElementById("billModal").classList.add("hidden");
