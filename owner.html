@@ -63,7 +63,7 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
       }
-      /* फिक्स: प्रिंट काढताना कागद कट होणार नाही आणि फोटो/PDF एका पानावर अचूक ऑटो-फिट बसेल */
+      /* प्रिंट फिक्स: एकही पेज कट होणार नाही आणि फाईल/फोटो अचूक एका पानावर बसेल */
       @media print {
         body * {
           visibility: hidden;
@@ -82,13 +82,17 @@
           justify-content: center;
           align-items: center;
         }
-        img,
-        iframe {
+        img {
           max-width: 100%;
           max-height: 100vh;
           object-fit: contain;
           page-break-inside: avoid;
           page-break-after: always;
+        }
+        iframe {
+          width: 100vw;
+          height: 100vh;
+          border: none;
         }
         @page {
           size: auto;
@@ -183,12 +187,6 @@
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <button
-              onclick="fetchOrders()"
-              class="bg-yellow-400 text-black px-3 py-1.5 rounded-xl text-xs font-black shadow hover:bg-yellow-300 flex items-center gap-1 transition"
-            >
-              🔄 फाईल्स सिंक/रिफ्रेश
-            </button>
             <span
               class="text-xs md:text-sm bg-black/40 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full font-bold"
             >
@@ -1032,7 +1030,7 @@
         window.open(url, "_blank");
       }
 
-      // परफेक्ट ऑटो-फिट प्रिंट फिक्स: एकही पेज किंवा फोटो कट होणार नाही, अचूक एका पानावर बसेल
+      // परफेक्ट ऑटो-फिट प्रिंट फिक्स: एकही पेज कट होणार नाही, अचूक एका पानावर बसेल
       function directPrintFiles(filesCsv, isAadhaar) {
         let files = filesCsv
           .split(",")
@@ -1054,7 +1052,7 @@
           }
         });
 
-        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 800); };<\/script></body></html>`;
+        html += `</div><script>window.onload = function() { setTimeout(function(){ window.print(); }, 800); };<\/script></body></html>`;
         printWin.document.write(html);
         printWin.document.close();
       }
