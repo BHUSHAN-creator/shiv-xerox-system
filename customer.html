@@ -10,6 +10,7 @@
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       @keyframes popIn {
         0% {
@@ -26,7 +27,7 @@
       }
     </style>
   </head>
-  <body class="bg-gray-100 font-sans p-4">
+  <body class="bg-white font-sans p-4 text-gray-800">
     <div
       class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-6 border border-gray-200"
     >
@@ -64,7 +65,7 @@
           <input
             type="text"
             id="customer_name"
-            class="w-full border rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-red-500"
+            class="w-full border rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-red-500 bg-white"
             placeholder="पूर्ण नाव टाका"
             required
           />
@@ -77,7 +78,7 @@
           <input
             type="file"
             id="files"
-            class="w-full border rounded-lg p-2 text-sm bg-gray-50 cursor-pointer"
+            class="w-full border rounded-lg p-2 text-sm bg-white cursor-pointer"
             multiple
             onchange="handleFileSelect()"
           />
@@ -88,9 +89,7 @@
         </div>
 
         <!-- Master Group Setting -->
-        <div
-          class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 space-y-2"
-        >
+        <div class="bg-white p-2.5 rounded-xl border border-gray-200 space-y-2">
           <p class="text-[10px] font-black text-gray-500 uppercase">
             ⚡ ग्रुप सेटिंग (सर्व फाईल्सना एकत्र लागू करा):
           </p>
@@ -165,7 +164,7 @@
               <input
                 type="number"
                 id="copies"
-                class="w-full border rounded-lg p-1.5 text-xs font-bold"
+                class="w-full border rounded-lg p-1.5 text-xs font-bold bg-white"
                 value="1"
                 min="1"
                 oninput="applyMasterToAll()"
@@ -188,7 +187,7 @@
           <input
             type="number"
             id="total_pages"
-            class="w-full border rounded-lg p-2 text-sm font-bold text-blue-600 bg-blue-50"
+            class="w-full border rounded-lg p-2 text-sm font-bold text-blue-600 bg-white"
             value="1"
             min="1"
             readonly
@@ -196,7 +195,7 @@
         </div>
 
         <div
-          class="grid grid-cols-2 gap-2 bg-red-50 p-3 rounded-xl border border-red-200 text-center"
+          class="grid grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-red-200 text-center"
         >
           <div>
             <span class="text-[10px] text-gray-600 font-bold block"
@@ -244,7 +243,7 @@
         <!-- UPI QR Section -->
         <div
           id="upiSection"
-          class="hidden bg-blue-50 p-3 rounded-xl border border-blue-200 text-center space-y-2"
+          class="hidden bg-white p-3 rounded-xl border border-blue-200 text-center space-y-2"
         >
           <p class="text-xs font-bold text-blue-800">
             स्कॅन करून वा खालील बटणावरून पेमेंट करा:
@@ -270,10 +269,124 @@
         </button>
       </form>
 
+      <!-- Free White Tools Quick Section for Customers -->
+      <div class="mt-4 pt-3 border-t border-gray-200 bg-white space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-gray-800"
+            >🧰 मोफत फोटो व PDF टूल्स</span
+          >
+          <div class="flex gap-1 text-[10px] font-bold">
+            <button
+              type="button"
+              onclick="toggleCustTool('cComp')"
+              class="px-2 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100"
+            >
+              Compress
+            </button>
+            <button
+              type="button"
+              onclick="toggleCustTool('cImgPdf')"
+              class="px-2 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100"
+            >
+              Img→PDF
+            </button>
+            <button
+              type="button"
+              onclick="toggleCustTool('cPass')"
+              class="px-2 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100"
+            >
+              Passport
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="cComp"
+          class="hidden p-2.5 rounded-xl border border-gray-200 bg-white space-y-2 text-xs"
+        >
+          <p class="font-bold">Compress Image (Target KB)</p>
+          <input
+            type="file"
+            id="ccFile"
+            accept="image/*"
+            class="w-full border rounded p-1 text-[11px]"
+          />
+          <div class="flex gap-2">
+            <input
+              type="number"
+              id="ccKB"
+              placeholder="Target KB (100)"
+              class="w-1/2 border rounded p-1 text-[11px]"
+            />
+            <button
+              type="button"
+              onclick="runCustCompress()"
+              class="w-1/2 bg-blue-600 text-white rounded font-bold text-[11px]"
+            >
+              Compress
+            </button>
+          </div>
+          <div id="ccOut" class="hidden text-center space-y-1">
+            <p id="ccInfo" class="text-[11px] font-bold text-green-700"></p>
+            <a
+              id="ccDl"
+              download="compressed.jpg"
+              class="inline-block bg-gray-900 text-white px-3 py-1 rounded text-[11px] font-bold"
+              >⬇️ Download</a
+            >
+          </div>
+        </div>
+
+        <div
+          id="cImgPdf"
+          class="hidden p-2.5 rounded-xl border border-gray-200 bg-white space-y-2 text-xs"
+        >
+          <p class="font-bold">Image to PDF (A4)</p>
+          <input
+            type="file"
+            id="cpFiles"
+            accept="image/*"
+            multiple
+            class="w-full border rounded p-1 text-[11px]"
+          />
+          <button
+            type="button"
+            onclick="runCustImgToPdf()"
+            class="w-full bg-blue-600 text-white py-1.5 rounded font-bold text-[11px]"
+          >
+            Generate & Download PDF
+          </button>
+        </div>
+
+        <div
+          id="cPass"
+          class="hidden p-2.5 rounded-xl border border-gray-200 bg-white space-y-2 text-xs"
+        >
+          <p class="font-bold">Passport Photo Sheet (3.5×4.5 cm)</p>
+          <input
+            type="file"
+            id="cpassFile"
+            accept="image/*"
+            onchange="runCustPassport()"
+            class="w-full border rounded p-1 text-[11px]"
+          />
+          <canvas
+            id="cpassCanvas"
+            class="w-full border rounded bg-white"
+          ></canvas>
+          <a
+            id="cpassDl"
+            download="passport_sheet.png"
+            class="block text-center bg-gray-900 text-white py-1 rounded text-[11px] font-bold"
+            >⬇️ Download Sheet</a
+          >
+        </div>
+      </div>
+
       <!-- Clean Success Box -->
       <div
         id="resultBox"
-        class="mt-4 hidden text-center p-6 bg-green-50 border-2 border-green-400 rounded-3xl shadow-2xl animate-pop space-y-3"
+        class="mt-4 hidden text-center p-6 bg-white border-2 border-green-400 rounded-3xl shadow-2xl animate-pop space-y-3"
       >
         <div class="text-4xl mb-1">🎉</div>
         <h3 class="text-xl font-extrabold text-green-700">
@@ -293,7 +406,7 @@
         </div>
         <div
           id="orderSummaryBadge"
-          class="text-[11px] font-bold text-blue-800 bg-blue-50 p-2 rounded-lg"
+          class="text-[11px] font-bold text-blue-800 bg-white border p-2 rounded-lg"
         ></div>
         <button
           onclick="location.reload()"
@@ -318,6 +431,91 @@
         a3_multiplier: 2.0,
       };
       let fileItems = [];
+
+      function toggleCustTool(id) {
+        ["cComp", "cImgPdf", "cPass"].forEach((x) => {
+          const el = document.getElementById(x);
+          if (x === id) el.classList.toggle("hidden");
+          else el.classList.add("hidden");
+        });
+      }
+
+      function runCustCompress() {
+        const f = document.getElementById("ccFile").files[0];
+        if (!f) return alert("फोटो निवडा!");
+        const targetKB =
+          parseFloat(document.getElementById("ccKB").value) || 100;
+        const r = new FileReader();
+        r.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = img.width;
+            c.height = img.height;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0);
+            let out = c.toDataURL("image/jpeg", 0.8);
+            for (let q = 0.9; q >= 0.1; q -= 0.05) {
+              const cand = c.toDataURL("image/jpeg", q);
+              out = cand;
+              if ((cand.length * 3) / 4 / 1024 <= targetKB) break;
+            }
+            const kb = ((out.length * 3) / 4 / 1024).toFixed(1);
+            document.getElementById("ccInfo").innerText =
+              `Original: ${(f.size / 1024).toFixed(1)} KB → After: ~${kb} KB`;
+            document.getElementById("ccDl").href = out;
+            document.getElementById("ccOut").classList.remove("hidden");
+          };
+          img.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      }
+
+      async function runCustImgToPdf() {
+        const files = document.getElementById("cpFiles").files;
+        if (!files.length) return alert("किमान एक फोटो निवडा!");
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+        for (let i = 0; i < files.length; i++) {
+          if (i > 0) doc.addPage();
+          const dataUrl = await new Promise((res) => {
+            const fr = new FileReader();
+            fr.onload = (e) => res(e.target.result);
+            fr.readAsDataURL(files[i]);
+          });
+          doc.addImage(dataUrl, "JPEG", 10, 10, 190, 277, undefined, "FAST");
+        }
+        doc.save("images_merged.pdf");
+      }
+
+      function runCustPassport() {
+        const f = document.getElementById("cpassFile").files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.getElementById("cpassCanvas");
+            c.width = 420;
+            c.height = 240;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            for (let row = 0; row < 2; row++) {
+              for (let col = 0; col < 4; col++) {
+                ctx.drawImage(img, 15 + col * 100, 12 + row * 112, 90, 105);
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.strokeRect(15 + col * 100, 12 + row * 112, 90, 105);
+              }
+            }
+            document.getElementById("cpassDl").href = c.toDataURL("image/png");
+          };
+          img.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      }
 
       async function fetchShopRates() {
         try {
@@ -497,7 +695,7 @@
           totalPagesSum += item.pages * item.copies;
 
           listDiv.innerHTML += `
-            <div class="bg-blue-50/70 border border-blue-200 p-2.5 rounded-xl text-[11px] space-y-1.5">
+            <div class="bg-white border border-gray-200 p-2.5 rounded-xl text-[11px] space-y-1.5">
               <div class="flex justify-between items-center">
                 <span class="font-black text-gray-800 truncate max-w-[185px]">📄 ${idx + 1}. ${item.file.name} (${item.pages} पान)</span>
                 <div class="flex items-center gap-1.5">

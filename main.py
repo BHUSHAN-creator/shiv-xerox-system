@@ -125,7 +125,8 @@ def init_db():
         default_schemes = [
             ("MahaDBT पोर्टल", "https://mahadbt.maharashtra.gov.in/", "शेतकरी व विद्यार्थी शिष्यवृत्ती व विविध अनुदान योजना"),
             ("MahaSARTHI (सारथी)", "https://mahasarthi.maharashtra.gov.in/", "छत्रपती शाहू महाराज संशोधन, प्रशिक्षण व मानव विकास संस्था योजना"),
-            ("आपले सरकार सेवा केंद्र", "https://aaplesarkar.mahaonline.gov.in/", "जात, उत्पन्न, रहिवासी दाखला व सर्व शासकीय प्रमाणपत्रे")
+            ("आपले सरकार सेवा केंद्र", "https://aaplesarkar.mahaonline.gov.in/", "जात, उत्पन्न, रहिवासी दाखला व सर्व शासकीय प्रमाणपत्रे"),
+            ("AgriStack फार्मर आयडी पोर्टल", "https://mhfr.agristack.gov.in/", "शेतकरी ओळखपत्र (Farmer ID) नोंदणी व तपासणी")
         ]
         cursor.executemany("INSERT INTO gov_schemes (title, url, description) VALUES (?, ?, ?)", default_schemes)
 
