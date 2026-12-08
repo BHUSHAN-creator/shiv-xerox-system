@@ -475,7 +475,7 @@
             <div class="card-box" style="margin: 0">
               <h4
                 style="
-                  margin: 0 0 14px;
+                  margin: 0 0 12px;
                   color: #15803d;
                   font-size: 16px;
                   font-weight: 800;
@@ -485,6 +485,37 @@
               >
                 🌾 AgriStack फार्मर आयडी (PVC / Smart Card)
               </h4>
+
+              <div
+                class="field-group"
+                style="
+                  background: #f0fdf4;
+                  border: 1px dashed #16a34a;
+                  border-radius: 10px;
+                  padding: 10px;
+                "
+              >
+                <label class="field-label" style="color: #166534"
+                  >📄 AgriStack Farmer ID PDF / फोटो अपलोड (Auto-Fill):</label
+                >
+                <input
+                  type="file"
+                  id="fidPdfAutoFile"
+                  accept="application/pdf,image/*"
+                  onchange="autoFillFarmerFromFile()"
+                  style="width: 100%; padding: 5px; background: #ffffff"
+                />
+                <span
+                  id="fidAutoStatus"
+                  style="
+                    display: block;
+                    font-size: 11px;
+                    color: #15803d;
+                    font-weight: 700;
+                    margin-top: 4px;
+                  "
+                ></span>
+              </div>
 
               <div class="field-group">
                 <label class="field-label">Farmer ID No:</label>
@@ -514,7 +545,6 @@
                   type="text"
                   id="fidAadhaar"
                   placeholder="1234 1234 1234"
-                  maxlength="14"
                   oninput="renderFarmerCard()"
                   style="width: 100%"
                 />
@@ -698,9 +728,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="field-label"
-                    >आधार / कार्ड क्रमांक (ऐच्छिक):</label
-                  >
+                  <label class="field-label">कार्ड क्रमांक (ऐच्छिक):</label>
                   <input
                     type="text"
                     id="idCardNoInput"
@@ -1653,6 +1681,9 @@
 
     <script>
       const API_URL = "";
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
       let allOrdersData = [];
       let allUdhariData = [];
       let allSchemesData = [];
@@ -1723,9 +1754,81 @@
         });
       }
 
-      // === AgriStack Farmer ID PVC Card ===
+      // === AgriStack Farmer ID PVC Card + Auto-Fill from PDF/Image ===
       let fidPhotoImg = null;
       let fidLandRows = [];
+
+      async function autoFillFarmerFromFile() {
+        const f = document.getElementById("fidPdfAutoFile").files[0];
+        if (!f) return;
+        const statusEl = document.getElementById("fidAutoStatus");
+        statusEl.innerText = "⏳ फाईलमधून माहिती वाचत आहे...";
+
+        let extractedText = "";
+        try {
+          if (
+            f.type === "application/pdf" ||
+            f.name.toLowerCase().endsWith(".pdf")
+          ) {
+            const buf = await f.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              extractedText +=
+                " " + content.items.map((it) => it.str).join(" ");
+            }
+          } else {
+            const r = new FileReader();
+            r.onload = (e) => {
+              fidPhotoImg = new Image();
+              fidPhotoImg.onload = () => renderFarmerCard();
+              fidPhotoImg.src = e.target.result;
+            };
+            r.readAsDataURL(f);
+            statusEl.innerText =
+              "✅ फोटो लोड झाला; उर्वरित माहिती टाइप करा किंवा तपासा.";
+            renderFarmerCard();
+            return;
+          }
+
+          const fidMatch = extractedText.match(
+            /\b\d{2,4}\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{2}\b/,
+          );
+          if (fidMatch)
+            document.getElementById("fidNumber").value = fidMatch[0].trim();
+
+          const mobMatch = extractedText.match(/\b[6-9]\d{9}\b/);
+          if (mobMatch)
+            document.getElementById("fidMobile").value = mobMatch[0].trim();
+
+          const dobMatch = extractedText.match(/\b\d{2}[-\/]\d{2}[-\/]\d{4}\b/);
+          if (dobMatch)
+            document.getElementById("fidDob").value = dobMatch[0].replace(
+              /\//g,
+              "-",
+            );
+
+          const nameEnMatch = extractedText.match(
+            /(?:Name|Farmer Name)\s*[:\-]?\s*([A-Za-z ]{3,40})/i,
+          );
+          if (nameEnMatch)
+            document.getElementById("fidNameEn").value = nameEnMatch[1].trim();
+
+          const addrMatch = extractedText.match(
+            /(?:Address|पत्ता)\s*[:\-]?\s*([^\n]{6,80})/i,
+          );
+          if (addrMatch)
+            document.getElementById("fidAddress").value = addrMatch[1].trim();
+
+          statusEl.innerText =
+            "✅ PDF मधील उपलब्ध माहिती ऑटो-फिल केली आहे (आवश्यक असल्यास दुरुस्ती करा).";
+        } catch (err) {
+          statusEl.innerText =
+            "ℹ️ PDF स्कॅन/इमेज स्वरूपात असल्यास माहिती मॅन्युअली भरा.";
+        }
+        renderFarmerCard();
+      }
 
       function loadFarmerPhoto() {
         const f = document.getElementById("fidPhoto").files[0];
@@ -1778,6 +1881,19 @@
         });
       }
 
+      function drawFarmerWatermark(ctx, w, h) {
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-0.26);
+        ctx.fillStyle = "rgba(21, 128, 61, 0.08)";
+        ctx.font = "bold 42px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🌾 FARMER ID • AGRISTACK", 0, -25);
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText("PERSONAL USE ONLY", 0, 22);
+        ctx.restore();
+      }
+
       function renderFarmerCard() {
         const fCanvas = document.getElementById("fidFrontCanvas");
         const bCanvas = document.getElementById("fidBackCanvas");
@@ -1801,99 +1917,131 @@
           document.getElementById("fidAddress").value ||
           "मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव";
 
+        // Front PVC Card (856 x 540)
         fCanvas.width = 856;
         fCanvas.height = 540;
         const fctx = fCanvas.getContext("2d");
         fctx.fillStyle = "#ffffff";
         fctx.fillRect(0, 0, 856, 540);
+        drawFarmerWatermark(fctx, 856, 540);
+
         fctx.fillStyle = "#166534";
-        fctx.fillRect(0, 0, 856, 78);
+        fctx.fillRect(0, 0, 856, 72);
         fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 28px sans-serif";
-        fctx.fillText("AgriStack | फार्मर आयडी कार्ड (Farmer ID)", 28, 49);
+        fctx.font = "bold 26px sans-serif";
+        fctx.fillText(
+          "आता बनवा फार्मर आयडी चे स्मार्ट कार्ड (AgriStack)",
+          24,
+          46,
+        );
 
         fctx.strokeStyle = "#166534";
         fctx.lineWidth = 3;
-        fctx.strokeRect(32, 108, 160, 195);
+        fctx.strokeRect(28, 92, 150, 185);
         if (fidPhotoImg) {
-          fctx.drawImage(fidPhotoImg, 34, 110, 156, 191);
+          fctx.drawImage(fidPhotoImg, 30, 94, 146, 181);
         } else {
           fctx.fillStyle = "#f9fafb";
-          fctx.fillRect(34, 110, 156, 191);
+          fctx.fillRect(30, 94, 146, 181);
           fctx.fillStyle = "#6b7280";
-          fctx.font = "bold 16px sans-serif";
-          fctx.fillText("PHOTO", 80, 210);
+          fctx.font = "bold 15px sans-serif";
+          fctx.fillText("PHOTO", 78, 190);
         }
 
         fctx.fillStyle = "#111827";
-        fctx.font = "bold 21px sans-serif";
-        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 136);
+        fctx.font = "bold 20px sans-serif";
+        fctx.fillText(`नाव / Name: ${nameMr}`, 200, 118);
         fctx.fillStyle = "#374151";
-        fctx.font = "17px sans-serif";
-        fctx.fillText(nameEn, 220, 164);
+        fctx.font = "16px sans-serif";
+        fctx.fillText(nameEn, 200, 144);
         fctx.fillStyle = "#111827";
-        fctx.font = "bold 18px sans-serif";
-        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 198);
-        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 230);
-        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 262);
+        fctx.font = "bold 17px sans-serif";
+        fctx.fillText(`जन्म दि. / DOB: ${dob}   |   लिंग: ${gender}`, 200, 176);
+        fctx.fillText(`मोबाईल नं.: ${mobile}`, 200, 206);
         if (aadhaarVal) {
-          fctx.fillText(`आधार क्र. / ID No: ${aadhaarVal}`, 220, 294);
+          fctx.fillText(`आधार क्र. / Aadhaar No: ${aadhaarVal}`, 200, 236);
         }
 
         fctx.fillStyle = "#15803d";
-        fctx.fillRect(32, 352, 792, 68);
+        fctx.fillRect(28, 292, 800, 56);
         fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 29px sans-serif";
-        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 56, 396);
+        fctx.font = "bold 26px sans-serif";
+        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 48, 329);
 
-        fctx.fillStyle = "#4b5563";
-        fctx.font = "15px sans-serif";
+        fctx.fillStyle = "#1f2937";
+        fctx.font = "13px sans-serif";
         fctx.fillText(
-          "शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | CSC केंद्र प्रिंट प्रत",
-          32,
-          490,
+          "हे कार्ड फक्त वैयक्तिक वापरासाठी असणार आहे, सरकारी कामासाठी स्वीकृत नसेल. dropcard / agri stack संदर्भ.",
+          28,
+          374,
+        );
+        fctx.fillStyle = "#991b1b";
+        fctx.font = "bold 13px sans-serif";
+        fctx.fillText(
+          "टीप : हे कार्ड केवळ वैयक्तिक वापरासाठी आहे आणि अधिकृत सरकारी आयडी म्हणून वैध नाही.",
+          28,
+          515,
         );
 
+        // Back PVC Card (856 x 540)
         bCanvas.width = 856;
         bCanvas.height = 540;
         const bctx = bCanvas.getContext("2d");
         bctx.fillStyle = "#ffffff";
         bctx.fillRect(0, 0, 856, 540);
+        drawFarmerWatermark(bctx, 856, 540);
+
         bctx.fillStyle = "#166534";
-        bctx.fillRect(0, 0, 856, 62);
+        bctx.fillRect(0, 0, 856, 58);
         bctx.fillStyle = "#ffffff";
-        bctx.font = "bold 22px sans-serif";
+        bctx.font = "bold 21px sans-serif";
         bctx.fillText(
           "संपूर्ण पत्ता व जमिनीची माहिती (Address & Land Details)",
-          28,
-          40,
+          24,
+          37,
         );
+
         bctx.fillStyle = "#111827";
-        bctx.font = "bold 19px sans-serif";
-        bctx.fillText(`पत्ता / Address: ${addr}`, 32, 102);
+        bctx.font = "bold 17px sans-serif";
+        bctx.fillText(`पत्ता: ${addr}`, 28, 88);
 
         bctx.fillStyle = "#dcfce7";
-        bctx.fillRect(32, 132, 792, 38);
+        bctx.fillRect(28, 108, 800, 34);
         bctx.fillStyle = "#14532d";
-        bctx.font = "bold 17px sans-serif";
-        bctx.fillText("जिल्हा", 44, 157);
-        bctx.fillText("तालुका", 175, 157);
-        bctx.fillText("गाव", 310, 157);
-        bctx.fillText("खाते नं", 500, 157);
-        bctx.fillText("गट नं", 610, 157);
-        bctx.fillText("क्षेत्र (हे.)", 720, 157);
+        bctx.font = "bold 15px sans-serif";
+        bctx.fillText("जिल्हा", 38, 130);
+        bctx.fillText("तालुका", 165, 130);
+        bctx.fillText("गाव", 295, 130);
+        bctx.fillText("खाते नं", 490, 130);
+        bctx.fillText("गट नं", 600, 130);
+        bctx.fillText("क्षेत्र (हे.)", 715, 130);
 
         bctx.fillStyle = "#111827";
-        bctx.font = "17px sans-serif";
-        fidLandRows.slice(0, 5).forEach((r, idx) => {
-          const y = 202 + idx * 40;
-          bctx.fillText(r.dist, 44, y);
-          bctx.fillText(r.tal, 175, y);
-          bctx.fillText(r.vill, 310, y);
-          bctx.fillText(r.khata, 500, y);
-          bctx.fillText(r.survey, 610, y);
-          bctx.fillText(r.area, 720, y);
+        bctx.font = "15px sans-serif";
+        fidLandRows.slice(0, 4).forEach((r, idx) => {
+          const y = 166 + idx * 34;
+          bctx.fillText(r.dist, 38, y);
+          bctx.fillText(r.tal, 165, y);
+          bctx.fillText(r.vill, 295, y);
+          bctx.fillText(r.khata, 490, y);
+          bctx.fillText(r.survey, 600, y);
+          bctx.fillText(r.area, 715, y);
         });
+
+        bctx.fillStyle = "#374151";
+        bctx.font = "12.5px sans-serif";
+        bctx.fillText(
+          "कार्ड तयार करण्यासाठी dropcard वर खाते तयार करा; नाव, पत्ता, फोटो, आधार क्र., मोबाईल, फार्मर आयडी, जन्म दि. व जमीन माहिती agri stack वर उपलब्ध.",
+          28,
+          335,
+        );
+        bctx.fillStyle = "#991b1b";
+        bctx.font = "bold 13px sans-serif";
+        bctx.fillText(
+          "टीप : हे कार्ड केवळ वैयक्तिक वापरासाठी आहे आणि अधिकृत सरकारी आयडी म्हणून वैध नाही.",
+          28,
+          515,
+        );
       }
 
       function downloadFarmerCardPng() {
@@ -1908,7 +2056,7 @@
         ctx.drawImage(document.getElementById("fidBackCanvas"), 12, 568);
         const a = document.createElement("a");
         a.href = combined.toDataURL("image/png");
-        a.download = "AgriStack_Farmer_ID_Card.png";
+        a.download = "AgriStack_Farmer_ID_PVC_Card.png";
         a.click();
       }
 
@@ -2003,7 +2151,7 @@
         if (cardNo) {
           ctx.fillStyle = "#111827";
           ctx.font = "bold 14px sans-serif";
-          ctx.fillText(`Card No: ${cardNo}`, 25, 408);
+          ctx.fillText(`No: ${cardNo}`, 25, 408);
         }
         document.getElementById("idDownloadLink").href =
           c.toDataURL("image/png");
