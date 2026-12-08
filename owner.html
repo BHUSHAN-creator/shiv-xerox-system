@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - ओनर डॅशबोर्ड</title>
     <link
-      href="[https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css](https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css)"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
       rel="stylesheet"
     />
     <link
-      href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@500;700;900&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@500;700;900&display=swap)"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)"></script>
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js)"></script>
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js)"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       body {
         font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
@@ -968,7 +968,7 @@
               type="text"
               id="shopPortalUrl"
               class="w-full border-2 border-red-400 rounded-xl p-2.5 text-xs md:text-sm text-center font-bold bg-yellow-50"
-              value="[https://shiv-xerox-system.onrender.com/customer.html](https://shiv-xerox-system.onrender.com/customer.html)"
+              value="https://shiv-xerox-system.onrender.com/customer.html"
               oninput="generateCustomQR()"
             />
           </div>
@@ -2325,12 +2325,12 @@
           window.location.href = `whatsapp://send?text=${encoded}`;
         } else if (type === "web") {
           window.open(
-            `[https://web.whatsapp.com/send?text=$](https://web.whatsapp.com/send?text=$){encoded}`,
+            `https://web.whatsapp.com/send?text=${encoded}`,
             "_blank",
           );
         } else {
           window.open(
-            `[https://api.whatsapp.com/send?text=$](https://api.whatsapp.com/send?text=$){encoded}`,
+            `https://api.whatsapp.com/send?text=${encoded}`,
             "_blank",
           );
         }
@@ -2764,7 +2764,7 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर १.५ सेकंदांनी अत्यंत जलद ऑटो-सिंक (बिना बटण)
+      // दर १.५ सेकंदांनी जलद ऑटो-सिंक (बिना बटण)
       setInterval(() => {
         if (
           !document
