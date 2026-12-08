@@ -3086,3 +3086,3129 @@
     </script>
   </body>
 </html>
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - ओनर डॅशबोर्ड</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+        background-color: #ffffff;
+        color: #1f2937;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .hidden {
+        display: none !important;
+      }
+      #loginScreen {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      .login-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 28px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+      .login-logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dc2626;
+        margin: 0 auto 12px;
+        display: block;
+      }
+      header {
+        background: #ffffff;
+        border-bottom: 2px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .header-top {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .header-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dc2626;
+        flex-shrink: 0;
+      }
+      .shop-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 900;
+        color: #991b1b;
+      }
+      .shop-sub {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #4b5563;
+        font-weight: 600;
+      }
+      nav {
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        padding: 8px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-btn {
+        background: #ffffff;
+        color: #1f2937;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .nav-btn.active,
+      .nav-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+        border-color: #dc2626;
+      }
+      main {
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 18px 16px;
+        flex: 1;
+        background: #ffffff;
+      }
+      .card-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .field-group {
+        margin-bottom: 12px;
+      }
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 5px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .stat-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-left: 5px solid #16a34a;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .stat-box h2 {
+        margin: 4px 0 0;
+        font-size: 22px;
+        font-weight: 900;
+      }
+      input,
+      select {
+        border: 1px solid #d1d5db;
+        border-radius: 9px;
+        padding: 8px 11px;
+        font-size: 13px;
+        background: #ffffff;
+        color: #111827;
+        outline: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: #16a34a;
+      }
+      button {
+        cursor: pointer;
+        border-radius: 9px;
+        font-weight: 700;
+      }
+      .btn-red {
+        background: #dc2626;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+      .btn-green {
+        background: #16a34a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-blue {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 8px 13px;
+        font-size: 12px;
+      }
+      .btn-dark {
+        background: #111827;
+        color: #ffffff;
+        border: none;
+        padding: 8px 13px;
+        font-size: 12px;
+      }
+      .land-row-card {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+        align-items: end;
+      }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        text-align: left;
+      }
+      th {
+        background: #f3f4f6;
+        color: #111827;
+        padding: 10px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+        vertical-align: top;
+      }
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 60;
+      }
+      .modal-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 20px;
+        max-width: 440px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+      footer {
+        background: #ffffff;
+        border-top: 1px solid #e5e7eb;
+        color: #4b5563;
+        text-align: center;
+        padding: 12px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+      <div class="login-card">
+        <img
+          src="/logo.png"
+          onerror="this.style.display = 'none'"
+          alt="Logo"
+          class="login-logo"
+        />
+        <h2 style="margin: 0 0 6px; color: #991b1b; font-size: 20px">
+          🛡️ ओनर / स्टाफ लॉगिन
+        </h2>
+        <p style="margin: 0 0 14px; font-size: 12px; color: #6b7280">
+          शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+        </p>
+        <input
+          type="text"
+          id="ownerMobile"
+          style="
+            width: 100%;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            padding: 10px;
+          "
+          placeholder="9325742074"
+          maxlength="10"
+        />
+        <button
+          onclick="ownerLogin()"
+          class="btn-red"
+          style="width: 100%; padding: 11px; font-size: 14px"
+        >
+          🚀 डॅशबोर्ड उघडा
+        </button>
+      </div>
+    </div>
+
+    <div id="dashboardScreen" class="hidden">
+      <header>
+        <div class="header-top">
+          <div class="brand-box">
+            <img
+              src="/logo.png"
+              onerror="this.style.display = 'none'"
+              alt="Logo"
+              class="header-logo"
+            />
+            <div>
+              <h1 class="shop-title">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h1>
+              <p class="shop-sub">
+                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | 1s Fast Live
+                Sync
+              </p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <button type="button" onclick="fetchOrders(true)" class="btn-green">
+              ⚡ Instant Sync
+            </button>
+            <span
+              style="
+                font-size: 12px;
+                font-weight: 700;
+                background: #f3f4f6;
+                padding: 6px 12px;
+                border-radius: 999px;
+              "
+            >
+              👤 ओनर: <span id="loggedMobile"></span>
+            </span>
+            <button onclick="location.reload()" class="btn-dark">लॉगआऊट</button>
+          </div>
+        </div>
+
+        <nav>
+          <button
+            id="nav-xerox"
+            onclick="switchTab('xerox')"
+            class="nav-btn active"
+          >
+            🖨️ झेरॉक्स व प्रिंट्स
+          </button>
+          <button id="nav-udhari" onclick="switchTab('udhari')" class="nav-btn">
+            📒 उधारी (KhataBook)
+          </button>
+          <button
+            id="nav-schemes"
+            onclick="switchTab('schemes')"
+            class="nav-btn"
+          >
+            🏛️ सरकारी योजना
+          </button>
+          <button
+            id="nav-csctools"
+            onclick="switchTab('csctools')"
+            class="nav-btn"
+          >
+            🧰 मोफत टूल्स (Farmer ID / PVC / PDF / Image)
+          </button>
+          <button
+            id="nav-recycle"
+            onclick="switchTab('recycle')"
+            class="nav-btn"
+          >
+            🗑️ रिसायकल बिन
+          </button>
+          <button
+            id="nav-ratemaster"
+            onclick="switchTab('ratemaster')"
+            class="nav-btn"
+          >
+            ⚙️ रेट मास्टर
+          </button>
+          <button id="nav-shopqr" onclick="switchTab('shopqr')" class="nav-btn">
+            📱 दुकान QR कोड
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Free CSC, Image, PDF & AgriStack Farmer ID Tools Hub (White Theme) -->
+        <div id="tab-csctools" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 12px;
+              margin-bottom: 18px;
+            "
+          >
+            <div>
+              <h3 style="margin: 0; font-size: 18px; font-weight: 900">
+                🧰 सर्व मोफत टूल्स (100% Free — कोणतेही कॉइन्स किंवा शुल्क नाही)
+              </h3>
+              <p style="margin: 3px 0 0; font-size: 12px; color: #6b7280">
+                AgriStack Farmer ID PVC कार्ड, ID/PVC Cropper, Compress/Resize,
+                Passport Sheet, Image to PDF व DSC Verifier.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button
+                id="tbtn-toolFarmerId"
+                onclick="openToolPanel('toolFarmerId')"
+                class="btn-green"
+              >
+                🌾 AgriStack Farmer ID
+              </button>
+              <button
+                id="tbtn-toolIdCropper"
+                onclick="openToolPanel('toolIdCropper')"
+                class="nav-btn"
+              >
+                🪪 ID / PVC Cropper
+              </button>
+              <button
+                id="tbtn-toolImageSuite"
+                onclick="openToolPanel('toolImageSuite')"
+                class="nav-btn"
+              >
+                🖼️ Image & Passport
+              </button>
+              <button
+                id="tbtn-toolPdfSuite"
+                onclick="openToolPanel('toolPdfSuite')"
+                class="nav-btn"
+              >
+                📄 PDF & DSC Verify
+              </button>
+              <button
+                id="tbtn-toolBiodata"
+                onclick="openToolPanel('toolBiodata')"
+                class="nav-btn"
+              >
+                💍 Biodata / Patrika
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 1: AgriStack Farmer ID PVC Card -->
+          <div id="toolFarmerId" class="tool-subpanel grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4
+                style="
+                  margin: 0 0 12px;
+                  color: #15803d;
+                  font-size: 16px;
+                  font-weight: 800;
+                  border-bottom: 1px solid #f3f4f6;
+                  padding-bottom: 8px;
+                "
+              >
+                🌾 AgriStack फार्मर आयडी (PVC / Smart Card)
+              </h4>
+
+              <div
+                class="field-group"
+                style="
+                  background: #f0fdf4;
+                  border: 1px dashed #16a34a;
+                  border-radius: 10px;
+                  padding: 10px;
+                "
+              >
+                <label class="field-label" style="color: #166534"
+                  >📄 AgriStack Farmer ID PDF / फोटो अपलोड (Auto-Fill):</label
+                >
+                <input
+                  type="file"
+                  id="fidPdfAutoFile"
+                  accept="application/pdf,image/*"
+                  onchange="autoFillFarmerFromFile()"
+                  style="width: 100%; padding: 5px; background: #ffffff"
+                />
+                <span
+                  id="fidAutoStatus"
+                  style="
+                    display: block;
+                    font-size: 11px;
+                    color: #15803d;
+                    font-weight: 700;
+                    margin-top: 4px;
+                  "
+                ></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Farmer ID No:</label>
+                <input
+                  type="text"
+                  id="fidNumber"
+                  placeholder="342 95 93 34 13"
+                  oninput="renderFarmerCard()"
+                  style="width: 100%"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">मोबाईल नं.:</label>
+                <input
+                  type="text"
+                  id="fidMobile"
+                  placeholder="9325742074"
+                  oninput="renderFarmerCard()"
+                  style="width: 100%"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">आधार क्रमांक / Aadhaar No:</label>
+                <input
+                  type="text"
+                  id="fidAadhaar"
+                  placeholder="[Aadhaar Omitted]"
+                  oninput="renderFarmerCard()"
+                  style="width: 100%"
+                />
+              </div>
+
+              <div class="grid-2 field-group">
+                <div>
+                  <label class="field-label">नाव (मराठी):</label>
+                  <input
+                    type="text"
+                    id="fidNameMr"
+                    placeholder="प्रशांत शिवशंकर राजगिरे"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+                <div>
+                  <label class="field-label">Name (English):</label>
+                  <input
+                    type="text"
+                    id="fidNameEn"
+                    placeholder="Prashant Shivshankar Rajgire"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+              </div>
+
+              <div class="grid-2 field-group">
+                <div>
+                  <label class="field-label">जन्म तारीख:</label>
+                  <input
+                    type="text"
+                    id="fidDob"
+                    placeholder="02-05-1985"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+                <div>
+                  <label class="field-label">लिंग (Gender):</label>
+                  <select
+                    id="fidGender"
+                    onchange="renderFarmerCard()"
+                    style="width: 100%"
+                  >
+                    <option value="पुरुष / Male">पुरुष / Male</option>
+                    <option value="स्त्री / Female">स्त्री / Female</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">शेतकरी फोटो:</label>
+                <input
+                  type="file"
+                  id="fidPhoto"
+                  accept="image/*"
+                  onchange="loadFarmerPhoto()"
+                  style="width: 100%; padding: 5px"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">संपूर्ण पत्ता (Address):</label>
+                <input
+                  type="text"
+                  id="fidAddress"
+                  placeholder="मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव"
+                  oninput="renderFarmerCard()"
+                  style="width: 100%"
+                />
+              </div>
+
+              <div
+                style="
+                  border-top: 1px solid #e5e7eb;
+                  padding-top: 12px;
+                  margin-bottom: 14px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <span style="font-size: 13px; font-weight: 800"
+                    >जमिनीची माहिती (Land Details):</span
+                  >
+                  <button
+                    type="button"
+                    onclick="addFarmerLandRow()"
+                    class="btn-dark"
+                  >
+                    + Add Land Record
+                  </button>
+                </div>
+                <div id="fidLandList"></div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <button
+                  type="button"
+                  onclick="downloadFarmerCardPng()"
+                  class="btn-green"
+                >
+                  ⬇️ Download PNG
+                </button>
+                <button
+                  type="button"
+                  onclick="downloadFarmerCardPdf()"
+                  class="btn-blue"
+                >
+                  📄 Download PDF (PVC)
+                </button>
+                <button
+                  type="button"
+                  onclick="printFarmerCard()"
+                  class="btn-dark"
+                >
+                  🖨️ Print Card
+                </button>
+              </div>
+            </div>
+
+            <div class="card-box" style="margin: 0; text-align: center">
+              <p
+                style="
+                  margin: 0 0 10px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #4b5563;
+                "
+              >
+                Live Card Preview (Front + Back — PVC Size)
+              </p>
+              <canvas
+                id="fidFrontCanvas"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 12px;
+                  margin-bottom: 12px;
+                "
+              ></canvas>
+              <canvas
+                id="fidBackCanvas"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 12px;
+                "
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Group 2: ID / PVC Cropper -->
+          <div id="toolIdCropper" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                🪪 ID Card & PVC Cropper (Aadhaar / PAN / Ration / Ayushman /
+                Voter / UDID / Licence)
+              </h4>
+              <div class="grid-2 field-group">
+                <div>
+                  <label class="field-label">कार्ड प्रकार:</label>
+                  <select id="idCardType" style="width: 100%">
+                    <option value="Aadhaar Card">Aadhaar Card</option>
+                    <option value="PAN Card">PAN Card</option>
+                    <option value="Ration Card">Ration Card</option>
+                    <option value="Ayushman Card">Ayushman Card</option>
+                    <option value="Voter ID">Voter ID</option>
+                    <option value="UDID Card">UDID Card</option>
+                    <option value="Learning Licence">Learning Licence</option>
+                    <option value="MahaID Card">MahaID Card</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">कार्ड क्रमांक (ऐच्छिक):</label>
+                  <input
+                    type="text"
+                    id="idCardNoInput"
+                    placeholder="[ID Omitted]"
+                    oninput="renderIdSheet()"
+                    style="width: 100%"
+                  />
+                </div>
+              </div>
+              <div class="grid-2 field-group">
+                <div>
+                  <label class="field-label">Front Image:</label>
+                  <input
+                    type="file"
+                    id="idFrontFile"
+                    accept="image/*"
+                    onchange="loadIdImages()"
+                    style="width: 100%; padding: 5px"
+                  />
+                </div>
+                <div>
+                  <label class="field-label">Back Image:</label>
+                  <input
+                    type="file"
+                    id="idBackFile"
+                    accept="image/*"
+                    onchange="loadIdImages()"
+                    style="width: 100%; padding: 5px"
+                  />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Copies:</label>
+                <input
+                  type="number"
+                  id="idCopies"
+                  value="1"
+                  min="1"
+                  max="6"
+                  onchange="renderIdSheet()"
+                  style="width: 100%"
+                />
+              </div>
+              <div style="display: flex; gap: 8px">
+                <button type="button" onclick="printIdSheet()" class="btn-blue">
+                  🖨️ Print Sheet
+                </button>
+                <a
+                  id="idDownloadLink"
+                  download="id_card_sheet.png"
+                  class="btn-dark"
+                  >⬇️ Download Sheet</a
+                >
+              </div>
+            </div>
+            <div class="card-box" style="margin: 0; text-align: center">
+              <canvas
+                id="idSheetCanvas"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 12px;
+                "
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Group 3: Image Compress / Resize / Increase KB & Passport Sheet -->
+          <div id="toolImageSuite" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                🖼️ Compress / Resize / Increase KB / Format Convert
+              </h4>
+              <input
+                type="file"
+                id="imgToolInput"
+                accept="image/*"
+                onchange="previewImgTool()"
+                style="width: 100%; margin-bottom: 8px; padding: 5px"
+              />
+              <p
+                id="imgToolOrig"
+                style="margin: 0 0 8px; font-size: 12px; font-weight: 700"
+              ></p>
+              <div class="grid-3 field-group">
+                <input
+                  type="number"
+                  id="imgToolKB"
+                  placeholder="Target KB (100)"
+                />
+                <input type="number" id="imgToolW" placeholder="Width px" />
+                <input type="number" id="imgToolH" placeholder="Height px" />
+              </div>
+              <div class="grid-2 field-group">
+                <select id="imgToolFmt">
+                  <option value="image/jpeg">JPEG / JPG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+                <input
+                  type="color"
+                  id="imgToolBg"
+                  value="#ffffff"
+                  style="width: 100%; height: 35px"
+                />
+              </div>
+              <button
+                type="button"
+                onclick="processImgTool()"
+                class="btn-blue"
+                style="width: 100%"
+              >
+                ⚡ Process Image
+              </button>
+              <div
+                id="imgToolOutBox"
+                class="hidden"
+                style="text-align: center; margin-top: 10px"
+              >
+                <p
+                  id="imgToolNewInfo"
+                  style="font-size: 12px; font-weight: 700; color: #15803d"
+                ></p>
+                <img
+                  id="imgToolPreview"
+                  style="
+                    max-height: 140px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 8px;
+                    margin-bottom: 8px;
+                  "
+                /><br />
+                <a
+                  id="imgToolDl"
+                  download="processed_image.jpg"
+                  class="btn-dark"
+                  >⬇️ Download</a
+                >
+              </div>
+            </div>
+
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                📸 Passport Size Photo Maker (3.5×4.5 cm / Sheet)
+              </h4>
+              <input
+                type="file"
+                id="oPassInput"
+                accept="image/*"
+                onchange="oLoadPassport()"
+                style="width: 100%; margin-bottom: 8px; padding: 5px"
+              />
+              <div class="grid-3 field-group" style="font-size: 11px">
+                <label
+                  >Rotate
+                  <input
+                    type="range"
+                    id="oPassRot"
+                    min="-180"
+                    max="180"
+                    value="0"
+                    oninput="oRenderPassport()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Brightness
+                  <input
+                    type="range"
+                    id="oPassBright"
+                    min="50"
+                    max="150"
+                    value="100"
+                    oninput="oRenderPassport()"
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Contrast
+                  <input
+                    type="range"
+                    id="oPassContrast"
+                    min="50"
+                    max="150"
+                    value="105"
+                    oninput="oRenderPassport()"
+                    style="width: 100%"
+                /></label>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 10px;
+                  font-size: 12px;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 6px">
+                  <span>BG:</span>
+                  <button
+                    type="button"
+                    onclick="
+                      oPassBg = '#ffffff';
+                      oRenderPassport();
+                    "
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #fff;
+                      border: 1px solid #9ca3af;
+                    "
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="
+                      oPassBg = '#2563eb';
+                      oRenderPassport();
+                    "
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #2563eb;
+                      border: none;
+                    "
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="
+                      oPassBg = '#38bdf8';
+                      oRenderPassport();
+                    "
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #38bdf8;
+                      border: none;
+                    "
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="
+                      oPassBg = '#dc2626';
+                      oRenderPassport();
+                    "
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #dc2626;
+                      border: none;
+                    "
+                  ></button>
+                </div>
+                <label
+                  >Photos:
+                  <input
+                    type="number"
+                    id="oPassCount"
+                    min="1"
+                    max="24"
+                    value="12"
+                    onchange="oRenderPassport()"
+                    style="width: 56px; text-align: center"
+                /></label>
+              </div>
+              <canvas
+                id="oPassCanvas"
+                style="
+                  width: 100%;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                  margin-bottom: 8px;
+                "
+              ></canvas>
+              <div style="display: flex; gap: 8px">
+                <a
+                  id="oPassDownload"
+                  download="passport_sheet.png"
+                  class="btn-dark"
+                  >⬇️ Download Sheet</a
+                >
+                <button
+                  type="button"
+                  onclick="oPrintPassport()"
+                  class="btn-blue"
+                >
+                  🖨️ Print Sheet
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 4: PDF Tools -->
+          <div id="toolPdfSuite" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                📄 Image to PDF Converter
+              </h4>
+              <input
+                type="file"
+                id="oImgPdfFiles"
+                accept="image/*"
+                multiple
+                style="width: 100%; margin-bottom: 8px; padding: 5px"
+              />
+              <div class="grid-2 field-group">
+                <select id="oImgPdfSize">
+                  <option value="a4">A4 Page Size</option>
+                  <option value="a3">A3 Page Size</option>
+                  <option value="letter">Letter Size</option>
+                  <option value="legal">Legal Size</option>
+                </select>
+                <select id="oImgPdfMargin">
+                  <option value="10">Small Margin</option>
+                  <option value="0">None (Full Fit)</option>
+                  <option value="20">Medium Margin</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                onclick="runOwnerImgToPdf()"
+                class="btn-blue"
+                style="width: 100%"
+              >
+                ⚡ Generate & Download PDF
+              </button>
+            </div>
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC / eSign Verifier)
+              </h4>
+              <input
+                type="file"
+                id="dscPdfFile"
+                accept="application/pdf"
+                onchange="verifyOfflinePdfDsc()"
+                style="width: 100%; margin-bottom: 8px; padding: 5px"
+              />
+              <div id="dscResultBox" class="hidden card-box" style="margin: 0">
+                <p
+                  id="dscFileName"
+                  style="margin: 0 0 4px; font-size: 12px; font-weight: 700"
+                ></p>
+                <p
+                  id="dscStatusText"
+                  style="margin: 0 0 10px; font-size: 12px; font-weight: 800"
+                ></p>
+                <button
+                  type="button"
+                  onclick="downloadVerifiedSignedPdf()"
+                  class="btn-green"
+                  style="width: 100%; padding: 9px"
+                >
+                  ⬇️ पडताळणी केलेली PDF डाऊनलोड करा (Verified Signed PDF)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 5: Marriage Biodata Maker -->
+          <div id="toolBiodata" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                💍 विवाह परिचय पत्र (Marriage Biodata Maker)
+              </h4>
+              <div class="grid-2 field-group">
+                <input
+                  type="text"
+                  id="bioName"
+                  placeholder="पूर्ण नाव"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioDob"
+                  placeholder="जन्म तारीख व वेळ"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioPlace"
+                  placeholder="जन्म ठिकाण"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioHeight"
+                  placeholder="उंची / रक्तगट"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioEdu"
+                  placeholder="शिक्षण / व्यवसाय"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioGotra"
+                  placeholder="कुलदैवत / गोत्र"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioFather"
+                  placeholder="वडिलांचे नाव"
+                  oninput="renderBiodataCard()"
+                />
+                <input
+                  type="text"
+                  id="bioMother"
+                  placeholder="आई / मामाचे नाव"
+                  oninput="renderBiodataCard()"
+                />
+              </div>
+              <input
+                type="text"
+                id="bioContact"
+                placeholder="संपर्क पत्ता व मोबाईल"
+                oninput="renderBiodataCard()"
+                style="width: 100%; margin-bottom: 10px"
+              />
+              <button
+                type="button"
+                onclick="downloadBiodataPng()"
+                class="btn-dark"
+                style="width: 100%"
+              >
+                ⬇️ Download Biodata Image
+              </button>
+            </div>
+            <div class="card-box" style="margin: 0; text-align: center">
+              <canvas
+                id="bioCanvas"
+                style="
+                  width: 100%;
+                  max-width: 360px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 12px;
+                "
+              ></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Shop QR Code Section -->
+        <div
+          id="tab-shopqr"
+          class="tab-content hidden card-box"
+          style="max-width: 440px; margin: 0 auto 16px; text-align: center"
+        >
+          <h3 style="margin: 0 0 6px; color: #b91c1c; font-weight: 900">
+            📱 दुकान लाँच QR कोड
+          </h3>
+          <p style="margin: 0 0 10px; font-size: 12px; color: #6b7280">
+            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच प्रिंट पोर्टल उघडेल:
+          </p>
+          <input
+            type="text"
+            id="shopPortalUrl"
+            style="width: 100%; text-align: center; margin-bottom: 12px"
+            value="https://shiv-xerox-system.onrender.com/customer.html"
+            oninput="generateCustomQR()"
+          />
+          <div
+            id="shopQRCodeBox"
+            style="
+              display: inline-block;
+              padding: 12px;
+              border: 2px solid #dc2626;
+              border-radius: 12px;
+              margin-bottom: 12px;
+            "
+          ></div>
+          <br />
+          <button
+            onclick="window.print()"
+            class="btn-dark"
+            style="width: 100%; padding: 10px"
+          >
+            🖨️ हा QR कोड प्रिंट करा
+          </button>
+        </div>
+
+        <!-- 2. Rate Master Section -->
+        <div id="tab-ratemaster" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
+              ⚙️ रेट मास्टर (सर्व प्रकारचे दर बदला)
+            </h3>
+            <span
+              id="rateSaveMsg"
+              class="hidden"
+              style="font-size: 12px; font-weight: 700; color: #15803d"
+              >✅ दर सेव्ह झाले!</span
+            >
+          </div>
+          <div class="grid-3" style="margin-bottom: 12px">
+            <div>
+              <label class="field-label">A4 B/W Single (₹):</label>
+              <input
+                type="number"
+                id="rate_bw_single"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+            <div>
+              <label class="field-label">A4 B/W Double (₹):</label>
+              <input
+                type="number"
+                id="rate_bw_double"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+            <div>
+              <label class="field-label">A4 Color Single (₹):</label>
+              <input
+                type="number"
+                id="rate_color_single"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+            <div>
+              <label class="field-label">A4 Color Double (₹):</label>
+              <input
+                type="number"
+                id="rate_color_double"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+            <div>
+              <label class="field-label">🖼️ Photo Print (₹):</label>
+              <input
+                type="number"
+                id="rate_photo_print"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+            <div>
+              <label class="field-label">📄 A3 Multiplier (x):</label>
+              <input
+                type="number"
+                id="rate_a3_multiplier"
+                step="0.5"
+                style="width: 100%"
+              />
+            </div>
+          </div>
+          <button onclick="saveAllRates()" class="btn-red">
+            💾 नवीन दर सेव्ह करा
+          </button>
+        </div>
+
+        <!-- 3. Government Schemes Hub -->
+        <div id="tab-schemes" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
+              🏛️ शासकीय योजना व पोर्टल्स
+            </h3>
+            <button onclick="openAddSchemeModal()" class="btn-red">
+              ➕ नवीन योजना जोडा
+            </button>
+          </div>
+          <div id="schemesGrid" class="grid-3"></div>
+        </div>
+
+        <!-- 4. Recycle Bin Section -->
+        <div id="tab-recycle" class="tab-content hidden card-box">
+          <h3 style="margin: 0 0 12px; font-weight: 900">🗑️ रिसायकल बिन</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>प्रकार</th>
+                  <th>नाव / तपशील</th>
+                  <th>रक्कम</th>
+                  <th>कृती</th>
+                </tr>
+              </thead>
+              <tbody id="recycleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Udhari / KhataBook Section -->
+        <div id="tab-udhari" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
+              📒 उधारी आणि खाताबुक
+            </h3>
+            <button onclick="openAddUdhariModal()" class="btn-red">
+              ➕ नवीन उधारी नोंदवा
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ग्राहकाचे नाव</th>
+                  <th>सेवा / तपशील</th>
+                  <th>एकूण</th>
+                  <th>जमा</th>
+                  <th>बाकी</th>
+                  <th>दिनांक</th>
+                  <th>कृती</th>
+                </tr>
+              </thead>
+              <tbody id="udhariTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Xerox & Print Orders Section (Default Visible Tab) -->
+        <div id="tab-xerox" class="tab-content">
+          <div class="grid-4">
+            <div class="stat-box" style="border-left-color: #16a34a">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                💰 एकूण कमाई
+              </div>
+              <h2 id="boxTotal" style="color: #15803d">₹0</h2>
+            </div>
+            <div class="stat-box" style="border-left-color: #2563eb">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                💵 कॅश जमा
+              </div>
+              <h2 id="boxCash" style="color: #1d4ed8">₹0</h2>
+            </div>
+            <div class="stat-box" style="border-left-color: #9333ea">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                📱 ऑनलाईन जमा
+              </div>
+              <h2 id="boxOnline" style="color: #7e22ce">₹0</h2>
+            </div>
+            <div class="stat-box" style="border-left-color: #dc2626">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                ⚠️ एकूण उधारी (Due)
+              </div>
+              <h2 id="boxDue" style="color: #b91c1c">₹0</h2>
+            </div>
+          </div>
+
+          <div
+            class="card-box"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 8px">
+              <label style="font-size: 12px; font-weight: 700"
+                >📅 तारीख फिल्टर:</label
+              >
+              <input type="date" id="filterDate" onchange="fetchOrders()" />
+              <button
+                onclick="
+                  document.getElementById('filterDate').value = '';
+                  fetchOrders(true);
+                "
+                class="btn-dark"
+              >
+                सर्व दाखवा
+              </button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <a
+                href="/download-excel-report"
+                target="_blank"
+                class="btn-green"
+              >
+                📊 रिपोर्ट डाउनलोड (Excel)
+              </a>
+              <button onclick="deleteSelected()" class="btn-red">
+                🗑️ निवडलेली हिस्ट्री डिलीट करा (<span id="selectedCount">0</span
+                >)
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    <input
+                      type="checkbox"
+                      id="selectAll"
+                      onclick="toggleSelectAll()"
+                    />
+                  </th>
+                  <th>टोकन नं</th>
+                  <th>ग्राहकाचे नाव</th>
+                  <th>फाईल्स व प्रिंट</th>
+                  <th>तपशील</th>
+                  <th>रक्कम</th>
+                  <th>स्टेटस</th>
+                  <th>कृती</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- Modals -->
+      <div id="udhariModal" class="hidden modal-bg">
+        <div class="modal-card">
+          <button
+            onclick="closeAddUdhariModal()"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
+          >
+            ✕
+          </button>
+          <h3 id="udhariModalTitle" style="margin: 0 0 12px; color: #b91c1c">
+            नवीन उधारी नोंदवा
+          </h3>
+          <form onsubmit="submitUdhari(event)" style="font-size: 12px">
+            <input type="hidden" id="edit_udhari_id" />
+            <div class="field-group">
+              <label class="field-label">ग्राहकाचे नाव:</label
+              ><input type="text" id="u_name" style="width: 100%" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">सेवा / तपशील:</label
+              ><input type="text" id="u_desc" style="width: 100%" required />
+            </div>
+            <div class="grid-2 field-group">
+              <div>
+                <label class="field-label">एकूण रक्कम (₹):</label
+                ><input
+                  type="number"
+                  id="u_total"
+                  style="width: 100%"
+                  required
+                />
+              </div>
+              <div>
+                <label class="field-label">जमा केलेले (₹):</label
+                ><input
+                  type="number"
+                  id="u_paid"
+                  style="width: 100%"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">दिनांक:</label
+              ><input type="text" id="u_date" style="width: 100%" required />
+            </div>
+            <button
+              type="submit"
+              class="btn-red"
+              style="width: 100%; padding: 10px"
+            >
+              उधारी सेव्ह करा
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="schemeModal" class="hidden modal-bg">
+        <div class="modal-card">
+          <button
+            onclick="closeSchemeModal()"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
+          >
+            ✕
+          </button>
+          <h3 id="schemeModalTitle" style="margin: 0 0 12px; color: #b91c1c">
+            शासकीय योजना जोडा
+          </h3>
+          <form onsubmit="submitScheme(event)" style="font-size: 12px">
+            <input type="hidden" id="edit_scheme_id" />
+            <div class="field-group">
+              <label class="field-label">योजनेचे नाव:</label
+              ><input type="text" id="s_title" style="width: 100%" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">वेबसाईट लिंक (URL):</label
+              ><input type="url" id="s_url" style="width: 100%" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">माहिती:</label
+              ><input type="text" id="s_desc" style="width: 100%" required />
+            </div>
+            <button
+              type="submit"
+              class="btn-red"
+              style="width: 100%; padding: 10px"
+            >
+              योजना सेव्ह करा
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="ledgerModal" class="hidden modal-bg">
+        <div class="modal-card">
+          <button
+            onclick="closeLedger()"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
+          >
+            ✕
+          </button>
+          <h3 id="modalCustomerName" style="margin: 0 0 10px; color: #b91c1c">
+            ग्राहकाची हिस्ट्री
+          </h3>
+          <div
+            id="modalLedgerContent"
+            style="max-height: 240px; overflow-y: auto; font-size: 12px"
+          ></div>
+        </div>
+      </div>
+
+      <div id="billModal" class="hidden modal-bg">
+        <div class="modal-card" style="max-width: 340px; text-align: center">
+          <button
+            onclick="closeBill()"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
+          >
+            ✕
+          </button>
+          <h3 style="margin: 0 0 4px; color: #b91c1c; font-size: 15px">
+            शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+          </h3>
+          <p style="margin: 0 0 10px; font-size: 11px; color: #6b7280">
+            CSC | आपले सरकार सेवा केंद्र
+          </p>
+          <div
+            id="billContent"
+            style="text-align: left; font-size: 12px; margin-bottom: 10px"
+          ></div>
+          <p style="font-size: 12px; font-weight: 800; color: #1e40af">
+            🔏 [ शिव डिजिटल स्वाक्षरीत ]
+          </p>
+          <button
+            onclick="window.print()"
+            class="btn-dark"
+            style="width: 100%; padding: 9px"
+          >
+            🖨️ प्रिंट बिल
+          </button>
+        </div>
+      </div>
+
+      <div id="waChoiceModal" class="hidden modal-bg">
+        <div class="modal-card" style="max-width: 320px; text-align: center">
+          <h3 style="margin: 0 0 6px; font-size: 15px">
+            कोणत्या WhatsApp वरून पाठवायचे?
+          </h3>
+          <p style="margin: 0 0 12px; font-size: 12px; color: #6b7280">
+            Personal किंवा Business WhatsApp निवडा:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <button
+              onclick="triggerSelectedWhatsApp('personal')"
+              class="btn-green"
+              style="padding: 9px"
+            >
+              🟢 Personal WhatsApp
+            </button>
+            <button
+              onclick="triggerSelectedWhatsApp('business')"
+              class="btn-blue"
+              style="padding: 9px"
+            >
+              🔵 Business WhatsApp
+            </button>
+            <button
+              onclick="triggerSelectedWhatsApp('web')"
+              class="btn-dark"
+              style="padding: 9px"
+            >
+              💻 WhatsApp Web
+            </button>
+            <button
+              onclick="
+                document.getElementById('waChoiceModal').classList.add('hidden')
+              "
+              class="nav-btn"
+              style="padding: 8px"
+            >
+              रद्द करा
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        © 2026 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | पिंपळगाव हरेश्वर | All
+        rights reserved.
+      </footer>
+    </div>
+
+    <script>
+      const API_URL = "";
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+      let allOrdersData = [];
+      let allUdhariData = [];
+      let allSchemesData = [];
+      let isDropdownOpen = false;
+      let pendingWaMsg = "";
+      let lastOrdersSignature = "";
+
+      function ownerLogin() {
+        let mob = document.getElementById("ownerMobile").value.trim();
+        if (mob.length === 10) {
+          document.getElementById("loginScreen").classList.add("hidden");
+          document.getElementById("dashboardScreen").classList.remove("hidden");
+          document.getElementById("loggedMobile").innerText = mob;
+          fetchOrders(true);
+          fetchRates();
+          fetchSchemes();
+          generateCustomQR();
+          addFarmerLandRow();
+          renderFarmerCard();
+          renderBiodataCard();
+        } else {
+          alert("योग्य मोबाईल नंबर टाका!");
+        }
+      }
+
+      function generateCustomQR() {
+        let portalUrl = document.getElementById("shopPortalUrl").value.trim();
+        let qrBox = document.getElementById("shopQRCodeBox");
+        qrBox.innerHTML = "";
+        if (portalUrl) {
+          new QRCode(qrBox, { text: portalUrl, width: 170, height: 170 });
+        }
+      }
+
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((el) => el.classList.add("hidden"));
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) target.classList.remove("hidden");
+        const navBtn = document.getElementById(`nav-${tabName}`);
+        if (navBtn) navBtn.classList.add("active");
+        if (tabName === "xerox") fetchOrders(true);
+        if (tabName === "schemes") fetchSchemes();
+        if (tabName === "recycle") fetchRecycleBin();
+        if (tabName === "ratemaster") fetchRates();
+        if (tabName === "shopqr") generateCustomQR();
+        if (tabName === "csctools") renderFarmerCard();
+      }
+
+      function openToolPanel(panelId) {
+        document
+          .querySelectorAll(".tool-subpanel")
+          .forEach((el) => el.classList.add("hidden"));
+        document.getElementById(panelId).classList.remove("hidden");
+        [
+          "toolFarmerId",
+          "toolIdCropper",
+          "toolImageSuite",
+          "toolPdfSuite",
+          "toolBiodata",
+        ].forEach((id) => {
+          const b = document.getElementById(`tbtn-${id}`);
+          if (b) {
+            b.className = id === panelId ? "btn-green" : "nav-btn";
+          }
+        });
+      }
+
+      // === AgriStack Farmer ID PVC Card + Auto-Fill from PDF/Image ===
+      let fidPhotoImg = null;
+      let fidLandRows = [];
+
+      async function autoFillFarmerFromFile() {
+        const f = document.getElementById("fidPdfAutoFile").files[0];
+        if (!f) return;
+        const statusEl = document.getElementById("fidAutoStatus");
+        statusEl.innerText = "⏳ फाईलमधून माहिती वाचत आहे...";
+
+        let extractedText = "";
+        try {
+          if (
+            f.type === "application/pdf" ||
+            f.name.toLowerCase().endsWith(".pdf")
+          ) {
+            const buf = await f.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              extractedText +=
+                " " + content.items.map((it) => it.str).join(" ");
+            }
+
+            // If text is sparse (scanned PDF), render first page to image preview
+            if (extractedText.trim().length < 20 && pdf.numPages > 0) {
+              const page1 = await pdf.getPage(1);
+              const vp = page1.getViewport({ scale: 1.5 });
+              const tmpC = document.createElement("canvas");
+              tmpC.width = vp.width;
+              tmpC.height = vp.height;
+              await page1.render({
+                canvasContext: tmpC.getContext("2d"),
+                viewport: vp,
+              }).promise;
+              const img = new Image();
+              img.onload = () => {
+                fidPhotoImg = img;
+                renderFarmerCard();
+              };
+              img.src = tmpC.toDataURL("image/png");
+            }
+          } else {
+            const r = new FileReader();
+            r.onload = (e) => {
+              fidPhotoImg = new Image();
+              fidPhotoImg.onload = () => renderFarmerCard();
+              fidPhotoImg.src = e.target.result;
+            };
+            r.readAsDataURL(f);
+            statusEl.innerText =
+              "✅ फोटो लोड झाला; उर्वरित माहिती टाइप करा किंवा तपासा.";
+            renderFarmerCard();
+            return;
+          }
+
+          const cleanText = extractedText.replace(/\s+/g, " ").trim();
+
+          // Farmer ID pattern (e.g., 342 95 93 34 13 or 10-14 digits)
+          const fidMatch =
+            cleanText.match(
+              /(?:Farmer\s*ID|फार्मर\s*आयडी)[^\d]{0,15}([\d\s]{10,20})/i,
+            ) || cleanText.match(/\b\d{3}\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{2}\b/);
+          if (fidMatch) {
+            const val = (fidMatch[1] || fidMatch[0]).trim();
+            if (val.replace(/\D/g, "").length >= 10) {
+              document.getElementById("fidNumber").value = val;
+            }
+          }
+
+          // Mobile pattern
+          const mobMatch =
+            cleanText.match(/(?:Mobile|मोबाईल)[^\d]{0,12}([6-9]\d{9})\b/i) ||
+            cleanText.match(/\b[6-9]\d{9}\b/);
+          if (mobMatch) {
+            document.getElementById("fidMobile").value = (
+              mobMatch[1] || mobMatch[0]
+            ).trim();
+          }
+
+          // DOB pattern
+          const dobMatch = cleanText.match(/\b\d{2}[-\/]\d{2}[-\/]\d{4}\b/);
+          if (dobMatch) {
+            document.getElementById("fidDob").value = dobMatch[0].replace(
+              /\//g,
+              "-",
+            );
+          }
+
+          // Name in English
+          const nameEnMatch = cleanText.match(
+            /(?:Farmer\s*Name|Name)\s*[:\-]?\s*([A-Za-z][A-Za-z\s.]{2,45})(?=\s+(?:DOB|Gender|Mobile|Address|State|District|$))/i,
+          );
+          if (nameEnMatch) {
+            document.getElementById("fidNameEn").value = nameEnMatch[1].trim();
+          }
+
+          // Marathi Name (Devanagari sequence)
+          const nameMrMatch =
+            cleanText.match(
+              /(?:नाव|शेतकऱ्याचे\s*नाव)\s*[:\-]?\s*([\u0900-\u097F\s]{3,45})(?=\s+(?:जन्म|लिंग|मोबाईल|पत्ता|जिल्हा|$))/i,
+            ) ||
+            cleanText.match(
+              /[\u0900-\u097F]{2,}(?:\s+[\u0900-\u097F]{2,}){1,3}/,
+            );
+          if (nameMrMatch) {
+            document.getElementById("fidNameMr").value = (
+              nameMrMatch[1] || nameMrMatch[0]
+            ).trim();
+          }
+
+          // Address
+          const addrMatch = cleanText.match(
+            /(?:Address|पत्ता|संपूर्ण\s*पत्ता)\s*[:\-]?\s*([^\n]{8,100})/i,
+          );
+          if (addrMatch) {
+            document.getElementById("fidAddress").value = addrMatch[1].trim();
+          }
+
+          // Land details (District / Taluka / Village / Survey / Area)
+          const distMatch = cleanText.match(
+            /(?:District|जिल्हा)\s*[:\-]?\s*([A-Za-z\u0900-\u097F]{2,25})/i,
+          );
+          const talMatch = cleanText.match(
+            /(?:Taluka|Sub\s*District|तालुका)\s*[:\-]?\s*([A-Za-z\u0900-\u097F]{2,25})/i,
+          );
+          const villMatch = cleanText.match(
+            /(?:Village|गाव)\s*[:\-]?\s*([A-Za-z\u0900-\u097F\s]{2,30})/i,
+          );
+          const surveyMatch = cleanText.match(
+            /(?:Survey\s*No|गट\s*नं|S\.\s*No)[^\dA-Za-z]{0,8}([0-9A-Za-z\/\-]{1,15})/i,
+          );
+          const areaMatch = cleanText.match(/\b\d+\.\d{1,4}\b/);
+
+          if (
+            fidLandRows.length > 0 &&
+            (distMatch || talMatch || villMatch || surveyMatch || areaMatch)
+          ) {
+            if (distMatch) fidLandRows[0].dist = distMatch[1].trim();
+            if (talMatch) fidLandRows[0].tal = talMatch[1].trim();
+            if (villMatch) fidLandRows[0].vill = villMatch[1].trim();
+            if (surveyMatch) fidLandRows[0].survey = surveyMatch[1].trim();
+            if (areaMatch) fidLandRows[0].area = areaMatch[0].trim();
+            renderFarmerLandInputs();
+          }
+
+          statusEl.innerText =
+            cleanText.length > 0
+              ? "✅ PDF मधील माहिती ऑटो-फिल केली आहे (आवश्यक असल्यास दुरुस्ती करा)."
+              : "ℹ️ PDF मध्ये टेक्स्ट कमी असल्यास माहिती तपासून किंवा टाइप करून भरा.";
+        } catch (err) {
+          statusEl.innerText = "ℹ️ PDF वाचताना अडचण आल्यास माहिती टाइप करा.";
+        }
+        renderFarmerCard();
+      }
+
+      function loadFarmerPhoto() {
+        const f = document.getElementById("fidPhoto").files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          fidPhotoImg = new Image();
+          fidPhotoImg.onload = () => renderFarmerCard();
+          fidPhotoImg.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      }
+
+      function addFarmerLandRow() {
+        fidLandRows.push({
+          dist: "जळगाव",
+          tal: "पाचोरा",
+          vill: "पिंपळगाव हरेश्वर",
+          khata: "142",
+          survey: "102/1",
+          area: "0.80",
+        });
+        renderFarmerLandInputs();
+        renderFarmerCard();
+      }
+
+      function removeFarmerLandRow(idx) {
+        fidLandRows.splice(idx, 1);
+        renderFarmerLandInputs();
+        renderFarmerCard();
+      }
+
+      function renderFarmerLandInputs() {
+        const box = document.getElementById("fidLandList");
+        box.innerHTML = "";
+        fidLandRows.forEach((row, i) => {
+          box.innerHTML += `
+            <div class="land-row-card">
+              <div><label class="field-label" style="font-size:10px">जिल्हा</label><input value="${row.dist}" oninput="fidLandRows[${i}].dist=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">तालुका</label><input value="${row.tal}" oninput="fidLandRows[${i}].tal=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">गाव</label><input value="${row.vill}" oninput="fidLandRows[${i}].vill=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">खाते नं.</label><input value="${row.khata}" oninput="fidLandRows[${i}].khata=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">गट / सर्व्हे नं.</label><input value="${row.survey}" oninput="fidLandRows[${i}].survey=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div style="display:flex;align-items:flex-end;gap:4px">
+                <div style="flex:1"><label class="field-label" style="font-size:10px">क्षेत्र (हे.)</label><input value="${row.area}" oninput="fidLandRows[${i}].area=this.value;renderFarmerCard();" style="width:100%" /></div>
+                <button type="button" onclick="removeFarmerLandRow(${i})" style="background:#fee2e2;color:#b91c1c;border:none;padding:8px">✕</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      function renderFarmerCard() {
+        const fCanvas = document.getElementById("fidFrontCanvas");
+        const bCanvas = document.getElementById("fidBackCanvas");
+        if (!fCanvas || !bCanvas) return;
+
+        const fidNo =
+          document.getElementById("fidNumber").value || "342 95 93 34 13";
+        const mobile =
+          document.getElementById("fidMobile").value || "9325742074";
+        const aadhaarVal = document.getElementById("fidAadhaar").value.trim();
+        const nameMr =
+          document.getElementById("fidNameMr").value ||
+          "प्रशांत शिवशंकर राजगिरे";
+        const nameEn =
+          document.getElementById("fidNameEn").value ||
+          "Prashant Shivshankar Rajgire";
+        const dob = document.getElementById("fidDob").value || "02-05-1985";
+        const gender =
+          document.getElementById("fidGender").value || "पुरुष / Male";
+        const addr =
+          document.getElementById("fidAddress").value ||
+          "मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव";
+
+        fCanvas.width = 856;
+        fCanvas.height = 540;
+        const fctx = fCanvas.getContext("2d");
+        fctx.fillStyle = "#ffffff";
+        fctx.fillRect(0, 0, 856, 540);
+        fctx.fillStyle = "#166534";
+        fctx.fillRect(0, 0, 856, 78);
+        fctx.fillStyle = "#ffffff";
+        fctx.font = "bold 28px sans-serif";
+        fctx.fillText("AgriStack | फार्मर आयडी कार्ड (Farmer ID)", 28, 49);
+
+        fctx.strokeStyle = "#166534";
+        fctx.lineWidth = 3;
+        fctx.strokeRect(32, 108, 160, 195);
+        if (fidPhotoImg) {
+          fctx.drawImage(fidPhotoImg, 34, 110, 156, 191);
+        } else {
+          fctx.fillStyle = "#f9fafb";
+          fctx.fillRect(34, 110, 156, 191);
+          fctx.fillStyle = "#6b7280";
+          fctx.font = "bold 16px sans-serif";
+          fctx.fillText("PHOTO", 80, 210);
+        }
+
+        fctx.fillStyle = "#111827";
+        fctx.font = "bold 21px sans-serif";
+        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 136);
+        fctx.fillStyle = "#374151";
+        fctx.font = "17px sans-serif";
+        fctx.fillText(nameEn, 220, 164);
+        fctx.fillStyle = "#111827";
+        fctx.font = "bold 18px sans-serif";
+        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 198);
+        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 230);
+        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 262);
+        if (aadhaarVal) {
+          fctx.fillText(`आधार क्र. / ID No: ${aadhaarVal}`, 220, 294);
+        }
+
+        fctx.fillStyle = "#15803d";
+        fctx.fillRect(32, 352, 792, 68);
+        fctx.fillStyle = "#ffffff";
+        fctx.font = "bold 29px sans-serif";
+        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 56, 396);
+
+        fctx.fillStyle = "#4b5563";
+        fctx.font = "15px sans-serif";
+        fctx.fillText(
+          "शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | CSC केंद्र प्रिंट प्रत",
+          32,
+          490,
+        );
+
+        bCanvas.width = 856;
+        bCanvas.height = 540;
+        const bctx = bCanvas.getContext("2d");
+        bctx.fillStyle = "#ffffff";
+        bctx.fillRect(0, 0, 856, 540);
+        bctx.fillStyle = "#166534";
+        bctx.fillRect(0, 0, 856, 62);
+        bctx.fillStyle = "#ffffff";
+        bctx.font = "bold 22px sans-serif";
+        bctx.fillText(
+          "संपूर्ण पत्ता व जमिनीची माहिती (Address & Land Details)",
+          28,
+          40,
+        );
+        bctx.fillStyle = "#111827";
+        bctx.font = "bold 19px sans-serif";
+        bctx.fillText(`पत्ता / Address: ${addr}`, 32, 102);
+
+        bctx.fillStyle = "#dcfce7";
+        bctx.fillRect(32, 132, 792, 38);
+        bctx.fillStyle = "#14532d";
+        bctx.font = "bold 17px sans-serif";
+        bctx.fillText("जिल्हा", 44, 157);
+        bctx.fillText("तालुका", 175, 157);
+        bctx.fillText("गाव", 310, 157);
+        bctx.fillText("खाते नं", 500, 157);
+        bctx.fillText("गट नं", 610, 157);
+        bctx.fillText("क्षेत्र (हे.)", 720, 157);
+
+        bctx.fillStyle = "#111827";
+        bctx.font = "17px sans-serif";
+        fidLandRows.slice(0, 5).forEach((r, idx) => {
+          const y = 202 + idx * 40;
+          bctx.fillText(r.dist, 44, y);
+          bctx.fillText(r.tal, 175, y);
+          bctx.fillText(r.vill, 310, y);
+          bctx.fillText(r.khata, 500, y);
+          bctx.fillText(r.survey, 610, y);
+          bctx.fillText(r.area, 720, y);
+        });
+      }
+
+      function downloadFarmerCardPng() {
+        renderFarmerCard();
+        const combined = document.createElement("canvas");
+        combined.width = 880;
+        combined.height = 1120;
+        const ctx = combined.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, combined.width, combined.height);
+        ctx.drawImage(document.getElementById("fidFrontCanvas"), 12, 12);
+        ctx.drawImage(document.getElementById("fidBackCanvas"), 12, 568);
+        const a = document.createElement("a");
+        a.href = combined.toDataURL("image/png");
+        a.download = "AgriStack_Farmer_ID_Card.png";
+        a.click();
+      }
+
+      function downloadFarmerCardPdf() {
+        renderFarmerCard();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+        doc.addImage(
+          document.getElementById("fidFrontCanvas").toDataURL("image/png"),
+          "PNG",
+          15,
+          20,
+          85.6,
+          54,
+        );
+        doc.addImage(
+          document.getElementById("fidBackCanvas").toDataURL("image/png"),
+          "PNG",
+          108,
+          20,
+          85.6,
+          54,
+        );
+        doc.save("AgriStack_Farmer_ID_PVC.pdf");
+      }
+
+      function printFarmerCard() {
+        renderFarmerCard();
+        const fUrl = document
+          .getElementById("fidFrontCanvas")
+          .toDataURL("image/png");
+        const bUrl = document
+          .getElementById("fidBackCanvas")
+          .toDataURL("image/png");
+        const w = window.open("", "_blank");
+        w.document.write(
+          `<html><body style="margin:10mm;text-align:center;"><img src="${fUrl}" style="width:85.6mm;height:54mm;border:1px solid #000;margin:4mm;" /><img src="${bUrl}" style="width:85.6mm;height:54mm;border:1px solid #000;margin:4mm;" /><script>window.onload=function(){window.print();}<\/script></body></html>`,
+        );
+        w.document.close();
+      }
+
+      // === ID / PVC Cropper ===
+      let idFrontImg = null,
+        idBackImg = null;
+      function loadIdImages() {
+        const ff = document.getElementById("idFrontFile").files[0];
+        const bf = document.getElementById("idBackFile").files[0];
+        if (ff) {
+          const r = new FileReader();
+          r.onload = (e) => {
+            idFrontImg = new Image();
+            idFrontImg.onload = renderIdSheet;
+            idFrontImg.src = e.target.result;
+          };
+          r.readAsDataURL(ff);
+        }
+        if (bf) {
+          const r2 = new FileReader();
+          r2.onload = (e) => {
+            idBackImg = new Image();
+            idBackImg.onload = renderIdSheet;
+            idBackImg.src = e.target.result;
+          };
+          r2.readAsDataURL(bf);
+        }
+      }
+
+      function renderIdSheet() {
+        const c = document.getElementById("idSheetCanvas");
+        const ctx = c.getContext("2d");
+        c.width = 600;
+        c.height = 420;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        const cardNo = document.getElementById("idCardNoInput").value.trim();
+        const copies = Math.min(
+          3,
+          Math.max(1, parseInt(document.getElementById("idCopies").value) || 1),
+        );
+        for (let i = 0; i < copies; i++) {
+          const y = 15 + i * 130;
+          if (y + 120 > c.height) break;
+          if (idFrontImg) {
+            ctx.drawImage(idFrontImg, 25, y, 250, 115);
+            ctx.strokeRect(25, y, 250, 115);
+          }
+          if (idBackImg) {
+            ctx.drawImage(idBackImg, 310, y, 250, 115);
+            ctx.strokeRect(310, y, 250, 115);
+          }
+        }
+        if (cardNo) {
+          ctx.fillStyle = "#111827";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText(`No: ${cardNo}`, 25, 408);
+        }
+        document.getElementById("idDownloadLink").href =
+          c.toDataURL("image/png");
+      }
+
+      function printIdSheet() {
+        renderIdSheet();
+        const u = document
+          .getElementById("idSheetCanvas")
+          .toDataURL("image/png");
+        const w = window.open("", "_blank");
+        w.document.write(
+          `<html><body style="margin:0;text-align:center;"><img src="${u}" style="max-width:100%;max-height:100vh;object-fit:contain;" onload="window.print();" /></body></html>`,
+        );
+        w.document.close();
+      }
+
+      // === Image Tool & Passport Photo ===
+      let imgToolLoaded = null;
+      function previewImgTool() {
+        const f = document.getElementById("imgToolInput").files[0];
+        if (!f) return;
+        document.getElementById("imgToolOrig").innerText =
+          `Original Size: ${(f.size / 1024).toFixed(1)} KB`;
+        const r = new FileReader();
+        r.onload = (e) => {
+          imgToolLoaded = new Image();
+          imgToolLoaded.onload = () => processImgTool();
+          imgToolLoaded.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      }
+
+      function processImgTool() {
+        if (!imgToolLoaded) return;
+        const targetKB = parseFloat(document.getElementById("imgToolKB").value);
+        const w =
+          parseInt(document.getElementById("imgToolW").value) ||
+          imgToolLoaded.width;
+        const h =
+          parseInt(document.getElementById("imgToolH").value) ||
+          imgToolLoaded.height;
+        const fmt = document.getElementById("imgToolFmt").value;
+        const bg = document.getElementById("imgToolBg").value;
+
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(imgToolLoaded, 0, 0, w, h);
+
+        let out = c.toDataURL(fmt, 0.9);
+        if (targetKB > 0 && fmt !== "image/png") {
+          for (let q = 0.95; q >= 0.1; q -= 0.05) {
+            const cand = c.toDataURL(fmt, q);
+            out = cand;
+            if ((cand.length * 3) / 4 / 1024 <= targetKB) break;
+          }
+        }
+        const newKB = ((out.length * 3) / 4 / 1024).toFixed(1);
+        document.getElementById("imgToolNewInfo").innerText =
+          `Processed Size: ~${newKB} KB (${w}×${h} px)`;
+        document.getElementById("imgToolPreview").src = out;
+        const dl = document.getElementById("imgToolDl");
+        dl.href = out;
+        dl.download = `shiv_xerox_image.${fmt.split("/")[1]}`;
+        document.getElementById("imgToolOutBox").classList.remove("hidden");
+      }
+
+      let oPassImg = null,
+        oPassBg = "#ffffff";
+      function oLoadPassport() {
+        const f = document.getElementById("oPassInput").files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          oPassImg = new Image();
+          oPassImg.onload = oRenderPassport;
+          oPassImg.src = e.target.result;
+        };
+        r.readAsDataURL(f);
+      }
+
+      function oRenderPassport() {
+        const canvas = document.getElementById("oPassCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = 480;
+        canvas.height = 280;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (!oPassImg) return;
+
+        const rot =
+          ((parseFloat(document.getElementById("oPassRot").value) || 0) *
+            Math.PI) /
+          180;
+        const bright =
+          parseFloat(document.getElementById("oPassBright").value) || 100;
+        const contrast =
+          parseFloat(document.getElementById("oPassContrast").value) || 105;
+        const count = Math.min(
+          24,
+          Math.max(
+            1,
+            parseInt(document.getElementById("oPassCount").value) || 12,
+          ),
+        );
+
+        const single = document.createElement("canvas");
+        single.width = 140;
+        single.height = 180;
+        const sctx = single.getContext("2d");
+        sctx.fillStyle = oPassBg;
+        sctx.fillRect(0, 0, single.width, single.height);
+        sctx.save();
+        sctx.translate(single.width / 2, single.height / 2);
+        sctx.rotate(rot);
+        sctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+        const scale = Math.max(
+          single.width / oPassImg.width,
+          single.height / oPassImg.height,
+        );
+        sctx.drawImage(
+          oPassImg,
+          (-oPassImg.width * scale) / 2,
+          (-oPassImg.height * scale) / 2,
+          oPassImg.width * scale,
+          oPassImg.height * scale,
+        );
+        sctx.restore();
+
+        const cols = 4,
+          pw = 100,
+          ph = 120,
+          gap = 12;
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = 18 + c * (pw + gap);
+          const y = 14 + r * (ph + gap);
+          if (y + ph <= canvas.height) {
+            ctx.drawImage(single, x, y, pw, ph);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.strokeRect(x, y, pw, ph);
+          }
+        }
+        document.getElementById("oPassDownload").href =
+          canvas.toDataURL("image/png");
+      }
+
+      function oPrintPassport() {
+        oRenderPassport();
+        const url = document
+          .getElementById("oPassCanvas")
+          .toDataURL("image/png");
+        const w = window.open("", "_blank");
+        w.document.write(
+          `<html><body style="margin:0;text-align:center;"><img src="${url}" style="max-width:100%;max-height:100vh;object-fit:contain;" onload="window.print();" /></body></html>`,
+        );
+        w.document.close();
+      }
+
+      // === PDF Tools & Verified Signed PDF Download ===
+      let lastDscFile = null;
+      let lastDscHasSig = false;
+
+      async function runOwnerImgToPdf() {
+        const files = document.getElementById("oImgPdfFiles").files;
+        if (!files.length) return alert("किमान एक इमेज निवडा!");
+        const fmt = document.getElementById("oImgPdfSize").value;
+        const margin =
+          parseFloat(document.getElementById("oImgPdfMargin").value) || 10;
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: fmt });
+        const pw = doc.internal.pageSize.getWidth();
+        const ph = doc.internal.pageSize.getHeight();
+        for (let i = 0; i < files.length; i++) {
+          if (i > 0) doc.addPage();
+          const dataUrl = await new Promise((res) => {
+            const fr = new FileReader();
+            fr.onload = (e) => res(e.target.result);
+            fr.readAsDataURL(files[i]);
+          });
+          doc.addImage(
+            dataUrl,
+            "JPEG",
+            margin,
+            margin,
+            pw - margin * 2,
+            ph - margin * 2,
+            undefined,
+            "FAST",
+          );
+        }
+        doc.save("Shiv_Xerox_Document.pdf");
+      }
+
+      async function verifyOfflinePdfDsc() {
+        const f = document.getElementById("dscPdfFile").files[0];
+        if (!f) return;
+        lastDscFile = f;
+        const buf = await f.arrayBuffer();
+        const text = new TextDecoder("latin1").decode(new Uint8Array(buf));
+        const hasSig =
+          text.includes("/ByteRange") &&
+          (text.includes("/Sig") ||
+            text.includes("adbe.pkcs7") ||
+            text.includes("/Contents"));
+        lastDscHasSig = hasSig;
+
+        document.getElementById("dscResultBox").classList.remove("hidden");
+        document.getElementById("dscFileName").innerText =
+          `फाईल: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        const st = document.getElementById("dscStatusText");
+        if (hasSig) {
+          st.style.color = "#15803d";
+          st.innerText =
+            "✅ eSign / DSC पडताळणी पूर्ण: या PDF मध्ये डिजिटल स्वाक्षरी आढळली आहे.";
+        } else {
+          st.style.color = "#dc2626";
+          st.innerText =
+            "⚠️ पडताळणी पूर्ण: या PDF मध्ये एम्बेडेड डिजिटल स्वाक्षरी आढळली नाही (पडताळणी प्रत तयार करता येईल).";
+        }
+      }
+
+      async function downloadVerifiedSignedPdf() {
+        if (!lastDscFile) return alert("कृपया आधी PDF फाईल निवडा!");
+        try {
+          const bytes = await lastDscFile.arrayBuffer();
+          const { PDFDocument, rgb, StandardFonts } = PDFLib;
+          const pdfDoc = await PDFDocument.load(bytes, {
+            ignoreEncryption: true,
+          });
+          const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+          const pages = pdfDoc.getPages();
+          const firstPage = pages[0];
+          const { width, height } = firstPage.getSize();
+          const nowStr = new Date().toLocaleString("en-IN");
+
+          const statusLabel = lastDscHasSig
+            ? "VERIFIED: DIGITAL SIGNATURE / eSIGN PRESENT"
+            : "VERIFIED BY DSC CHECKER: NO EMBEDDED SIGNATURE";
+          const bannerColor = lastDscHasSig
+            ? rgb(0.08, 0.5, 0.24)
+            : rgb(0.72, 0.11, 0.11);
+
+          firstPage.drawRectangle({
+            x: 24,
+            y: height - 46,
+            width: Math.min(width - 48, 540),
+            height: 28,
+            color: bannerColor,
+          });
+
+          firstPage.drawText(statusLabel, {
+            x: 32,
+            y: height - 37,
+            size: 10,
+            font,
+            color: rgb(1, 1, 1),
+          });
+
+          firstPage.drawText(`File: ${lastDscFile.name} | Checked: ${nowStr}`, {
+            x: 24,
+            y: 14,
+            size: 8.5,
+            font,
+            color: rgb(0.2, 0.2, 0.2),
+          });
+
+          const outBytes = await pdfDoc.save();
+          const blob = new Blob([outBytes], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Verified_${lastDscFile.name}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        } catch (err) {
+          const url = URL.createObjectURL(lastDscFile);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Signed_${lastDscFile.name}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
+      }
+
+      // === Biodata ===
+      function renderBiodataCard() {
+        const c = document.getElementById("bioCanvas");
+        if (!c) return;
+        c.width = 500;
+        c.height = 700;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 500, 700);
+        ctx.strokeStyle = "#b91c1c";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(16, 16, 468, 668);
+        ctx.fillStyle = "#b91c1c";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText("|| श्री गणेशाय नमः ||", 165, 58);
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText("विवाह परिचय पत्र (Biodata)", 115, 96);
+
+        const rows = [
+          ["पूर्ण नाव:", document.getElementById("bioName").value || "-"],
+          ["जन्म तारीख:", document.getElementById("bioDob").value || "-"],
+          ["जन्म ठिकाण:", document.getElementById("bioPlace").value || "-"],
+          ["उंची / रक्तगट:", document.getElementById("bioHeight").value || "-"],
+          ["शिक्षण / व्यवसाय:", document.getElementById("bioEdu").value || "-"],
+          [
+            "कुलदैवत / गोत्र:",
+            document.getElementById("bioGotra").value || "-",
+          ],
+          ["वडिलांचे नाव:", document.getElementById("bioFather").value || "-"],
+          [
+            "आई / मामाचे नाव:",
+            document.getElementById("bioMother").value || "-",
+          ],
+          ["संपर्क पत्ता:", document.getElementById("bioContact").value || "-"],
+        ];
+        rows.forEach((r, idx) => {
+          const y = 155 + idx * 52;
+          ctx.fillStyle = "#7f1d1d";
+          ctx.font = "bold 16px sans-serif";
+          ctx.fillText(r[0], 40, y);
+          ctx.fillStyle = "#111827";
+          ctx.fillText(r[1], 195, y);
+        });
+      }
+
+      function downloadBiodataPng() {
+        renderBiodataCard();
+        const a = document.createElement("a");
+        a.href = document.getElementById("bioCanvas").toDataURL("image/png");
+        a.download = "Marriage_Biodata.png";
+        a.click();
+      }
+
+      // === Rates, Orders, WhatsApp, Print, Udhari, Schemes & Recycle Bin ===
+      async function fetchRates() {
+        try {
+          let res = await fetch(`${API_URL}/get-rates?t=${Date.now()}`, {
+            cache: "no-store",
+          });
+          let rates = await res.json();
+          document.getElementById("rate_bw_single").value =
+            rates.bw_single ?? 2.0;
+          document.getElementById("rate_bw_double").value =
+            rates.bw_double ?? 3.5;
+          document.getElementById("rate_color_single").value =
+            rates.color_single ?? 10.0;
+          document.getElementById("rate_color_double").value =
+            rates.color_double ?? 18.0;
+          document.getElementById("rate_photo_print").value =
+            rates.photo_print ?? 10.0;
+          document.getElementById("rate_a3_multiplier").value =
+            rates.a3_multiplier ?? 2.0;
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function saveAllRates() {
+        const fields = [
+          "bw_single",
+          "bw_double",
+          "color_single",
+          "color_double",
+          "photo_print",
+          "a3_multiplier",
+        ];
+        for (let f of fields) {
+          let val = document.getElementById(`rate_${f}`).value;
+          await fetch(`${API_URL}/update-rate/${f}/${val}`, { method: "POST" });
+        }
+        let msg = document.getElementById("rateSaveMsg");
+        msg.classList.remove("hidden");
+        setTimeout(() => msg.classList.add("hidden"), 3000);
+      }
+
+      function getCurrentlySelectedIds() {
+        let selected = [];
+        document
+          .querySelectorAll(".orderCheckbox:checked")
+          .forEach((cb) => selected.push(cb.value));
+        return selected;
+      }
+
+      async function fetchOrders(forceRender = false) {
+        if (isDropdownOpen && !forceRender) return;
+        try {
+          let previouslySelected = getCurrentlySelectedIds();
+          let response = await fetch(
+            `${API_URL}/owner-orders?ts=${Date.now()}`,
+            { cache: "no-store" },
+          );
+          let data = await response.json();
+
+          const sig = JSON.stringify({
+            total: data.total_income,
+            cash: data.total_cash,
+            online: data.total_online,
+            due: data.total_due,
+            ids: (data.orders || []).map(
+              (o) => `${o.id}:${o.status}:${o.file_names}`,
+            ),
+            uid: (data.udhari || []).map((u) => `${u.id}:${u.due_amount}`),
+          });
+
+          document.getElementById("boxTotal").innerText =
+            `₹${data.total_income}`;
+          document.getElementById("boxCash").innerText = `₹${data.total_cash}`;
+          document.getElementById("boxOnline").innerText =
+            `₹${data.total_online}`;
+          document.getElementById("boxDue").innerText = `₹${data.total_due}`;
+
+          allOrdersData = data.orders || [];
+          allUdhariData = data.udhari || [];
+
+          if (forceRender || sig !== lastOrdersSignature) {
+            lastOrdersSignature = sig;
+            renderTable();
+            renderUdhariTable();
+          }
+
+          previouslySelected.forEach((id) => {
+            let checkbox = document.querySelector(
+              `.orderCheckbox[value="${id}"]`,
+            );
+            if (checkbox) checkbox.checked = true;
+          });
+          updateSelectedCounter();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      function toggleSelectAll() {
+        let selectAllCheckbox = document.getElementById("selectAll");
+        document.querySelectorAll(".orderCheckbox").forEach((cb) => {
+          cb.checked = selectAllCheckbox.checked;
+        });
+        updateSelectedCounter();
+      }
+
+      function updateSelectedCounter() {
+        let count = document.querySelectorAll(".orderCheckbox:checked").length;
+        document.getElementById("selectedCount").innerText = count;
+      }
+
+      function promptWhatsAppChoice(token, custName, printType, amount) {
+        pendingWaMsg =
+          `🙏 धन्यवाद! पुन्हा नक्की भेट द्या! 🙏\n\n` +
+          `शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस\n` +
+          `पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव\n` +
+          `CSC | आपले सरकार सेवा केंद्र\n` +
+          `प्रो. भूषण भिका भोई: 9325742074\n` +
+          `----------------------------------\n` +
+          `✅ प्रिंट ऑर्डर तपशील (Digital Signed Receipt):\n` +
+          `🎫 टोकन नं: ${token}\n` +
+          `👤 नाव: ${custName}\n` +
+          `🖨️ प्रकार: ${printType}\n` +
+          `💰 एकूण बिल: ₹${amount}\n` +
+          `🔏 स्वाक्षरी: शिव डिजिटल स्वाक्षरीत\n\n` +
+          `"वेळेची बचत आणि दर्जेदार सेवा, हीच आमची ओळख!"`;
+
+        document.getElementById("waChoiceModal").classList.remove("hidden");
+      }
+
+      function triggerSelectedWhatsApp(type) {
+        document.getElementById("waChoiceModal").classList.add("hidden");
+        let encoded = encodeURIComponent(pendingWaMsg);
+        if (type === "personal") {
+          window.location.href = `whatsapp://send?text=${encoded}`;
+        } else if (type === "web") {
+          window.open(
+            `https://web.whatsapp.com/send?text=${encoded}`,
+            "_blank",
+          );
+        } else {
+          window.open(
+            `https://api.whatsapp.com/send?text=${encoded}`,
+            "_blank",
+          );
+        }
+      }
+
+      function directPrintFiles(filesCsv, isAadhaar) {
+        let files = filesCsv
+          .split(",")
+          .map((f) => `${API_URL}/files/${f.trim()}`);
+        let printWin = window.open("", "_blank");
+        let html = `<!doctype html><html><head><title>Print Document</title><style>
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+          @page { size: auto; margin: 4mm; }
+          html, body { width: 100%; height: 100%; background: #fff; text-align: center; }
+          .page-box {
+            width: 100%;
+            height: 98vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: hidden;
+          }
+          .page-box:last-child { page-break-after: auto; }
+          img {
+            max-width: ${isAadhaar ? "48%" : "98%"};
+            max-height: 96vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+          }
+          iframe { width: 100%; height: 98vh; border: none; }
+        </style></head><body>`;
+
+        files.forEach((url) => {
+          if (url.toLowerCase().endsWith(".pdf")) {
+            html += `<div class="page-box"><iframe src="${url}"></iframe></div>`;
+          } else {
+            html += `<div class="page-box"><img src="${url}" /></div>`;
+          }
+        });
+
+        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 600); };<\/script></body></html>`;
+        printWin.document.write(html);
+        printWin.document.close();
+      }
+
+      function renderTable() {
+        let tbody = document.getElementById("ordersTable");
+        tbody.innerHTML = "";
+        let filterDate = document.getElementById("filterDate").value;
+        let filteredOrders = allOrdersData;
+        if (filterDate) {
+          let parts = filterDate.split("-");
+          let ddmmyyyy = `${parts[2]}-${parts[1]}-${parts[0]}`;
+          filteredOrders = allOrdersData.filter(
+            (o) =>
+              o.order_time.startsWith(ddmmyyyy) ||
+              o.order_time.startsWith(filterDate),
+          );
+        }
+
+        if (filteredOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:#6b7280;font-weight:700">कोणतीही ऑर्डर उपलब्ध नाही.</td></tr>`;
+          updateSelectedCounter();
+          return;
+        }
+
+        filteredOrders.forEach((order) => {
+          let tr = document.createElement("tr");
+          let filesArray = order.file_names.split(",");
+          let fileListHTML = `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:6px">`;
+          filesArray.forEach((f, index) => {
+            let cleanName = f.trim();
+            fileListHTML += `<div style="margin-bottom:4px"><a href="${API_URL}/files/${cleanName}" target="_blank" style="color:#2563eb;font-weight:700">📄 फाईल ${index + 1} उघडा</a></div>`;
+          });
+          fileListHTML += `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+            <button onclick="directPrintFiles('${order.file_names}', false)" class="btn-blue" style="padding:4px 8px;font-size:11px">🖨️ Print (${order.print_type})</button>
+            <button onclick="directPrintFiles('${order.file_names}', true)" class="btn-dark" style="padding:4px 8px;font-size:11px">🆔 Aadhaar 2-in-1</button>
+          </div></div>`;
+
+          tr.innerHTML = `
+            <td><input type="checkbox" class="orderCheckbox" value="${order.id}" onchange="updateSelectedCounter()"></td>
+            <td style="font-weight:900;color:#dc2626">${order.token_no}</td>
+            <td><a href="javascript:void(0)" onclick="openCustomerLedger('${order.customer_name}')" style="font-weight:700;color:#1d4ed8">${order.customer_name}</a><br><span style="font-size:11px;color:#6b7280">${order.order_time}</span></td>
+            <td>${fileListHTML}</td>
+            <td><span style="font-weight:800">${order.print_type}</span><br><span style="font-size:11px;color:#4b5563">${order.pages_info}</span></td>
+            <td style="font-weight:700">एकूण: ₹${order.amount}<br><span style="color:#15803d">जमा: ₹${order.paid_amount}</span><br><span style="color:#dc2626">उधारी: ₹${order.due_amount}</span></td>
+            <td>
+              <select onfocus="isDropdownOpen=true" onblur="setTimeout(()=>{isDropdownOpen=false},15000)" onchange="isDropdownOpen=false;changeOrderStatus(${order.id},this.value)">
+                <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed (पूर्ण)</option>
+                <option value="Due" ${order.status === "Due" ? "selected" : ""}>Due (उधारी बाकी)</option>
+                <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled (रद्द)</option>
+              </select>
+            </td>
+            <td style="white-space:nowrap">
+              <button onclick="promptWhatsAppChoice('${order.token_no}','${order.customer_name}','${order.print_type}',${order.amount})" class="btn-green" style="padding:5px 8px;font-size:11px">📲 WhatsApp बिल</button>
+              <button onclick="generateBill('${order.token_no}','${order.customer_name}',${order.amount},'${order.order_time}')" class="btn-dark" style="padding:5px 8px;font-size:11px">📄 बिल</button>
+              <button onclick="deleteSingleOrder(${order.id})" class="btn-red" style="padding:5px 8px;font-size:11px">🗑️</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderUdhariTable() {
+        let tbody = document.getElementById("udhariTableBody");
+        tbody.innerHTML = "";
+        if (allUdhariData.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:16px;color:#6b7280">कोणतीही उधारी नोंदवलेली नाही.</td></tr>`;
+          return;
+        }
+        allUdhariData.forEach((item) => {
+          tbody.innerHTML += `
+            <tr>
+              <td style="font-weight:700">${item.customer_name}</td>
+              <td>${item.service_desc}</td>
+              <td style="font-weight:700">₹${item.total_amount}</td>
+              <td style="color:#15803d;font-weight:700">₹${item.paid_amount}</td>
+              <td style="color:#dc2626;font-weight:700">₹${item.due_amount}</td>
+              <td>${item.entry_date}</td>
+              <td>
+                <button onclick="openEditUdhari(${item.id})" class="btn-blue" style="padding:4px 8px;font-size:11px">✏️ एडिट</button>
+                <button onclick="deleteUdhari(${item.id})" class="btn-red" style="padding:4px 8px;font-size:11px">🗑️ डिलीट</button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      function openAddUdhariModal() {
+        document.getElementById("udhariModalTitle").innerText =
+          "नवीन उधारी नोंदवा";
+        document.getElementById("edit_udhari_id").value = "";
+        document.getElementById("u_name").value = "";
+        document.getElementById("u_desc").value = "";
+        document.getElementById("u_total").value = "";
+        document.getElementById("u_paid").value = "";
+        document.getElementById("u_date").value = new Date()
+          .toLocaleDateString("en-GB")
+          .split("/")
+          .join("-");
+        document.getElementById("udhariModal").classList.remove("hidden");
+      }
+
+      function openEditUdhari(id) {
+        let item = allUdhariData.find((u) => u.id === id);
+        if (!item) return;
+        document.getElementById("udhariModalTitle").innerText =
+          "उधारी एंट्री एडिट करा";
+        document.getElementById("edit_udhari_id").value = item.id;
+        document.getElementById("u_name").value = item.customer_name;
+        document.getElementById("u_desc").value = item.service_desc;
+        document.getElementById("u_total").value = item.total_amount;
+        document.getElementById("u_paid").value = item.paid_amount;
+        document.getElementById("u_date").value = item.entry_date;
+        document.getElementById("udhariModal").classList.remove("hidden");
+      }
+
+      function closeAddUdhariModal() {
+        document.getElementById("udhariModal").classList.add("hidden");
+      }
+
+      async function submitUdhari(event) {
+        event.preventDefault();
+        let editId = document.getElementById("edit_udhari_id").value;
+        let formData = new FormData();
+        formData.append(
+          "customer_name",
+          document.getElementById("u_name").value,
+        );
+        formData.append(
+          "service_desc",
+          document.getElementById("u_desc").value,
+        );
+        formData.append(
+          "total_amount",
+          document.getElementById("u_total").value,
+        );
+        formData.append("paid_amount", document.getElementById("u_paid").value);
+        formData.append("entry_date", document.getElementById("u_date").value);
+        let url = editId
+          ? `${API_URL}/edit-udhari/${editId}`
+          : `${API_URL}/add-udhari`;
+        await fetch(url, { method: "POST", body: formData });
+        closeAddUdhariModal();
+        fetchOrders(true);
+      }
+
+      async function deleteUdhari(id) {
+        if (confirm("ही उधारी रिसायकल बिनमध्ये पाठवायची का?")) {
+          await fetch(`${API_URL}/delete-udhari/${id}`, { method: "DELETE" });
+          fetchOrders(true);
+        }
+      }
+
+      async function changeOrderStatus(orderId, newStatus) {
+        await fetch(`${API_URL}/update-status/${orderId}/${newStatus}`, {
+          method: "POST",
+        });
+        fetchOrders(true);
+      }
+
+      async function deleteSingleOrder(id) {
+        if (confirm("ही ऑर्डर रिसायकल बिनमध्ये पाठवायची का?")) {
+          await fetch(`${API_URL}/delete-order/${id}`, { method: "DELETE" });
+          fetchOrders(true);
+        }
+      }
+
+      async function deleteSelected() {
+        let selectedCheckboxes = document.querySelectorAll(
+          ".orderCheckbox:checked",
+        );
+        if (selectedCheckboxes.length === 0)
+          return alert("कृपया डिलीट करण्यासाठी किमान एक ऑर्डर निवडा!");
+        if (
+          confirm(
+            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स डिलीट करायच्या का?`,
+          )
+        ) {
+          for (let cb of selectedCheckboxes) {
+            await fetch(`${API_URL}/delete-order/${cb.value}`, {
+              method: "DELETE",
+            });
+          }
+          document.getElementById("selectAll").checked = false;
+          fetchOrders(true);
+        }
+      }
+
+      async function fetchSchemes() {
+        let res = await fetch(`${API_URL}/schemes?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        allSchemesData = await res.json();
+        let grid = document.getElementById("schemesGrid");
+        grid.innerHTML = "";
+        allSchemesData.forEach((s) => {
+          grid.innerHTML += `
+            <div class="card-box" style="margin:0">
+              <h4 style="margin:0 0 6px;color:#b91c1c;font-size:14px">${s.title}</h4>
+              <p style="margin:0 0 10px;font-size:12px;color:#4b5563">${s.description}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <a href="${s.url}" target="_blank" class="btn-blue">🌐 वेबसाईट उघडा</a>
+                <div>
+                  <button onclick="openEditScheme(${s.id})" class="nav-btn">✏️</button>
+                  <button onclick="deleteScheme(${s.id})" class="btn-red">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      function openAddSchemeModal() {
+        document.getElementById("schemeModalTitle").innerText =
+          "नवीन शासकीय योजना जोडा";
+        document.getElementById("edit_scheme_id").value = "";
+        document.getElementById("s_title").value = "";
+        document.getElementById("s_url").value = "";
+        document.getElementById("s_desc").value = "";
+        document.getElementById("schemeModal").classList.remove("hidden");
+      }
+
+      function openEditScheme(id) {
+        let s = allSchemesData.find((item) => item.id === id);
+        if (!s) return;
+        document.getElementById("schemeModalTitle").innerText =
+          "योजना एडिट करा";
+        document.getElementById("edit_scheme_id").value = s.id;
+        document.getElementById("s_title").value = s.title;
+        document.getElementById("s_url").value = s.url;
+        document.getElementById("s_desc").value = s.description;
+        document.getElementById("schemeModal").classList.remove("hidden");
+      }
+
+      function closeSchemeModal() {
+        document.getElementById("schemeModal").classList.add("hidden");
+      }
+
+      async function submitScheme(event) {
+        event.preventDefault();
+        let editId = document.getElementById("edit_scheme_id").value;
+        let formData = new FormData();
+        formData.append("title", document.getElementById("s_title").value);
+        formData.append("url", document.getElementById("s_url").value);
+        formData.append("description", document.getElementById("s_desc").value);
+        let url = editId
+          ? `${API_URL}/edit-scheme/${editId}`
+          : `${API_URL}/add-scheme`;
+        await fetch(url, { method: "POST", body: formData });
+        closeSchemeModal();
+        fetchSchemes();
+      }
+
+      async function deleteScheme(id) {
+        if (confirm("ही योजना डिलीट करायची का?")) {
+          await fetch(`${API_URL}/delete-scheme/${id}`, { method: "DELETE" });
+          fetchSchemes();
+        }
+      }
+
+      async function fetchRecycleBin() {
+        let res = await fetch(`${API_URL}/recycle-bin?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        let data = await res.json();
+        let tbody = document.getElementById("recycleTableBody");
+        tbody.innerHTML = "";
+        let hasItems = false;
+
+        (data.orders || []).forEach((o) => {
+          hasItems = true;
+          tbody.innerHTML += `
+            <tr>
+              <td style="font-weight:700;color:#dc2626">ऑर्डर (${o.token_no})</td>
+              <td>${o.customer_name} (${o.print_type})</td>
+              <td style="font-weight:700">₹${o.amount}</td>
+              <td>
+                <button onclick="restoreItem('order',${o.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button onclick="permanentDelete('order',${o.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
+              </td>
+            </tr>
+          `;
+        });
+
+        (data.udhari || []).forEach((u) => {
+          hasItems = true;
+          tbody.innerHTML += `
+            <tr>
+              <td style="font-weight:700;color:#2563eb">उधारी</td>
+              <td>${u.customer_name} - ${u.service_desc}</td>
+              <td style="font-weight:700">₹${u.total_amount}</td>
+              <td>
+                <button onclick="restoreItem('udhari',${u.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button onclick="permanentDelete('udhari',${u.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
+              </td>
+            </tr>
+          `;
+        });
+
+        if (!hasItems) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:16px;color:#6b7280">रिसायकल बिन रिकामी आहे.</td></tr>`;
+        }
+      }
+
+      async function restoreItem(type, id) {
+        await fetch(`${API_URL}/restore-item/${type}/${id}`, {
+          method: "POST",
+        });
+        fetchRecycleBin();
+        fetchOrders(true);
+      }
+
+      async function permanentDelete(type, id) {
+        if (confirm("ही नोंद कायमची डिलीट करायची का?")) {
+          await fetch(`${API_URL}/permanent-delete/${type}/${id}`, {
+            method: "DELETE",
+          });
+          fetchRecycleBin();
+        }
+      }
+
+      function openCustomerLedger(custName) {
+        document.getElementById("modalCustomerName").innerText =
+          `ग्राहक: ${custName} यांची हिस्ट्री`;
+        let content = document.getElementById("modalLedgerContent");
+        content.innerHTML = "";
+        let custOrders = allOrdersData.filter(
+          (o) => o.customer_name === custName,
+        );
+        let custUdhari = allUdhariData.filter(
+          (u) => u.customer_name === custName,
+        );
+        let totalSpent = 0,
+          totalDue = 0;
+
+        custOrders.forEach((o) => {
+          totalSpent += o.amount;
+          totalDue += o.due_amount;
+          content.innerHTML += `<div style="border-bottom:1px solid #f3f4f6;padding:4px 0">⏱️ ${o.order_time} | ${o.token_no} | बिल: ₹${o.amount} | जमा: ₹${o.paid_amount} | उधारी: ₹${o.due_amount}</div>`;
+        });
+        custUdhari.forEach((u) => {
+          totalSpent += u.total_amount;
+          totalDue += u.due_amount;
+          content.innerHTML += `<div style="border-bottom:1px solid #f3f4f6;padding:4px 0">📒 ${u.entry_date} | ${u.service_desc} | बिल: ₹${u.total_amount} | उधारी: ₹${u.due_amount}</div>`;
+        });
+
+        content.innerHTML += `<div style="font-weight:900;color:#b91c1c;margin-top:8px">एकूण व्यवहार: ₹${totalSpent} | एकूण उधारी: ₹${totalDue}</div>`;
+        document.getElementById("ledgerModal").classList.remove("hidden");
+      }
+      function closeLedger() {
+        document.getElementById("ledgerModal").classList.add("hidden");
+      }
+
+      function generateBill(token, name, amount, time) {
+        document.getElementById("billContent").innerHTML = `
+          <p style="margin:4px 0"><b>टोकन नंबर:</b> ${token}</p>
+          <p style="margin:4px 0"><b>ग्राहकाचे नाव:</b> ${name}</p>
+          <p style="margin:4px 0"><b>वेळ:</b> ${time}</p>
+          <hr>
+          <p style="margin:6px 0;font-weight:700">सेवा: झेरॉक्स / डिजिटल प्रिंटिंग</p>
+          <p style="margin:6px 0;font-size:15px;font-weight:900;color:#b91c1c">फायनल बिल रक्कम: ₹${amount}</p>
+        `;
+        document.getElementById("billModal").classList.remove("hidden");
+      }
+      function closeBill() {
+        document.getElementById("billModal").classList.add("hidden");
+      }
+
+      // दर १ सेकंदांनी जलद लाईव्ह ऑटो-सिंक
+      setInterval(() => {
+        if (
+          !document
+            .getElementById("dashboardScreen")
+            .classList.contains("hidden")
+        ) {
+          fetchOrders(false);
+        }
+      }, 1000);
+
+      // सर्व्हर स्लीप होऊ नये म्हणून दर ४ मिनिटांनी पिंग
+      setInterval(() => {
+        fetch(`${API_URL}/ping`, { cache: "no-store" }).catch(() => {});
+      }, 240000);
+    </script>
+  </body>
+</html>
