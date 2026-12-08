@@ -308,6 +308,7 @@
         <input
           type="text"
           id="ownerMobile"
+          onkeydown="if (event.key === 'Enter') ownerLogin();"
           style="
             width: 100%;
             text-align: center;
@@ -320,6 +321,7 @@
           maxlength="10"
         />
         <button
+          type="button"
           onclick="ownerLogin()"
           class="btn-red"
           style="width: 100%; padding: 11px; font-size: 14px"
@@ -362,22 +364,31 @@
             >
               👤 ओनर: <span id="loggedMobile"></span>
             </span>
-            <button onclick="location.reload()" class="btn-dark">लॉगआऊट</button>
+            <button type="button" onclick="location.reload()" class="btn-dark">
+              लॉगआऊट
+            </button>
           </div>
         </div>
 
         <nav>
           <button
+            type="button"
             id="nav-xerox"
             onclick="switchTab('xerox')"
             class="nav-btn active"
           >
             🖨️ झेरॉक्स व प्रिंट्स
           </button>
-          <button id="nav-udhari" onclick="switchTab('udhari')" class="nav-btn">
+          <button
+            type="button"
+            id="nav-udhari"
+            onclick="switchTab('udhari')"
+            class="nav-btn"
+          >
             📒 उधारी (KhataBook)
           </button>
           <button
+            type="button"
             id="nav-schemes"
             onclick="switchTab('schemes')"
             class="nav-btn"
@@ -385,6 +396,7 @@
             🏛️ सरकारी योजना
           </button>
           <button
+            type="button"
             id="nav-csctools"
             onclick="switchTab('csctools')"
             class="nav-btn"
@@ -392,6 +404,7 @@
             🧰 मोफत टूल्स (Farmer ID / PVC / PDF / Image)
           </button>
           <button
+            type="button"
             id="nav-recycle"
             onclick="switchTab('recycle')"
             class="nav-btn"
@@ -399,13 +412,19 @@
             🗑️ रिसायकल बिन
           </button>
           <button
+            type="button"
             id="nav-ratemaster"
             onclick="switchTab('ratemaster')"
             class="nav-btn"
           >
             ⚙️ रेट मास्टर
           </button>
-          <button id="nav-shopqr" onclick="switchTab('shopqr')" class="nav-btn">
+          <button
+            type="button"
+            id="nav-shopqr"
+            onclick="switchTab('shopqr')"
+            class="nav-btn"
+          >
             📱 दुकान QR कोड
           </button>
         </nav>
@@ -437,6 +456,7 @@
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
               <button
+                type="button"
                 id="tbtn-toolFarmerId"
                 onclick="openToolPanel('toolFarmerId')"
                 class="btn-green"
@@ -444,6 +464,7 @@
                 🌾 AgriStack Farmer ID
               </button>
               <button
+                type="button"
                 id="tbtn-toolIdCropper"
                 onclick="openToolPanel('toolIdCropper')"
                 class="nav-btn"
@@ -451,6 +472,7 @@
                 🪪 ID / PVC Cropper
               </button>
               <button
+                type="button"
                 id="tbtn-toolImageSuite"
                 onclick="openToolPanel('toolImageSuite')"
                 class="nav-btn"
@@ -458,6 +480,7 @@
                 🖼️ Image & Passport
               </button>
               <button
+                type="button"
                 id="tbtn-toolPdfSuite"
                 onclick="openToolPanel('toolPdfSuite')"
                 class="nav-btn"
@@ -465,6 +488,7 @@
                 📄 PDF & DSC Verify
               </button>
               <button
+                type="button"
                 id="tbtn-toolBiodata"
                 onclick="openToolPanel('toolBiodata')"
                 class="nav-btn"
@@ -560,7 +584,7 @@
                   <input
                     type="text"
                     id="fidNameMr"
-                    placeholder="प्रशांत शिवशंकर राजगिरे"
+                    placeholder="भूषण भिका भोई"
                     oninput="renderFarmerCard()"
                     style="width: 100%"
                   />
@@ -570,7 +594,7 @@
                   <input
                     type="text"
                     id="fidNameEn"
-                    placeholder="Prashant Shivshankar Rajgire"
+                    placeholder="Bhushan Bhika Bhoi"
                     oninput="renderFarmerCard()"
                     style="width: 100%"
                   />
@@ -1212,6 +1236,7 @@
           ></div>
           <br />
           <button
+            type="button"
             onclick="window.print()"
             class="btn-dark"
             style="width: 100%; padding: 10px"
@@ -1298,7 +1323,7 @@
               />
             </div>
           </div>
-          <button onclick="saveAllRates()" class="btn-red">
+          <button type="button" onclick="saveAllRates()" class="btn-red">
             💾 नवीन दर सेव्ह करा
           </button>
         </div>
@@ -1318,7 +1343,11 @@
             <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
               🏛️ शासकीय योजना व पोर्टल्स
             </h3>
-            <button onclick="openAddSchemeModal()" class="btn-red">
+            <button
+              type="button"
+              onclick="openAddSchemeModal()"
+              class="btn-red"
+            >
               ➕ नवीन योजना जोडा
             </button>
           </div>
@@ -1358,7 +1387,11 @@
             <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
               📒 उधारी आणि खाताबुक
             </h3>
-            <button onclick="openAddUdhariModal()" class="btn-red">
+            <button
+              type="button"
+              onclick="openAddUdhariModal()"
+              class="btn-red"
+            >
               ➕ नवीन उधारी नोंदवा
             </button>
           </div>
@@ -1423,8 +1456,9 @@
               <label style="font-size: 12px; font-weight: 700"
                 >📅 तारीख फिल्टर:</label
               >
-              <input type="date" id="filterDate" onchange="fetchOrders()" />
+              <input type="date" id="filterDate" onchange="fetchOrders(true)" />
               <button
+                type="button"
                 onclick="
                   document.getElementById('filterDate').value = '';
                   fetchOrders(true);
@@ -1442,7 +1476,7 @@
               >
                 📊 रिपोर्ट डाउनलोड (Excel)
               </a>
-              <button onclick="deleteSelected()" class="btn-red">
+              <button type="button" onclick="deleteSelected()" class="btn-red">
                 🗑️ निवडलेली हिस्ट्री डिलीट करा (<span id="selectedCount">0</span
                 >)
               </button>
@@ -1479,6 +1513,7 @@
       <div id="udhariModal" class="hidden modal-bg">
         <div class="modal-card">
           <button
+            type="button"
             onclick="closeAddUdhariModal()"
             style="
               position: absolute;
@@ -1542,6 +1577,7 @@
       <div id="schemeModal" class="hidden modal-bg">
         <div class="modal-card">
           <button
+            type="button"
             onclick="closeSchemeModal()"
             style="
               position: absolute;
@@ -1585,6 +1621,7 @@
       <div id="ledgerModal" class="hidden modal-bg">
         <div class="modal-card">
           <button
+            type="button"
             onclick="closeLedger()"
             style="
               position: absolute;
@@ -1610,6 +1647,7 @@
       <div id="billModal" class="hidden modal-bg">
         <div class="modal-card" style="max-width: 340px; text-align: center">
           <button
+            type="button"
             onclick="closeBill()"
             style="
               position: absolute;
@@ -1636,6 +1674,7 @@
             🔏 [ शिव डिजिटल स्वाक्षरीत ]
           </p>
           <button
+            type="button"
             onclick="window.print()"
             class="btn-dark"
             style="width: 100%; padding: 9px"
@@ -1655,6 +1694,7 @@
           </p>
           <div style="display: flex; flex-direction: column; gap: 8px">
             <button
+              type="button"
               onclick="triggerSelectedWhatsApp('personal')"
               class="btn-green"
               style="padding: 9px"
@@ -1662,6 +1702,7 @@
               🟢 Personal WhatsApp
             </button>
             <button
+              type="button"
               onclick="triggerSelectedWhatsApp('business')"
               class="btn-blue"
               style="padding: 9px"
@@ -1669,6 +1710,7 @@
               🔵 Business WhatsApp
             </button>
             <button
+              type="button"
               onclick="triggerSelectedWhatsApp('web')"
               class="btn-dark"
               style="padding: 9px"
@@ -1676,6 +1718,7 @@
               💻 WhatsApp Web
             </button>
             <button
+              type="button"
               onclick="
                 document.getElementById('waChoiceModal').classList.add('hidden')
               "
@@ -1696,8 +1739,10 @@
 
     <script>
       const API_URL = "";
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+      }
 
       let allOrdersData = [];
       let allUdhariData = [];
@@ -1707,28 +1752,36 @@
       let lastOrdersSignature = "";
 
       function ownerLogin() {
-        let mob = document.getElementById("ownerMobile").value.trim();
+        let mobInput = document.getElementById("ownerMobile");
+        let mob = mobInput ? mobInput.value.trim() : "";
         if (mob.length === 10) {
           document.getElementById("loginScreen").classList.add("hidden");
           document.getElementById("dashboardScreen").classList.remove("hidden");
           document.getElementById("loggedMobile").innerText = mob;
-          fetchOrders(true);
-          fetchRates();
-          fetchSchemes();
-          generateCustomQR();
-          addFarmerLandRow();
-          renderFarmerCard();
-          renderBiodataCard();
+          try {
+            fetchOrders(true);
+            fetchRates();
+            fetchSchemes();
+          } catch (e) {}
+          try {
+            generateCustomQR();
+          } catch (e) {}
+          try {
+            if (fidLandRows.length === 0) addFarmerLandRow();
+            renderFarmerCard();
+            renderBiodataCard();
+          } catch (e) {}
         } else {
-          alert("योग्य मोबाईल नंबर टाका!");
+          alert("योग्य १० अंकी मोबाईल नंबर टाका!");
         }
       }
 
       function generateCustomQR() {
         let portalUrl = document.getElementById("shopPortalUrl").value.trim();
         let qrBox = document.getElementById("shopQRCodeBox");
+        if (!qrBox) return;
         qrBox.innerHTML = "";
-        if (portalUrl) {
+        if (portalUrl && window.QRCode) {
           new QRCode(qrBox, { text: portalUrl, width: 170, height: 170 });
         }
       }
@@ -1936,6 +1989,7 @@
 
       function renderFarmerLandInputs() {
         const box = document.getElementById("fidLandList");
+        if (!box) return;
         box.innerHTML = "";
         fidLandRows.forEach((row, i) => {
           box.innerHTML += `
@@ -1965,11 +2019,9 @@
           document.getElementById("fidMobile").value || "9325742074";
         const aadhaarVal = document.getElementById("fidAadhaar").value.trim();
         const nameMr =
-          document.getElementById("fidNameMr").value ||
-          "प्रशांत शिवशंकर राजगिरे";
+          document.getElementById("fidNameMr").value || "भूषण भिका भोई";
         const nameEn =
-          document.getElementById("fidNameEn").value ||
-          "Prashant Shivshankar Rajgire";
+          document.getElementById("fidNameEn").value || "Bhushan Bhika Bhoi";
         const dob = document.getElementById("fidDob").value || "02-05-1985";
         const gender =
           document.getElementById("fidGender").value || "पुरुष / Male";
@@ -2003,17 +2055,17 @@
 
         fctx.fillStyle = "#111827";
         fctx.font = "bold 21px sans-serif";
-        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 136);
+        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 134);
         fctx.fillStyle = "#374151";
         fctx.font = "17px sans-serif";
-        fctx.fillText(nameEn, 220, 164);
+        fctx.fillText(nameEn, 220, 162);
         fctx.fillStyle = "#111827";
         fctx.font = "bold 18px sans-serif";
-        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 198);
-        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 230);
-        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 262);
+        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 196);
+        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 228);
+        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 260);
         if (aadhaarVal) {
-          fctx.fillText(`आधार क्र. / ID No: ${aadhaarVal}`, 220, 294);
+          fctx.fillText(`आधार क्र. / ID No: ${aadhaarVal}`, 220, 292);
         }
 
         fctx.fillStyle = "#15803d";
@@ -2747,8 +2799,8 @@
             fileListHTML += `<div style="margin-bottom:4px"><a href="${API_URL}/files/${cleanName}" target="_blank" style="color:#2563eb;font-weight:700">📄 फाईल ${index + 1} उघडा</a></div>`;
           });
           fileListHTML += `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
-            <button onclick="directPrintFiles('${order.file_names}', false)" class="btn-blue" style="padding:4px 8px;font-size:11px">🖨️ Print (${order.print_type})</button>
-            <button onclick="directPrintFiles('${order.file_names}', true)" class="btn-dark" style="padding:4px 8px;font-size:11px">🆔 Aadhaar 2-in-1</button>
+            <button type="button" onclick="directPrintFiles('${order.file_names}', false)" class="btn-blue" style="padding:4px 8px;font-size:11px">🖨️ Print (${order.print_type})</button>
+            <button type="button" onclick="directPrintFiles('${order.file_names}', true)" class="btn-dark" style="padding:4px 8px;font-size:11px">🆔 Aadhaar 2-in-1</button>
           </div></div>`;
 
           tr.innerHTML = `
@@ -2766,9 +2818,9 @@
               </select>
             </td>
             <td style="white-space:nowrap">
-              <button onclick="promptWhatsAppChoice('${order.token_no}','${order.customer_name}','${order.print_type}',${order.amount})" class="btn-green" style="padding:5px 8px;font-size:11px">📲 WhatsApp बिल</button>
-              <button onclick="generateBill('${order.token_no}','${order.customer_name}',${order.amount},'${order.order_time}')" class="btn-dark" style="padding:5px 8px;font-size:11px">📄 बिल</button>
-              <button onclick="deleteSingleOrder(${order.id})" class="btn-red" style="padding:5px 8px;font-size:11px">🗑️</button>
+              <button type="button" onclick="promptWhatsAppChoice('${order.token_no}','${order.customer_name}','${order.print_type}',${order.amount})" class="btn-green" style="padding:5px 8px;font-size:11px">📲 WhatsApp बिल</button>
+              <button type="button" onclick="generateBill('${order.token_no}','${order.customer_name}',${order.amount},'${order.order_time}')" class="btn-dark" style="padding:5px 8px;font-size:11px">📄 बिल</button>
+              <button type="button" onclick="deleteSingleOrder(${order.id})" class="btn-red" style="padding:5px 8px;font-size:11px">🗑️</button>
             </td>
           `;
           tbody.appendChild(tr);
@@ -2792,8 +2844,8 @@
               <td style="color:#dc2626;font-weight:700">₹${item.due_amount}</td>
               <td>${item.entry_date}</td>
               <td>
-                <button onclick="openEditUdhari(${item.id})" class="btn-blue" style="padding:4px 8px;font-size:11px">✏️ एडिट</button>
-                <button onclick="deleteUdhari(${item.id})" class="btn-red" style="padding:4px 8px;font-size:11px">🗑️ डिलीट</button>
+                <button type="button" onclick="openEditUdhari(${item.id})" class="btn-blue" style="padding:4px 8px;font-size:11px">✏️ एडिट</button>
+                <button type="button" onclick="deleteUdhari(${item.id})" class="btn-red" style="padding:4px 8px;font-size:11px">🗑️ डिलीट</button>
               </td>
             </tr>
           `;
@@ -2916,8 +2968,8 @@
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <a href="${s.url}" target="_blank" class="btn-blue">🌐 वेबसाईट उघडा</a>
                 <div>
-                  <button onclick="openEditScheme(${s.id})" class="nav-btn">✏️</button>
-                  <button onclick="deleteScheme(${s.id})" class="btn-red">🗑️</button>
+                  <button type="button" onclick="openEditScheme(${s.id})" class="nav-btn">✏️</button>
+                  <button type="button" onclick="deleteScheme(${s.id})" class="btn-red">🗑️</button>
                 </div>
               </div>
             </div>
@@ -2990,8 +3042,8 @@
               <td>${o.customer_name} (${o.print_type})</td>
               <td style="font-weight:700">₹${o.amount}</td>
               <td>
-                <button onclick="restoreItem('order',${o.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
-                <button onclick="permanentDelete('order',${o.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
+                <button type="button" onclick="restoreItem('order',${o.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button type="button" onclick="permanentDelete('order',${o.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
               </td>
             </tr>
           `;
@@ -3005,8 +3057,8 @@
               <td>${u.customer_name} - ${u.service_desc}</td>
               <td style="font-weight:700">₹${u.total_amount}</td>
               <td>
-                <button onclick="restoreItem('udhari',${u.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
-                <button onclick="permanentDelete('udhari',${u.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
+                <button type="button" onclick="restoreItem('udhari',${u.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button type="button" onclick="permanentDelete('udhari',${u.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
               </td>
             </tr>
           `;
