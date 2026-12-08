@@ -89,9 +89,7 @@
         </div>
 
         <!-- Master Group Setting -->
-        <div
-          class="bg-white p-2.5 rounded-xl border border-gray-200 space-y-2"
-        >
+        <div class="bg-white p-2.5 rounded-xl border border-gray-200 space-y-2">
           <p class="text-[10px] font-black text-gray-500 uppercase">
             ⚡ ग्रुप सेटिंग (सर्व फाईल्सना एकत्र लागू करा):
           </p>
@@ -445,7 +443,8 @@
       function runCustCompress() {
         const f = document.getElementById("ccFile").files[0];
         if (!f) return alert("फोटो निवडा!");
-        const targetKB = parseFloat(document.getElementById("ccKB").value) || 100;
+        const targetKB =
+          parseFloat(document.getElementById("ccKB").value) || 100;
         const r = new FileReader();
         r.onload = (e) => {
           const img = new Image();

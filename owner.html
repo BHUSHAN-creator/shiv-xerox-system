@@ -5,10 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - ओनर डॅशबोर्ड</title>
     <link
-      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
-      rel="stylesheet"
-    />
-    <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
@@ -16,349 +12,451 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
+      * {
+        box-sizing: border-box;
+      }
       body {
+        margin: 0;
         font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+        background-color: #ffffff;
+        color: #1f2937;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .hidden {
+        display: none !important;
+      }
+      /* Login Screen */
+      #loginScreen {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      .login-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 28px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+      .login-logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dc2626;
+        margin: 0 auto 12px;
+        display: block;
+      }
+      /* Header & Nav (White Clean Theme with Red Accent) */
+      header {
+        background: #ffffff;
+        border-bottom: 2px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .header-top {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .header-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dc2626;
+        flex-shrink: 0;
+      }
+      .shop-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 900;
+        color: #991b1b;
+      }
+      .shop-sub {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #4b5563;
+        font-weight: 600;
+      }
+      nav {
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        padding: 8px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-btn {
+        background: #ffffff;
+        color: #1f2937;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .nav-btn.active,
+      .nav-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+        border-color: #dc2626;
+      }
+      main {
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 18px 16px;
+        flex: 1;
         background: #ffffff;
       }
-      @keyframes floatLogo {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-4px);
-        }
+      .card-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 16px;
       }
-      .logo-float {
-        animation: floatLogo 3s ease-in-out infinite;
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
       }
-      @keyframes fadeSlideUp {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
       }
-      .animate-card {
-        animation: fadeSlideUp 0.4s ease-out forwards;
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
       }
-      .glass-header {
-        background: linear-gradient(
-          90deg,
-          #991b1b 0%,
-          #dc2626 50%,
-          #7f1d1d 100%
-        );
-        backdrop-filter: blur(12px);
+      .stat-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-left: 5px solid #16a34a;
+        border-radius: 12px;
+        padding: 14px;
       }
-      .glass-nav {
-        background: rgba(17, 24, 39, 0.92);
-        backdrop-filter: blur(10px);
+      .stat-box h2 {
+        margin: 4px 0 0;
+        font-size: 22px;
+        font-weight: 900;
       }
-      .stat-card {
-        transition: all 0.25s ease;
+      input,
+      select {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 13px;
+        background: #ffffff;
+        color: #111827;
       }
-      .stat-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+      button {
+        cursor: pointer;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      .btn-red {
+        background: #dc2626;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+      .btn-green {
+        background: #16a34a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-blue {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .btn-dark {
+        background: #111827;
+        color: #ffffff;
+        border: none;
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        text-align: left;
+      }
+      th {
+        background: #f3f4f6;
+        color: #111827;
+        padding: 10px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+        vertical-align: top;
+      }
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 60;
+      }
+      .modal-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 20px;
+        max-width: 440px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+      footer {
+        background: #ffffff;
+        border-top: 1px solid #e5e7eb;
+        color: #4b5563;
+        text-align: center;
+        padding: 12px;
+        font-size: 12px;
       }
     </style>
   </head>
-  <body class="font-sans flex flex-col min-h-screen text-gray-800 bg-white">
+  <body>
     <!-- Login Screen -->
-    <div
-      id="loginScreen"
-      class="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-900 via-red-950 to-black absolute inset-0 z-50 p-4"
-    >
-      <div
-        class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center space-y-5 border-2 border-red-500/30 animate-card"
-      >
+    <div id="loginScreen">
+      <div class="login-card">
         <img
           src="/logo.png"
           onerror="this.style.display = 'none'"
           alt="Logo"
-          class="w-24 h-24 mx-auto rounded-full shadow-xl border-4 border-red-600 object-cover logo-float"
+          class="login-logo"
         />
-        <div>
-          <h2 class="text-2xl font-black text-red-700 tracking-tight">
-            🛡️ ओनर / स्टाफ लॉगिन
-          </h2>
-          <p class="text-xs font-semibold text-gray-500 mt-1">
-            शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
-          </p>
-        </div>
+        <h2 style="margin: 0 0 6px; color: #991b1b; font-size: 20px">
+          🛡️ ओनर / स्टाफ लॉगिन
+        </h2>
+        <p style="margin: 0 0 14px; font-size: 12px; color: #6b7280">
+          शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+        </p>
         <input
           type="text"
           id="ownerMobile"
-          class="w-full border-2 border-gray-300 rounded-2xl p-3.5 text-base text-center font-black tracking-widest outline-none focus:border-red-600 bg-white"
+          style="
+            width: 100%;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            padding: 10px;
+          "
           placeholder="9325742074"
           maxlength="10"
         />
         <button
           onclick="ownerLogin()"
-          class="w-full bg-gradient-to-r from-red-600 to-red-800 text-white font-black p-3.5 rounded-2xl hover:from-red-700 hover:to-red-900 shadow-lg text-sm uppercase tracking-wider transition transform active:scale-95"
+          class="btn-red"
+          style="width: 100%; padding: 11px; font-size: 14px"
         >
           🚀 डॅशबोर्ड उघडा
         </button>
       </div>
     </div>
 
-    <div
-      id="dashboardScreen"
-      class="hidden flex flex-col min-h-screen bg-white"
-    >
-      <!-- Modern Energetic Header -->
-      <header class="glass-header text-white shadow-xl sticky top-0 z-40">
-        <div
-          class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3"
-        >
-          <div class="flex items-center gap-4">
-            <div class="relative">
-              <div
-                class="absolute inset-0 bg-yellow-400 rounded-full blur opacity-40"
-              ></div>
-              <img
-                src="/logo.png"
-                onerror="
-                  this.style.display = 'none';
-                  document.getElementById('ownerFallbackIcon').style.display =
-                    'flex';
-                "
-                alt="Logo"
-                class="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-white object-cover border-2 border-yellow-300 shadow-lg logo-float"
-              />
-            </div>
-            <div
-              id="ownerFallbackIcon"
-              style="display: none"
-              class="w-14 h-14 bg-white rounded-2xl items-center justify-center text-red-600 text-2xl font-black shadow-lg"
-            >
-              🖨️
-            </div>
+    <div id="dashboardScreen" class="hidden">
+      <header>
+        <div class="header-top">
+          <div class="brand-box">
+            <img
+              src="/logo.png"
+              onerror="this.style.display = 'none'"
+              alt="Logo"
+              class="header-logo"
+            />
             <div>
-              <h1
-                class="text-xl md:text-3xl font-black tracking-wide uppercase drop-shadow-md text-yellow-100"
-              >
-                शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
-              </h1>
-              <p
-                class="text-xs md:text-sm text-yellow-200 font-bold flex items-center gap-1.5 mt-0.5"
-              >
-                <span
-                  class="inline-block w-2.5 h-2.5 bg-green-400 rounded-full animate-ping"
-                ></span>
-                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | Live Auto-Sync
+              <h1 class="shop-title">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h1>
+              <p class="shop-sub">
+                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | 100% Free
+                Tools & Auto-Sync
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div style="display: flex; align-items: center; gap: 8px">
             <span
-              class="text-xs md:text-sm bg-black/40 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full font-bold"
+              style="
+                font-size: 12px;
+                font-weight: 700;
+                background: #f3f4f6;
+                padding: 6px 12px;
+                border-radius: 999px;
+              "
             >
-              👤 ओनर: <span id="loggedMobile" class="text-yellow-300"></span>
+              👤 ओनर: <span id="loggedMobile"></span>
             </span>
-            <button
-              onclick="location.reload()"
-              class="bg-black text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-gray-900 shadow border border-gray-700 transition"
-            >
-              लॉगआऊट
-            </button>
+            <button onclick="location.reload()" class="btn-dark">लॉगआऊट</button>
           </div>
         </div>
 
-        <!-- Navigation Bar -->
-        <nav
-          class="glass-nav px-4 py-3 text-xs md:text-sm font-bold flex flex-wrap gap-2.5 text-gray-100 border-t border-white/10"
-        >
+        <nav>
           <button
+            id="nav-xerox"
             onclick="switchTab('xerox')"
-            class="bg-red-600/90 hover:bg-red-500 px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5"
+            class="nav-btn active"
           >
             🖨️ झेरॉक्स व प्रिंट्स
           </button>
-          <button
-            onclick="switchTab('udhari')"
-            class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
-          >
+          <button id="nav-udhari" onclick="switchTab('udhari')" class="nav-btn">
             📒 उधारी (KhataBook)
           </button>
           <button
+            id="nav-schemes"
             onclick="switchTab('schemes')"
-            class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+            class="nav-btn"
           >
-            🏛️ सरकारी योजना (MahaDBT / MahaSARTHI)
+            🏛️ सरकारी योजना
           </button>
           <button
+            id="nav-csctools"
             onclick="switchTab('csctools')"
-            class="bg-white text-gray-900 hover:bg-gray-100 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow"
+            class="nav-btn"
           >
-            🧰 मोफत CSC व PDF टूल्स (Farmer ID / PVC)
+            🧰 मोफत टूल्स (Farmer ID / PVC / PDF / Image)
           </button>
           <button
+            id="nav-recycle"
             onclick="switchTab('recycle')"
-            class="bg-white/10 hover:bg-gray-700 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+            class="nav-btn"
           >
             🗑️ रिसायकल बिन
           </button>
           <button
+            id="nav-ratemaster"
             onclick="switchTab('ratemaster')"
-            class="bg-white/10 hover:bg-red-600 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+            class="nav-btn"
           >
-            ⚙️ रेट मास्टर (दर बदला)
+            ⚙️ रेट मास्टर
           </button>
-          <button
-            onclick="switchTab('shopqr')"
-            class="bg-gradient-to-r from-yellow-400 to-amber-500 text-black px-3.5 py-2 rounded-xl hover:from-yellow-300 hover:to-amber-400 shadow font-black transition flex items-center gap-1.5"
-          >
+          <button id="nav-shopqr" onclick="switchTab('shopqr')" class="nav-btn">
             📱 दुकान QR कोड
           </button>
         </nav>
       </header>
 
-      <main class="container mx-auto p-4 md:p-6 space-y-5 flex-grow bg-white">
-        <!-- 0. All Free CSC & Document Tools Hub (White Theme, Zero Cost) -->
-        <div
-          id="tab-csctools"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-md border border-gray-200 space-y-5 animate-card"
-        >
+      <main>
+        <!-- Free CSC, Image, PDF & AgriStack Farmer ID Tools Hub (White Theme) -->
+        <div id="tab-csctools" class="tab-content hidden card-box">
           <div
-            class="flex flex-wrap justify-between items-center border-b pb-3 gap-2"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 10px;
+              margin-bottom: 14px;
+            "
           >
             <div>
-              <h3 class="text-lg md:text-xl font-black text-gray-900">
-                🧰 सर्व मोफत इमेज, PDF, ID कार्ड व AgriStack Farmer ID टूल्स
+              <h3 style="margin: 0; font-size: 17px; font-weight: 900">
+                🧰 सर्व मोफत टूल्स (100% Free — कोणतेही कॉइन्स किंवा शुल्क नाही)
               </h3>
-              <p class="text-xs text-gray-500">
-                १००% मोफत व ब्राउझर-आधारित — कोणतेही कॉइन्स किंवा शुल्क नाही.
+              <p style="margin: 2px 0 0; font-size: 12px; color: #6b7280">
+                AgriStack Farmer ID PVC कार्ड, ID/PVC Cropper, Compress/Resize,
+                Passport Sheet, Image to PDF व DSC Verifier.
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <button
-                onclick="openToolPanel('toolFarmerId')"
-                class="px-3 py-1.5 rounded-xl border border-green-600 bg-green-600 text-white"
-              >
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <button onclick="openToolPanel('toolFarmerId')" class="btn-green">
                 🌾 AgriStack Farmer ID
               </button>
-              <button
-                onclick="openToolPanel('toolIdCropper')"
-                class="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
-              >
+              <button onclick="openToolPanel('toolIdCropper')" class="btn-blue">
                 🪪 ID / PVC Cropper
               </button>
               <button
                 onclick="openToolPanel('toolImageSuite')"
-                class="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
+                class="btn-dark"
               >
                 🖼️ Image & Passport
               </button>
-              <button
-                onclick="openToolPanel('toolPdfSuite')"
-                class="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
-              >
+              <button onclick="openToolPanel('toolPdfSuite')" class="btn-blue">
                 📄 PDF & DSC Verify
               </button>
-              <button
-                onclick="openToolPanel('toolBiodata')"
-                class="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-800 hover:bg-gray-50"
-              >
+              <button onclick="openToolPanel('toolBiodata')" class="btn-dark">
                 💍 Biodata / Patrika
               </button>
             </div>
           </div>
 
-          <!-- Panel A: AgriStack Farmer ID PVC / Smart Card Generator -->
-          <div
-            id="toolFarmerId"
-            class="tool-subpanel grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white"
-          >
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs md:text-sm"
-            >
-              <h4 class="font-black text-green-700 text-base">
+          <!-- Panel A: AgriStack Farmer ID PVC Card -->
+          <div id="toolFarmerId" class="tool-subpanel grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4
+                style="
+                  margin: 0 0 10px;
+                  color: #15803d;
+                  font-size: 15px;
+                  font-weight: 800;
+                "
+              >
                 🌾 AgriStack फार्मर आयडी (PVC / Smart Card)
               </h4>
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid-2" style="margin-bottom: 8px">
                 <div>
-                  <label class="font-bold text-xs block mb-1">Language:</label>
-                  <select
-                    id="fidLang"
-                    onchange="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white font-bold"
-                  >
-                    <option value="mr">मराठी + English</option>
-                    <option value="en">English Only</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="font-bold text-xs block mb-1"
+                  <label style="font-size: 11px; font-weight: 700"
                     >Farmer ID No:</label
                   >
                   <input
                     type="text"
                     id="fidNumber"
-                    placeholder="उदा. 342 95 93 34 13"
+                    placeholder="342 95 93 34 13"
                     oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white font-bold"
-                  />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >नाव (मराठी):</label
-                  >
-                  <input
-                    type="text"
-                    id="fidNameMr"
-                    placeholder="उदा. प्रशांत शिवशंकर राजगिरे"
-                    oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
+                    style="width: 100%"
                   />
                 </div>
                 <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >Name (English):</label
-                  >
-                  <input
-                    type="text"
-                    id="fidNameEn"
-                    placeholder="Prashant Shivshankar Rajgire"
-                    oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
-                  />
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >जन्म तारीख:</label
-                  >
-                  <input
-                    type="text"
-                    id="fidDob"
-                    placeholder="02-05-1985"
-                    oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >लिंग (Gender):</label
-                  >
-                  <select
-                    id="fidGender"
-                    onchange="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
-                  >
-                    <option value="पुरुष / Male">पुरुष / Male</option>
-                    <option value="स्त्री / Female">स्त्री / Female</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="font-bold text-xs block mb-1"
+                  <label style="font-size: 11px; font-weight: 700"
                     >मोबाईल नं.:</label
                   >
                   <input
@@ -366,25 +464,64 @@
                     id="fidMobile"
                     placeholder="9325742074"
                     oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
+                    style="width: 100%"
                   />
                 </div>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid-2" style="margin-bottom: 8px">
                 <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >संपूर्ण पत्ता (Address):</label
+                  <label style="font-size: 11px; font-weight: 700"
+                    >नाव (मराठी):</label
                   >
                   <input
                     type="text"
-                    id="fidAddress"
-                    placeholder="मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव"
+                    id="fidNameMr"
+                    placeholder="प्रशांत शिवशंकर राजगिरे"
                     oninput="renderFarmerCard()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white"
+                    style="width: 100%"
                   />
                 </div>
                 <div>
-                  <label class="font-bold text-xs block mb-1"
+                  <label style="font-size: 11px; font-weight: 700"
+                    >Name (English):</label
+                  >
+                  <input
+                    type="text"
+                    id="fidNameEn"
+                    placeholder="Prashant Shivshankar Rajgire"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+              </div>
+              <div class="grid-3" style="margin-bottom: 8px">
+                <div>
+                  <label style="font-size: 11px; font-weight: 700"
+                    >जन्म तारीख:</label
+                  >
+                  <input
+                    type="text"
+                    id="fidDob"
+                    placeholder="02-05-1985"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+                <div>
+                  <label style="font-size: 11px; font-weight: 700"
+                    >लिंग (Gender):</label
+                  >
+                  <select
+                    id="fidGender"
+                    onchange="renderFarmerCard()"
+                    style="width: 100%"
+                  >
+                    <option value="पुरुष / Male">पुरुष / Male</option>
+                    <option value="स्त्री / Female">स्त्री / Female</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size: 11px; font-weight: 700"
                     >शेतकरी फोटो:</label
                   >
                   <input
@@ -392,297 +529,287 @@
                     id="fidPhoto"
                     accept="image/*"
                     onchange="loadFarmerPhoto()"
-                    class="w-full border rounded-xl p-1.5 text-xs bg-white"
+                    style="width: 100%; padding: 4px"
                   />
                 </div>
               </div>
-              <div class="border-t pt-2 space-y-2">
-                <div class="flex justify-between items-center">
-                  <span class="font-black text-xs text-gray-800"
+              <div style="margin-bottom: 10px">
+                <label style="font-size: 11px; font-weight: 700"
+                  >संपूर्ण पत्ता (Address):</label
+                >
+                <input
+                  type="text"
+                  id="fidAddress"
+                  placeholder="मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव"
+                  oninput="renderFarmerCard()"
+                  style="width: 100%"
+                />
+              </div>
+
+              <div
+                style="
+                  border-top: 1px solid #e5e7eb;
+                  padding-top: 8px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <span style="font-size: 12px; font-weight: 800"
                     >जमिनीची माहिती (Land Details):</span
                   >
                   <button
                     type="button"
                     onclick="addFarmerLandRow()"
-                    class="bg-gray-900 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold"
+                    class="btn-dark"
                   >
                     + Add Land Record
                   </button>
                 </div>
-                <div id="fidLandList" class="space-y-1.5"></div>
+                <div id="fidLandList"></div>
               </div>
-              <div class="flex flex-wrap gap-2 pt-2">
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
                 <button
                   type="button"
                   onclick="downloadFarmerCardPng()"
-                  class="bg-green-700 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-green-800"
+                  class="btn-green"
                 >
                   ⬇️ Download PNG
                 </button>
                 <button
                   type="button"
                   onclick="downloadFarmerCardPdf()"
-                  class="bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-blue-800"
+                  class="btn-blue"
                 >
-                  📄 Download PDF (PVC Size)
+                  📄 Download PDF (PVC)
                 </button>
                 <button
                   type="button"
                   onclick="printFarmerCard()"
-                  class="bg-gray-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-black"
+                  class="btn-dark"
                 >
                   🖨️ Print Card
                 </button>
               </div>
             </div>
 
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-center"
-            >
-              <p class="text-xs font-bold text-gray-600">
-                Live Card Preview (Front + Back — 300 DPI PVC Ready)
+            <div class="card-box" style="margin: 0; text-align: center">
+              <p
+                style="
+                  margin: 0 0 8px;
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #4b5563;
+                "
+              >
+                Live Card Preview (Front + Back — PVC Size)
               </p>
               <canvas
                 id="fidFrontCanvas"
-                class="w-full max-w-md mx-auto rounded-xl border border-gray-300 shadow-sm bg-white"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                  margin-bottom: 10px;
+                "
               ></canvas>
               <canvas
                 id="fidBackCanvas"
-                class="w-full max-w-md mx-auto rounded-xl border border-gray-300 shadow-sm bg-white"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                "
               ></canvas>
             </div>
           </div>
 
-          <!-- Panel B: Universal ID Card & PVC Cropper -->
-          <div
-            id="toolIdCropper"
-            class="tool-subpanel hidden grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white"
-          >
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs md:text-sm"
-            >
-              <h4 class="font-black text-gray-900 text-base">
-                🪪 Universal ID Card & PVC Cropper (85.6 × 53.98 mm)
+          <!-- Panel B: ID / PVC Cropper -->
+          <div id="toolIdCropper" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
+                🪪 ID Card & PVC Cropper (Aadhaar / PAN / Ration / Ayushman /
+                Voter / UDID / Licence)
               </h4>
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid-2" style="margin-bottom: 8px">
                 <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >कार्ड प्रकार निवडा:</label
+                  <label style="font-size: 11px; font-weight: 700"
+                    >कार्ड प्रकार:</label
                   >
-                  <select
-                    id="idCardType"
-                    class="w-full border rounded-xl p-2 text-xs bg-white font-bold"
-                  >
+                  <select id="idCardType" style="width: 100%">
                     <option value="Aadhaar Card">Aadhaar Card</option>
-                    <option value="PAN Card">PAN Card (NSDL / UTIITSL)</option>
-                    <option value="Ration Card (Maharashtra)">
-                      Ration Card (Maharashtra)
-                    </option>
+                    <option value="PAN Card">PAN Card</option>
+                    <option value="Ration Card">Ration Card</option>
                     <option value="Ayushman Card">Ayushman Card</option>
-                    <option value="Voter ID Card">Voter ID Card</option>
+                    <option value="Voter ID">Voter ID</option>
                     <option value="UDID Card">UDID Card</option>
                     <option value="Learning Licence">Learning Licence</option>
                     <option value="MahaID Card">MahaID Card</option>
                   </select>
                 </div>
                 <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >Paper Size:</label
-                  >
-                  <select
-                    id="idPaperSize"
-                    onchange="renderIdSheet()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white font-bold"
-                  >
-                    <option value="4x6">4×6 inch (Photo Paper)</option>
-                    <option value="A4">A4 (210×297 mm)</option>
-                    <option value="A3">A3 (297×420 mm)</option>
-                    <option value="5x7">5×7 inch</option>
-                    <option value="PVC">
-                      PVC Card Mode (Separate Front/Back)
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >Front Side Image:</label
-                  >
-                  <input
-                    type="file"
-                    id="idFrontFile"
-                    accept="image/*"
-                    onchange="loadIdImages()"
-                    class="w-full border rounded-xl p-1.5 text-xs bg-white"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >Back Side Image:</label
-                  >
-                  <input
-                    type="file"
-                    id="idBackFile"
-                    accept="image/*"
-                    onchange="loadIdImages()"
-                    class="w-full border rounded-xl p-1.5 text-xs bg-white"
-                  />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="font-bold text-xs block mb-1"
-                    >Number of Copies:</label
+                  <label style="font-size: 11px; font-weight: 700"
+                    >Copies:</label
                   >
                   <input
                     type="number"
                     id="idCopies"
                     value="1"
                     min="1"
-                    max="12"
+                    max="6"
                     onchange="renderIdSheet()"
-                    class="w-full border rounded-xl p-2 text-xs bg-white font-bold"
+                    style="width: 100%"
                   />
                 </div>
-                <div class="flex items-end">
-                  <button
-                    type="button"
-                    onclick="printIdSheet()"
-                    class="w-full bg-blue-600 text-white py-2 rounded-xl font-bold text-xs hover:bg-blue-700"
+              </div>
+              <div class="grid-2" style="margin-bottom: 10px">
+                <div>
+                  <label style="font-size: 11px; font-weight: 700"
+                    >Front Image:</label
                   >
-                    🖨️ Print Ready Sheet
-                  </button>
+                  <input
+                    type="file"
+                    id="idFrontFile"
+                    accept="image/*"
+                    onchange="loadIdImages()"
+                    style="width: 100%; padding: 4px"
+                  />
+                </div>
+                <div>
+                  <label style="font-size: 11px; font-weight: 700"
+                    >Back Image:</label
+                  >
+                  <input
+                    type="file"
+                    id="idBackFile"
+                    accept="image/*"
+                    onchange="loadIdImages()"
+                    style="width: 100%; padding: 4px"
+                  />
                 </div>
               </div>
-              <a
-                id="idDownloadLink"
-                download="id_card_sheet.png"
-                class="block text-center bg-gray-900 text-white py-2 rounded-xl font-bold text-xs"
-                >⬇️ Download 300 DPI Sheet</a
-              >
+              <div style="display: flex; gap: 8px">
+                <button type="button" onclick="printIdSheet()" class="btn-blue">
+                  🖨️ Print Sheet
+                </button>
+                <a
+                  id="idDownloadLink"
+                  download="id_card_sheet.png"
+                  class="btn-dark"
+                  >⬇️ Download Sheet</a
+                >
+              </div>
             </div>
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white text-center"
-            >
-              <p class="text-xs font-bold text-gray-600 mb-2">
-                Card Sheet Preview
-              </p>
+            <div class="card-box" style="margin: 0; text-align: center">
               <canvas
                 id="idSheetCanvas"
-                class="w-full max-w-md mx-auto border border-gray-300 rounded-xl bg-white"
+                style="
+                  width: 100%;
+                  max-width: 440px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                "
               ></canvas>
             </div>
           </div>
 
-          <!-- Panel C: Image Tools (Compress, Resize, Increase KB, BG Remover, Converter, Passport Sheet) -->
-          <div
-            id="toolImageSuite"
-            class="tool-subpanel hidden grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white"
-          >
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs"
-            >
-              <h4 class="font-black text-gray-900 text-base">
-                🖼️ Image Compress / Resize / Increase KB / Format Convert
+          <!-- Panel C: Image Compress / Resize / Increase KB & Passport Sheet -->
+          <div id="toolImageSuite" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
+                🖼️ Compress / Resize / Increase KB / Format Convert
               </h4>
               <input
                 type="file"
                 id="imgToolInput"
                 accept="image/*"
                 onchange="previewImgTool()"
-                class="w-full border rounded-xl p-2 bg-white"
+                style="width: 100%; margin-bottom: 8px; padding: 4px"
               />
-              <p id="imgToolOrig" class="font-bold text-gray-600"></p>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="font-bold block mb-1">Target KB:</label>
-                  <input
-                    type="number"
-                    id="imgToolKB"
-                    placeholder="100"
-                    class="w-full border rounded-lg p-1.5 bg-white"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">Width (px):</label>
-                  <input
-                    type="number"
-                    id="imgToolW"
-                    placeholder="Auto"
-                    class="w-full border rounded-lg p-1.5 bg-white"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">Height (px):</label>
-                  <input
-                    type="number"
-                    id="imgToolH"
-                    placeholder="Auto"
-                    class="w-full border rounded-lg p-1.5 bg-white"
-                  />
-                </div>
+              <p
+                id="imgToolOrig"
+                style="margin: 0 0 8px; font-size: 12px; font-weight: 700"
+              ></p>
+              <div class="grid-3" style="margin-bottom: 8px">
+                <input
+                  type="number"
+                  id="imgToolKB"
+                  placeholder="Target KB (100)"
+                />
+                <input type="number" id="imgToolW" placeholder="Width px" />
+                <input type="number" id="imgToolH" placeholder="Height px" />
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="font-bold block mb-1">Output Format:</label>
-                  <select
-                    id="imgToolFmt"
-                    class="w-full border rounded-lg p-1.5 bg-white font-bold"
-                  >
-                    <option value="image/jpeg">JPEG / JPG</option>
-                    <option value="image/png">PNG</option>
-                    <option value="image/webp">WebP</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">BG Fill Color:</label>
-                  <input
-                    type="color"
-                    id="imgToolBg"
-                    value="#ffffff"
-                    class="w-full h-8 border rounded-lg bg-white"
-                  />
-                </div>
+              <div class="grid-2" style="margin-bottom: 10px">
+                <select id="imgToolFmt">
+                  <option value="image/jpeg">JPEG / JPG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+                <input
+                  type="color"
+                  id="imgToolBg"
+                  value="#ffffff"
+                  style="width: 100%; height: 34px"
+                />
               </div>
               <button
                 type="button"
                 onclick="processImgTool()"
-                class="w-full bg-blue-600 text-white py-2 rounded-xl font-bold hover:bg-blue-700"
+                class="btn-blue"
+                style="width: 100%"
               >
-                ⚡ Process & Preview
+                ⚡ Process Image
               </button>
-              <div id="imgToolOutBox" class="hidden text-center space-y-2 pt-1">
-                <p id="imgToolNewInfo" class="font-bold text-green-700"></p>
+              <div
+                id="imgToolOutBox"
+                class="hidden"
+                style="text-align: center; margin-top: 10px"
+              >
+                <p
+                  id="imgToolNewInfo"
+                  style="font-size: 12px; font-weight: 700; color: #15803d"
+                ></p>
                 <img
                   id="imgToolPreview"
-                  class="max-h-36 mx-auto rounded border"
-                />
+                  style="
+                    max-height: 140px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 8px;
+                    margin-bottom: 8px;
+                  "
+                /><br />
                 <a
                   id="imgToolDl"
                   download="processed_image.jpg"
-                  class="inline-block bg-gray-900 text-white px-4 py-1.5 rounded-xl font-bold"
-                  >⬇️ Download Image</a
+                  class="btn-dark"
+                  >⬇️ Download</a
                 >
               </div>
             </div>
 
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs"
-            >
-              <h4 class="font-black text-gray-900 text-base">
-                📸 Passport Photo Maker (3.5×4.5 cm / 4×6" / A4)
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
+                📸 Passport Size Photo Maker (3.5×4.5 cm / Sheet)
               </h4>
               <input
                 type="file"
                 id="oPassInput"
                 accept="image/*"
                 onchange="oLoadPassport()"
-                class="w-full border rounded-xl p-2 bg-white"
+                style="width: 100%; margin-bottom: 8px; padding: 4px"
               />
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="font-bold block mb-1">Rotate (°)</label>
+              <div class="grid-3" style="margin-bottom: 8px; font-size: 11px">
+                <label
+                  >Rotate
                   <input
                     type="range"
                     id="oPassRot"
@@ -690,11 +817,10 @@
                     max="180"
                     value="0"
                     oninput="oRenderPassport()"
-                    class="w-full"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">Brightness</label>
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Brightness
                   <input
                     type="range"
                     id="oPassBright"
@@ -702,11 +828,10 @@
                     max="150"
                     value="100"
                     oninput="oRenderPassport()"
-                    class="w-full"
-                  />
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">Contrast</label>
+                    style="width: 100%"
+                /></label>
+                <label
+                  >Contrast
                   <input
                     type="range"
                     id="oPassContrast"
@@ -714,20 +839,33 @@
                     max="150"
                     value="105"
                     oninput="oRenderPassport()"
-                    class="w-full"
-                  />
-                </div>
+                    style="width: 100%"
+                /></label>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-bold">BG:</span>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 8px;
+                  font-size: 12px;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 6px">
+                  <span>BG:</span>
                   <button
                     type="button"
                     onclick="
                       oPassBg = '#ffffff';
                       oRenderPassport();
                     "
-                    class="w-5 h-5 rounded-full border bg-white"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #fff;
+                      border: 1px solid #9ca3af;
+                    "
                   ></button>
                   <button
                     type="button"
@@ -735,7 +873,13 @@
                       oPassBg = '#2563eb';
                       oRenderPassport();
                     "
-                    class="w-5 h-5 rounded-full border bg-blue-600"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #2563eb;
+                      border: none;
+                    "
                   ></button>
                   <button
                     type="button"
@@ -743,7 +887,13 @@
                       oPassBg = '#38bdf8';
                       oRenderPassport();
                     "
-                    class="w-5 h-5 rounded-full border bg-sky-400"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #38bdf8;
+                      border: none;
+                    "
                   ></button>
                   <button
                     type="button"
@@ -751,36 +901,47 @@
                       oPassBg = '#dc2626';
                       oRenderPassport();
                     "
-                    class="w-5 h-5 rounded-full border bg-red-600"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      background: #dc2626;
+                      border: none;
+                    "
                   ></button>
                 </div>
-                <label class="font-bold"
-                  >Copies:
+                <label
+                  >Photos:
                   <input
                     type="number"
                     id="oPassCount"
                     min="1"
-                    max="30"
+                    max="24"
                     value="12"
                     onchange="oRenderPassport()"
-                    class="w-14 border rounded p-1 text-center bg-white"
+                    style="width: 56px; text-align: center"
                 /></label>
               </div>
               <canvas
                 id="oPassCanvas"
-                class="w-full border border-gray-300 rounded-xl bg-white"
+                style="
+                  width: 100%;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                  margin-bottom: 8px;
+                "
               ></canvas>
-              <div class="grid grid-cols-2 gap-2">
+              <div style="display: flex; gap: 8px">
                 <a
                   id="oPassDownload"
                   download="passport_sheet.png"
-                  class="text-center bg-gray-900 text-white py-2 rounded-xl font-bold"
+                  class="btn-dark"
                   >⬇️ Download Sheet</a
                 >
                 <button
                   type="button"
                   onclick="oPrintPassport()"
-                  class="bg-blue-600 text-white py-2 rounded-xl font-bold"
+                  class="btn-blue"
                 >
                   🖨️ Print Sheet
                 </button>
@@ -788,15 +949,10 @@
             </div>
           </div>
 
-          <!-- Panel D: PDF Tools (Image to PDF + Offline PDF Digital Signature Verifier) -->
-          <div
-            id="toolPdfSuite"
-            class="tool-subpanel hidden grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white"
-          >
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs"
-            >
-              <h4 class="font-black text-gray-900 text-base">
+          <!-- Panel D: PDF Tools -->
+          <div id="toolPdfSuite" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
                 📄 Image to PDF Converter
               </h4>
               <input
@@ -804,22 +960,16 @@
                 id="oImgPdfFiles"
                 accept="image/*"
                 multiple
-                class="w-full border rounded-xl p-2 bg-white"
+                style="width: 100%; margin-bottom: 8px; padding: 4px"
               />
-              <div class="grid grid-cols-2 gap-2">
-                <select
-                  id="oImgPdfSize"
-                  class="border rounded-xl p-2 bg-white font-bold"
-                >
+              <div class="grid-2" style="margin-bottom: 10px">
+                <select id="oImgPdfSize">
                   <option value="a4">A4 Page Size</option>
                   <option value="a3">A3 Page Size</option>
                   <option value="letter">Letter Size</option>
                   <option value="legal">Legal Size</option>
                 </select>
-                <select
-                  id="oImgPdfMargin"
-                  class="border rounded-xl p-2 bg-white font-bold"
-                >
+                <select id="oImgPdfMargin">
                   <option value="10">Small Margin</option>
                   <option value="0">None (Full Fit)</option>
                   <option value="20">Medium Margin</option>
@@ -828,16 +978,14 @@
               <button
                 type="button"
                 onclick="runOwnerImgToPdf()"
-                class="w-full bg-blue-600 text-white py-2.5 rounded-xl font-bold"
+                class="btn-blue"
+                style="width: 100%"
               >
                 ⚡ Generate & Download PDF
               </button>
             </div>
-
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-3 text-xs"
-            >
-              <h4 class="font-black text-gray-900 text-base">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
                 🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC Verifier)
               </h4>
               <input
@@ -845,108 +993,99 @@
                 id="dscPdfFile"
                 accept="application/pdf"
                 onchange="verifyOfflinePdfDsc()"
-                class="w-full border rounded-xl p-2 bg-white"
+                style="width: 100%; margin-bottom: 8px; padding: 4px"
               />
-              <div
-                id="dscResultBox"
-                class="hidden p-3 rounded-xl border border-gray-200 bg-white space-y-1"
-              >
-                <p id="dscFileName" class="font-bold text-gray-800"></p>
-                <p id="dscStatusText" class="font-black"></p>
+              <div id="dscResultBox" class="hidden card-box" style="margin: 0">
+                <p
+                  id="dscFileName"
+                  style="margin: 0 0 4px; font-size: 12px; font-weight: 700"
+                ></p>
+                <p id="dscStatusText" style="margin: 0; font-size: 12px"></p>
               </div>
             </div>
           </div>
 
-          <!-- Panel E: Marriage Biodata / Invitation Card Maker -->
-          <div
-            id="toolBiodata"
-            class="tool-subpanel hidden grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white"
-          >
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white space-y-2.5 text-xs"
-            >
-              <h4 class="font-black text-gray-900 text-base">
+          <!-- Panel E: Marriage Biodata Maker -->
+          <div id="toolBiodata" class="tool-subpanel hidden grid-2">
+            <div class="card-box" style="margin: 0">
+              <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">
                 💍 विवाह परिचय पत्र (Marriage Biodata Maker)
               </h4>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid-2" style="margin-bottom: 8px">
                 <input
                   type="text"
                   id="bioName"
-                  placeholder="पूर्ण नाव (Full Name)"
+                  placeholder="पूर्ण नाव"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioDob"
                   placeholder="जन्म तारीख व वेळ"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioPlace"
                   placeholder="जन्म ठिकाण"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioHeight"
                   placeholder="उंची / रक्तगट"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioEdu"
-                  placeholder="शिक्षण व नोकरी/व्यवसाय"
+                  placeholder="शिक्षण / व्यवसाय"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioGotra"
                   placeholder="कुलदैवत / गोत्र"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioFather"
-                  placeholder="वडिलांचे नाव व व्यवसाय"
+                  placeholder="वडिलांचे नाव"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
                 <input
                   type="text"
                   id="bioMother"
-                  placeholder="आईचे नाव / मामाचे नाव"
+                  placeholder="आई / मामाचे नाव"
                   oninput="renderBiodataCard()"
-                  class="border rounded-xl p-2 bg-white"
                 />
               </div>
               <input
                 type="text"
                 id="bioContact"
-                placeholder="संपर्क पत्ता व मोबाईल नंबर"
+                placeholder="संपर्क पत्ता व मोबाईल"
                 oninput="renderBiodataCard()"
-                class="w-full border rounded-xl p-2 bg-white"
+                style="width: 100%; margin-bottom: 10px"
               />
               <button
                 type="button"
                 onclick="downloadBiodataPng()"
-                class="w-full bg-gray-900 text-white py-2 rounded-xl font-bold"
+                class="btn-dark"
+                style="width: 100%"
               >
                 ⬇️ Download Biodata Image
               </button>
             </div>
-            <div
-              class="p-5 rounded-2xl border border-gray-200 bg-white text-center"
-            >
+            <div class="card-box" style="margin: 0; text-align: center">
               <canvas
                 id="bioCanvas"
-                class="w-full max-w-sm mx-auto border border-gray-300 rounded-xl bg-white"
+                style="
+                  width: 100%;
+                  max-width: 360px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                "
               ></canvas>
             </div>
           </div>
@@ -955,163 +1094,170 @@
         <!-- 1. Shop QR Code Section -->
         <div
           id="tab-shopqr"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 text-center space-y-4 max-w-md mx-auto animate-card"
+          class="tab-content hidden card-box"
+          style="max-width: 440px; margin: 0 auto 16px; text-align: center"
         >
-          <h3 class="text-lg font-black text-red-600 uppercase">
-            📱 दुकान लाँच QR कोड (Shop QR Code)
+          <h3 style="margin: 0 0 6px; color: #b91c1c; font-weight: 900">
+            📱 दुकान लाँच QR कोड
           </h3>
-          <p class="text-xs md:text-sm text-gray-600 font-medium">
-            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच थेट नवीन प्रिंट पोर्टल उघडेल:
+          <p style="margin: 0 0 10px; font-size: 12px; color: #6b7280">
+            कस्टमर मोबाईलने हा QR कोड स्कॅन करताच प्रिंट पोर्टल उघडेल:
           </p>
-          <div>
-            <input
-              type="text"
-              id="shopPortalUrl"
-              class="w-full border-2 border-red-400 rounded-xl p-2.5 text-xs md:text-sm text-center font-bold bg-yellow-50"
-              value="https://shiv-xerox-system.onrender.com/customer.html"
-              oninput="generateCustomQR()"
-            />
-          </div>
-          <div class="flex justify-center">
-            <div
-              id="shopQRCodeBox"
-              class="p-5 bg-white border-4 border-red-600 rounded-3xl shadow-xl"
-            ></div>
-          </div>
-          <p class="text-xs text-green-700 font-bold">
-            ✨ कायमस्वरूपी फिक्स QR कोड! प्रिंट करून दुकानात लावा.
-          </p>
+          <input
+            type="text"
+            id="shopPortalUrl"
+            style="width: 100%; text-align: center; margin-bottom: 12px"
+            value="https://shiv-xerox-system.onrender.com/customer.html"
+            oninput="generateCustomQR()"
+          />
+          <div
+            id="shopQRCodeBox"
+            style="
+              display: inline-block;
+              padding: 12px;
+              border: 2px solid #dc2626;
+              border-radius: 12px;
+              margin-bottom: 12px;
+            "
+          ></div>
+          <br />
           <button
             onclick="window.print()"
-            class="w-full bg-black text-white py-3 rounded-xl text-sm font-bold shadow-lg hover:bg-gray-900"
+            class="btn-dark"
+            style="width: 100%; padding: 10px"
           >
             🖨️ हा QR कोड प्रिंट करा
           </button>
         </div>
 
         <!-- 2. Rate Master Section -->
-        <div
-          id="tab-ratemaster"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 space-y-4 animate-card"
-        >
-          <div class="flex justify-between items-center border-b pb-3">
-            <h3
-              class="text-base md:text-lg font-black text-red-600 uppercase tracking-wide"
-            >
+        <div id="tab-ratemaster" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
               ⚙️ रेट मास्टर (सर्व प्रकारचे दर बदला)
             </h3>
             <span
               id="rateSaveMsg"
-              class="text-xs md:text-sm font-bold text-green-600 hidden"
-              >✅ सर्व दर यशस्वीरित्या सेव्ह व सिंक झाले!</span
+              class="hidden"
+              style="font-size: 12px; font-weight: 700; color: #15803d"
+              >✅ दर सेव्ह झाले!</span
             >
           </div>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-xs md:text-sm">
+          <div class="grid-3" style="margin-bottom: 12px">
             <div>
-              <label class="font-bold block mb-1">A4 B/W Single (₹):</label>
+              <label style="font-size: 12px; font-weight: 700"
+                >A4 B/W Single (₹):</label
+              ><br />
               <input
                 type="number"
                 id="rate_bw_single"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-yellow-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
             <div>
-              <label class="font-bold block mb-1">A4 B/W Double (₹):</label>
+              <label style="font-size: 12px; font-weight: 700"
+                >A4 B/W Double (₹):</label
+              ><br />
               <input
                 type="number"
                 id="rate_bw_double"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-yellow-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
             <div>
-              <label class="font-bold block mb-1">A4 Color Single (₹):</label>
+              <label style="font-size: 12px; font-weight: 700"
+                >A4 Color Single (₹):</label
+              ><br />
               <input
                 type="number"
                 id="rate_color_single"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-yellow-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
             <div>
-              <label class="font-bold block mb-1">A4 Color Double (₹):</label>
+              <label style="font-size: 12px; font-weight: 700"
+                >A4 Color Double (₹):</label
+              ><br />
               <input
                 type="number"
                 id="rate_color_double"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-yellow-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
             <div>
-              <label class="font-bold block mb-1"
-                >🖼️ Photo Print JPG/PNG (₹):</label
-              >
+              <label style="font-size: 12px; font-weight: 700"
+                >🖼️ Photo Print (₹):</label
+              ><br />
               <input
                 type="number"
                 id="rate_photo_print"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-blue-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
             <div>
-              <label class="font-bold block mb-1"
-                >📄 A3 साईज पटीत दर (x):</label
-              >
+              <label style="font-size: 12px; font-weight: 700"
+                >📄 A3 Multiplier (x):</label
+              ><br />
               <input
                 type="number"
                 id="rate_a3_multiplier"
-                class="w-full border-2 border-gray-300 rounded-xl p-2.5 font-black bg-blue-50 text-base"
                 step="0.5"
+                style="width: 100%"
               />
             </div>
           </div>
-          <button
-            onclick="saveAllRates()"
-            class="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-3 rounded-xl text-sm font-black hover:from-red-700 hover:to-red-800 shadow-lg"
-          >
-            💾 नवीन दर सेव्ह करा व कस्टमर पोर्टलवर सिंक करा
+          <button onclick="saveAllRates()" class="btn-red">
+            💾 नवीन दर सेव्ह करा
           </button>
         </div>
 
         <!-- 3. Government Schemes Hub -->
-        <div
-          id="tab-schemes"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 space-y-4 animate-card"
-        >
-          <div class="flex justify-between items-center border-b pb-3">
-            <h3 class="text-base md:text-lg font-black text-red-600 uppercase">
-              🏛️ शासकीय योजना & महाडीबीटी पोर्टल्स (Full CRUD)
+        <div id="tab-schemes" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
+              🏛️ शासकीय योजना व पोर्टल्स
             </h3>
-            <button
-              onclick="openAddSchemeModal()"
-              class="bg-red-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-red-700 shadow"
-            >
+            <button onclick="openAddSchemeModal()" class="btn-red">
               ➕ नवीन योजना जोडा
             </button>
           </div>
-          <div
-            id="schemesGrid"
-            class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm"
-          ></div>
+          <div id="schemesGrid" class="grid-3"></div>
         </div>
 
         <!-- 4. Recycle Bin Section -->
-        <div
-          id="tab-recycle"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 space-y-4 animate-card"
-        >
-          <h3 class="text-base md:text-lg font-black text-gray-800 uppercase">
-            🗑️ रिसायकल बिन (Restore / Permanent Delete)
-          </h3>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left text-xs md:text-sm">
+        <div id="tab-recycle" class="tab-content hidden card-box">
+          <h3 style="margin: 0 0 12px; font-weight: 900">🗑️ रिसायकल बिन</h3>
+          <div class="table-wrap">
+            <table>
               <thead>
-                <tr class="bg-gray-100 border-b">
-                  <th class="p-3">प्रकार</th>
-                  <th class="p-3">नाव / तपशील</th>
-                  <th class="p-3">रक्कम</th>
-                  <th class="p-3">कृती</th>
+                <tr>
+                  <th>प्रकार</th>
+                  <th>नाव / तपशील</th>
+                  <th>रक्कम</th>
+                  <th>कृती</th>
                 </tr>
               </thead>
               <tbody id="recycleTableBody"></tbody>
@@ -1120,32 +1266,35 @@
         </div>
 
         <!-- 5. Udhari / KhataBook Section -->
-        <div
-          id="tab-udhari"
-          class="tab-content hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 space-y-4 animate-card"
-        >
-          <div class="flex justify-between items-center border-b pb-3">
-            <h3 class="text-base md:text-lg font-black text-red-600 uppercase">
-              📒 उधारी आणि खाताबुक (KhataBook Ledger)
+        <div id="tab-udhari" class="tab-content hidden card-box">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 1px solid #e5e7eb;
+              padding-bottom: 8px;
+              margin-bottom: 12px;
+            "
+          >
+            <h3 style="margin: 0; color: #b91c1c; font-weight: 900">
+              📒 उधारी आणि खाताबुक
             </h3>
-            <button
-              onclick="openAddUdhariModal()"
-              class="bg-red-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-red-700 shadow"
-            >
+            <button onclick="openAddUdhariModal()" class="btn-red">
               ➕ नवीन उधारी नोंदवा
             </button>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left text-xs md:text-sm">
+          <div class="table-wrap">
+            <table>
               <thead>
-                <tr class="bg-gray-100 border-b">
-                  <th class="p-3">ग्राहकाचे नाव</th>
-                  <th class="p-3">सेवा / डॉक्युमेंट्स तपशील</th>
-                  <th class="p-3">एकूण रक्कम</th>
-                  <th class="p-3">जमा केले</th>
-                  <th class="p-3">उधारी बाकी</th>
-                  <th class="p-3">दिनांक</th>
-                  <th class="p-3">कृती (Edit / Delete)</th>
+                <tr>
+                  <th>ग्राहकाचे नाव</th>
+                  <th>सेवा / तपशील</th>
+                  <th>एकूण</th>
+                  <th>जमा</th>
+                  <th>बाकी</th>
+                  <th>दिनांक</th>
+                  <th>कृती</th>
                 </tr>
               </thead>
               <tbody id="udhariTableBody"></tbody>
@@ -1153,223 +1302,168 @@
           </div>
         </div>
 
-        <!-- 6. Xerox & Print Orders Section -->
-        <div id="tab-xerox" class="tab-content space-y-5 animate-card">
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div
-              class="stat-card bg-white p-5 rounded-3xl shadow-md border-l-8 border-green-600 flex justify-between items-center"
-            >
-              <div>
-                <p class="text-xs md:text-sm text-gray-500 font-bold">
-                  एकूण कमाई
-                </p>
-                <h2
-                  id="boxTotal"
-                  class="text-2xl md:text-3xl font-black text-green-700 mt-1"
-                >
-                  ₹0
-                </h2>
+        <!-- 6. Xerox & Print Orders Section (Default Visible Tab) -->
+        <div id="tab-xerox" class="tab-content">
+          <div class="grid-4">
+            <div class="stat-box" style="border-left-color: #16a34a">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                💰 एकूण कमाई
               </div>
-              <span class="text-3xl bg-green-100 p-3 rounded-2xl">💰</span>
+              <h2 id="boxTotal" style="color: #15803d">₹0</h2>
             </div>
-            <div
-              class="stat-card bg-white p-5 rounded-3xl shadow-md border-l-8 border-blue-600 flex justify-between items-center"
-            >
-              <div>
-                <p class="text-xs md:text-sm text-gray-500 font-bold">
-                  💵 कॅश जमा
-                </p>
-                <h2
-                  id="boxCash"
-                  class="text-2xl md:text-3xl font-black text-blue-700 mt-1"
-                >
-                  ₹0
-                </h2>
+            <div class="stat-box" style="border-left-color: #2563eb">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                💵 कॅश जमा
               </div>
-              <span class="text-3xl bg-blue-100 p-3 rounded-2xl">💵</span>
+              <h2 id="boxCash" style="color: #1d4ed8">₹0</h2>
             </div>
-            <div
-              class="stat-card bg-white p-5 rounded-3xl shadow-md border-l-8 border-purple-600 flex justify-between items-center"
-            >
-              <div>
-                <p class="text-xs md:text-sm text-gray-500 font-bold">
-                  📱 ऑनलाईन जमा
-                </p>
-                <h2
-                  id="boxOnline"
-                  class="text-2xl md:text-3xl font-black text-purple-700 mt-1"
-                >
-                  ₹0
-                </h2>
+            <div class="stat-box" style="border-left-color: #9333ea">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                📱 ऑनलाईन जमा
               </div>
-              <span class="text-3xl bg-purple-100 p-3 rounded-2xl">📱</span>
+              <h2 id="boxOnline" style="color: #7e22ce">₹0</h2>
             </div>
-            <div
-              class="stat-card bg-white p-5 rounded-3xl shadow-md border-l-8 border-red-600 flex justify-between items-center"
-            >
-              <div>
-                <p class="text-xs md:text-sm text-gray-500 font-bold">
-                  ⚠️ एकूण उधारी (Due)
-                </p>
-                <h2
-                  id="boxDue"
-                  class="text-2xl md:text-3xl font-black text-red-700 mt-1"
-                >
-                  ₹0
-                </h2>
+            <div class="stat-box" style="border-left-color: #dc2626">
+              <div style="font-size: 12px; color: #6b7280; font-weight: 700">
+                ⚠️ एकूण उधारी (Due)
               </div>
-              <span class="text-3xl bg-red-100 p-3 rounded-2xl">📒</span>
+              <h2 id="boxDue" style="color: #b91c1c">₹0</h2>
             </div>
           </div>
 
           <div
-            class="bg-white p-4 rounded-2xl shadow-md flex flex-wrap justify-between items-center gap-4 border border-gray-200"
+            class="card-box"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+            "
           >
-            <div class="flex items-center gap-2.5">
-              <label class="text-xs md:text-sm font-bold text-gray-700"
+            <div style="display: flex; align-items: center; gap: 8px">
+              <label style="font-size: 12px; font-weight: 700"
                 >📅 तारीख फिल्टर:</label
               >
-              <input
-                type="date"
-                id="filterDate"
-                class="border-2 border-gray-200 rounded-xl p-2 text-xs md:text-sm bg-white font-semibold"
-                onchange="fetchOrders()"
-              />
+              <input type="date" id="filterDate" onchange="fetchOrders()" />
               <button
                 onclick="
                   document.getElementById('filterDate').value = '';
                   fetchOrders();
                 "
-                class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold transition"
+                class="btn-dark"
               >
                 सर्व दाखवा
               </button>
             </div>
-            <div class="flex flex-wrap gap-2.5">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
               <a
                 href="/download-excel-report"
                 target="_blank"
-                class="bg-green-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-green-700 shadow flex items-center gap-1.5 transition"
+                class="btn-green"
               >
                 📊 रिपोर्ट डाउनलोड (Excel)
               </a>
-              <button
-                onclick="deleteSelected()"
-                class="bg-red-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-red-700 shadow transition"
-              >
+              <button onclick="deleteSelected()" class="btn-red">
                 🗑️ निवडलेली हिस्ट्री डिलीट करा (<span id="selectedCount">0</span
                 >)
               </button>
             </div>
           </div>
 
-          <div
-            class="bg-white rounded-3xl shadow-xl overflow-x-auto border border-gray-200"
-          >
-            <table class="w-full border-collapse text-left">
+          <div class="table-wrap">
+            <table>
               <thead>
-                <tr class="bg-gray-900 text-white text-xs md:text-sm border-b">
-                  <th class="p-3.5">
+                <tr>
+                  <th>
                     <input
                       type="checkbox"
                       id="selectAll"
                       onclick="toggleSelectAll()"
-                      class="w-4 h-4 cursor-pointer"
                     />
                   </th>
-                  <th class="p-3.5">टोकन नं</th>
-                  <th class="p-3.5">ग्राहकाचे नाव (History)</th>
-                  <th class="p-3.5">फाईल्स ग्रुप & डायरेक्ट प्रिंट</th>
-                  <th class="p-3.5">तपशील</th>
-                  <th class="p-3.5">रक्कम, जमा & उधारी</th>
-                  <th class="p-3.5">स्टेटस</th>
-                  <th class="p-3.5">कृती (WhatsApp / बिल / डिलीट)</th>
+                  <th>टोकन नं</th>
+                  <th>ग्राहकाचे नाव</th>
+                  <th>फाईल्स व प्रिंट</th>
+                  <th>तपशील</th>
+                  <th>रक्कम</th>
+                  <th>स्टेटस</th>
+                  <th>कृती</th>
                 </tr>
               </thead>
-              <tbody
-                id="ordersTable"
-                class="text-xs md:text-sm divide-y divide-gray-200"
-              ></tbody>
+              <tbody id="ordersTable"></tbody>
             </table>
           </div>
         </div>
       </main>
 
-      <!-- Add/Edit Udhari Modal -->
-      <div
-        id="udhariModal"
-        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-      >
-        <div
-          class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative animate-card"
-        >
+      <!-- Modals -->
+      <div id="udhariModal" class="hidden modal-bg">
+        <div class="modal-card">
           <button
             onclick="closeAddUdhariModal()"
-            class="absolute top-4 right-4 text-gray-500 font-bold text-xl"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
           >
             ✕
           </button>
-          <h3
-            id="udhariModalTitle"
-            class="text-lg font-black text-red-600 border-b pb-2"
-          >
+          <h3 id="udhariModalTitle" style="margin: 0 0 12px; color: #b91c1c">
             नवीन उधारी नोंदवा
           </h3>
-          <form
-            onsubmit="submitUdhari(event)"
-            class="space-y-3 text-xs md:text-sm"
-          >
+          <form onsubmit="submitUdhari(event)" style="font-size: 12px">
             <input type="hidden" id="edit_udhari_id" />
-            <div>
-              <label class="font-bold">ग्राहकाचे नाव:</label
-              ><input
+            <div style="margin-bottom: 8px">
+              <label>ग्राहकाचे नाव:</label><br /><input
                 type="text"
                 id="u_name"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
-            <div>
-              <label class="font-bold">सेवा / डॉक्युमेंट्स तपशील:</label
-              ><input
+            <div style="margin-bottom: 8px">
+              <label>सेवा / तपशील:</label><br /><input
                 type="text"
                 id="u_desc"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid-2" style="margin-bottom: 8px">
               <div>
-                <label class="font-bold">एकूण रक्कम (₹):</label
-                ><input
+                <label>एकूण रक्कम (₹):</label><br /><input
                   type="number"
                   id="u_total"
-                  class="w-full border-2 rounded-xl p-2.5"
+                  style="width: 100%"
                   required
                 />
               </div>
               <div>
-                <label class="font-bold">जमा केलेले (₹):</label
-                ><input
+                <label>जमा केलेले (₹):</label><br /><input
                   type="number"
                   id="u_paid"
-                  class="w-full border-2 rounded-xl p-2.5"
+                  style="width: 100%"
                   required
                 />
               </div>
             </div>
-            <div>
-              <label class="font-bold">दिनांक:</label
-              ><input
+            <div style="margin-bottom: 12px">
+              <label>दिनांक:</label><br /><input
                 type="text"
                 id="u_date"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
             <button
               type="submit"
-              class="w-full bg-red-600 text-white py-3 rounded-xl font-black shadow-lg"
+              class="btn-red"
+              style="width: 100%; padding: 10px"
             >
               उधारी सेव्ह करा
             </button>
@@ -1377,61 +1471,54 @@
         </div>
       </div>
 
-      <!-- Add/Edit Scheme Modal -->
-      <div
-        id="schemeModal"
-        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-      >
-        <div
-          class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative animate-card"
-        >
+      <div id="schemeModal" class="hidden modal-bg">
+        <div class="modal-card">
           <button
             onclick="closeSchemeModal()"
-            class="absolute top-4 right-4 text-gray-500 font-bold text-xl"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
           >
             ✕
           </button>
-          <h3
-            id="schemeModalTitle"
-            class="text-lg font-black text-red-600 border-b pb-2"
-          >
-            शासकीय योजना / पोर्टल जोडा
+          <h3 id="schemeModalTitle" style="margin: 0 0 12px; color: #b91c1c">
+            शासकीय योजना जोडा
           </h3>
-          <form
-            onsubmit="submitScheme(event)"
-            class="space-y-3 text-xs md:text-sm"
-          >
+          <form onsubmit="submitScheme(event)" style="font-size: 12px">
             <input type="hidden" id="edit_scheme_id" />
-            <div>
-              <label class="font-bold">योजनेचे नाव:</label
-              ><input
+            <div style="margin-bottom: 8px">
+              <label>योजनेचे नाव:</label><br /><input
                 type="text"
                 id="s_title"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
-            <div>
-              <label class="font-bold">वेबसाईट लिंक (URL):</label
-              ><input
+            <div style="margin-bottom: 8px">
+              <label>वेबसाईट लिंक (URL):</label><br /><input
                 type="url"
                 id="s_url"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
-            <div>
-              <label class="font-bold">माहिती / वर्णन:</label
-              ><input
+            <div style="margin-bottom: 12px">
+              <label>माहिती:</label><br /><input
                 type="text"
                 id="s_desc"
-                class="w-full border-2 rounded-xl p-2.5"
+                style="width: 100%"
                 required
               />
             </div>
             <button
               type="submit"
-              class="w-full bg-red-600 text-white py-3 rounded-xl font-black shadow-lg"
+              class="btn-red"
+              style="width: 100%; padding: 10px"
             >
               योजना सेव्ह करा
             </button>
@@ -1439,127 +1526,116 @@
         </div>
       </div>
 
-      <!-- Customer History Modal -->
-      <div
-        id="ledgerModal"
-        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-      >
-        <div
-          class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative animate-card"
-        >
+      <div id="ledgerModal" class="hidden modal-bg">
+        <div class="modal-card">
           <button
             onclick="closeLedger()"
-            class="absolute top-4 right-4 text-gray-500 font-bold text-xl"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
           >
             ✕
           </button>
-          <h3
-            id="modalCustomerName"
-            class="text-lg font-black text-red-600 border-b pb-2"
-          >
-            ग्राहकाची संपूर्ण हिस्ट्री
+          <h3 id="modalCustomerName" style="margin: 0 0 10px; color: #b91c1c">
+            ग्राहकाची हिस्ट्री
           </h3>
           <div
             id="modalLedgerContent"
-            class="space-y-2 max-h-60 overflow-y-auto text-xs md:text-sm"
+            style="max-height: 240px; overflow-y: auto; font-size: 12px"
           ></div>
         </div>
       </div>
 
-      <!-- Digital Bill Modal -->
-      <div
-        id="billModal"
-        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-      >
-        <div
-          class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative border-4 border-red-600 animate-card"
-        >
+      <div id="billModal" class="hidden modal-bg">
+        <div class="modal-card" style="max-width: 340px; text-align: center">
           <button
             onclick="closeBill()"
-            class="absolute top-4 right-4 text-gray-500 font-bold text-xl"
+            style="
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              background: none;
+              border: none;
+              font-size: 18px;
+            "
           >
             ✕
           </button>
-          <div class="text-center border-b pb-2">
-            <h2 class="font-black text-red-600 text-base uppercase">
-              शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
-            </h2>
-            <p class="text-xs text-gray-500 font-semibold">
-              CSC | आपले सरकार सेवा केंद्र
-            </p>
-          </div>
-          <div id="billContent" class="text-xs md:text-sm space-y-2"></div>
-          <div class="text-center border-t pt-2">
-            <p class="text-xs font-bold text-gray-600">
-              Authorized Digital Signature
-            </p>
-            <p class="text-sm font-black text-blue-800 mt-1">
-              🔏 [ शिव डिजिटल स्वाक्षरीत ]
-            </p>
-          </div>
+          <h3 style="margin: 0 0 4px; color: #b91c1c; font-size: 15px">
+            शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+          </h3>
+          <p style="margin: 0 0 10px; font-size: 11px; color: #6b7280">
+            CSC | आपले सरकार सेवा केंद्र
+          </p>
+          <div
+            id="billContent"
+            style="text-align: left; font-size: 12px; margin-bottom: 10px"
+          ></div>
+          <p style="font-size: 12px; font-weight: 800; color: #1e40af">
+            🔏 [ शिव डिजिटल स्वाक्षरीत ]
+          </p>
           <button
             onclick="window.print()"
-            class="w-full bg-black text-white py-2.5 rounded-xl text-xs md:text-sm font-bold shadow"
+            class="btn-dark"
+            style="width: 100%; padding: 9px"
           >
             🖨️ प्रिंट बिल
           </button>
         </div>
       </div>
 
-      <footer
-        class="bg-gray-900 text-gray-300 text-center py-3.5 text-xs md:text-sm border-t border-gray-800 mt-auto"
-      >
-        <p>
-          © 2026 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | पिंपळगाव हरेश्वर | All
-          rights reserved.
-        </p>
-      </footer>
-    </div>
-
-    <!-- WhatsApp Choice Modal (Personal / Business / Web Direct) -->
-    <div
-      id="waChoiceModal"
-      class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-    >
-      <div
-        class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl animate-card border-2 border-green-500"
-      >
-        <div class="text-4xl">📱</div>
-        <h3 class="text-base font-black text-gray-800">
-          कोणत्या WhatsApp वरून पाठवायचे?
-        </h3>
-        <p class="text-xs text-gray-500">
-          तुमच्याकडे Personal किंवा Business WhatsApp आहे निवडा:
-        </p>
-        <div class="space-y-2 pt-2">
-          <button
-            onclick="triggerSelectedWhatsApp('personal')"
-            class="w-full bg-green-600 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-green-700 shadow"
-          >
-            🟢 Personal WhatsApp (App / Mobile)
-          </button>
-          <button
-            onclick="triggerSelectedWhatsApp('business')"
-            class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-blue-700 shadow"
-          >
-            🔵 Business WhatsApp / Web
-          </button>
-          <button
-            onclick="triggerSelectedWhatsApp('web')"
-            class="w-full bg-gray-800 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-black shadow"
-          >
-            💻 Direct WhatsApp Web (PC)
-          </button>
-          <button
-            onclick="
-              document.getElementById('waChoiceModal').classList.add('hidden')
-            "
-            class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-xs"
-          >
-            रद्द करा
-          </button>
+      <div id="waChoiceModal" class="hidden modal-bg">
+        <div class="modal-card" style="max-width: 320px; text-align: center">
+          <h3 style="margin: 0 0 6px; font-size: 15px">
+            कोणत्या WhatsApp वरून पाठवायचे?
+          </h3>
+          <p style="margin: 0 0 12px; font-size: 12px; color: #6b7280">
+            Personal किंवा Business WhatsApp निवडा:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <button
+              onclick="triggerSelectedWhatsApp('personal')"
+              class="btn-green"
+              style="padding: 9px"
+            >
+              🟢 Personal WhatsApp
+            </button>
+            <button
+              onclick="triggerSelectedWhatsApp('business')"
+              class="btn-blue"
+              style="padding: 9px"
+            >
+              🔵 Business WhatsApp
+            </button>
+            <button
+              onclick="triggerSelectedWhatsApp('web')"
+              class="btn-dark"
+              style="padding: 9px"
+            >
+              💻 WhatsApp Web
+            </button>
+            <button
+              onclick="
+                document.getElementById('waChoiceModal').classList.add('hidden')
+              "
+              class="nav-btn"
+              style="padding: 8px"
+            >
+              रद्द करा
+            </button>
+          </div>
         </div>
       </div>
+
+      <footer>
+        © 2026 शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | पिंपळगाव हरेश्वर | All
+        rights reserved.
+      </footer>
     </div>
 
     <script>
@@ -1593,7 +1669,7 @@
         let qrBox = document.getElementById("shopQRCodeBox");
         qrBox.innerHTML = "";
         if (portalUrl) {
-          new QRCode(qrBox, { text: portalUrl, width: 180, height: 180 });
+          new QRCode(qrBox, { text: portalUrl, width: 170, height: 170 });
         }
       }
 
@@ -1601,30 +1677,18 @@
         document
           .querySelectorAll(".tab-content")
           .forEach((el) => el.classList.add("hidden"));
-        if (tabName === "xerox")
-          document.getElementById("tab-xerox").classList.remove("hidden");
-        if (tabName === "udhari")
-          document.getElementById("tab-udhari").classList.remove("hidden");
-        if (tabName === "schemes") {
-          document.getElementById("tab-schemes").classList.remove("hidden");
-          fetchSchemes();
-        }
-        if (tabName === "csctools") {
-          document.getElementById("tab-csctools").classList.remove("hidden");
-          renderFarmerCard();
-        }
-        if (tabName === "recycle") {
-          document.getElementById("tab-recycle").classList.remove("hidden");
-          fetchRecycleBin();
-        }
-        if (tabName === "ratemaster") {
-          document.getElementById("tab-ratemaster").classList.remove("hidden");
-          fetchRates();
-        }
-        if (tabName === "shopqr") {
-          document.getElementById("tab-shopqr").classList.remove("hidden");
-          generateCustomQR();
-        }
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) target.classList.remove("hidden");
+        const navBtn = document.getElementById(`nav-${tabName}`);
+        if (navBtn) navBtn.classList.add("active");
+        if (tabName === "schemes") fetchSchemes();
+        if (tabName === "recycle") fetchRecycleBin();
+        if (tabName === "ratemaster") fetchRates();
+        if (tabName === "shopqr") generateCustomQR();
+        if (tabName === "csctools") renderFarmerCard();
       }
 
       function openToolPanel(panelId) {
@@ -1634,7 +1698,7 @@
         document.getElementById(panelId).classList.remove("hidden");
       }
 
-      // === 1. AgriStack Farmer ID PVC Card Logic ===
+      // === AgriStack Farmer ID PVC Card ===
       let fidPhotoImg = null;
       let fidLandRows = [];
 
@@ -1674,14 +1738,14 @@
         box.innerHTML = "";
         fidLandRows.forEach((row, i) => {
           box.innerHTML += `
-            <div class="grid grid-cols-7 gap-1 items-center text-[11px]">
-              <input value="${row.dist}" oninput="fidLandRows[${i}].dist=this.value; renderFarmerCard();" placeholder="जिल्हा" class="border rounded p-1 bg-white" />
-              <input value="${row.tal}" oninput="fidLandRows[${i}].tal=this.value; renderFarmerCard();" placeholder="तालुका" class="border rounded p-1 bg-white" />
-              <input value="${row.vill}" oninput="fidLandRows[${i}].vill=this.value; renderFarmerCard();" placeholder="गाव" class="border rounded p-1 bg-white" />
-              <input value="${row.khata}" oninput="fidLandRows[${i}].khata=this.value; renderFarmerCard();" placeholder="खाते नं" class="border rounded p-1 bg-white" />
-              <input value="${row.survey}" oninput="fidLandRows[${i}].survey=this.value; renderFarmerCard();" placeholder="गट नं" class="border rounded p-1 bg-white" />
-              <input value="${row.area}" oninput="fidLandRows[${i}].area=this.value; renderFarmerCard();" placeholder="हेक्टर" class="border rounded p-1 bg-white" />
-              <button type="button" onclick="removeFarmerLandRow(${i})" class="bg-red-100 text-red-600 font-bold rounded py-1">✕</button>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;font-size:11px">
+              <input value="${row.dist}" oninput="fidLandRows[${i}].dist=this.value;renderFarmerCard();" placeholder="जिल्हा" />
+              <input value="${row.tal}" oninput="fidLandRows[${i}].tal=this.value;renderFarmerCard();" placeholder="तालुका" />
+              <input value="${row.vill}" oninput="fidLandRows[${i}].vill=this.value;renderFarmerCard();" placeholder="गाव" />
+              <input value="${row.khata}" oninput="fidLandRows[${i}].khata=this.value;renderFarmerCard();" placeholder="खाते" />
+              <input value="${row.survey}" oninput="fidLandRows[${i}].survey=this.value;renderFarmerCard();" placeholder="गट" />
+              <input value="${row.area}" oninput="fidLandRows[${i}].area=this.value;renderFarmerCard();" placeholder="हे." />
+              <button type="button" onclick="removeFarmerLandRow(${i})" style="background:#fee2e2;color:#b91c1c;border:none">✕</button>
             </div>
           `;
         });
@@ -1707,122 +1771,96 @@
           document.getElementById("fidAddress").value ||
           "पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव";
 
-        // Front Side (CR80 Aspect Ratio 856x540)
         fCanvas.width = 856;
         fCanvas.height = 540;
         const fctx = fCanvas.getContext("2d");
         fctx.fillStyle = "#ffffff";
         fctx.fillRect(0, 0, 856, 540);
         fctx.fillStyle = "#166534";
-        fctx.fillRect(0, 0, 856, 85);
+        fctx.fillRect(0, 0, 856, 80);
         fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 30px sans-serif";
-        fctx.fillText("AgriStack | फार्मर आयडी कार्ड (Farmer ID)", 32, 54);
+        fctx.font = "bold 28px sans-serif";
+        fctx.fillText("AgriStack | फार्मर आयडी कार्ड (Farmer ID)", 28, 50);
 
-        // Photo Box
         fctx.strokeStyle = "#166534";
         fctx.lineWidth = 3;
-        fctx.strokeRect(36, 115, 165, 200);
+        fctx.strokeRect(32, 110, 160, 195);
         if (fidPhotoImg) {
-          fctx.drawImage(fidPhotoImg, 38, 117, 161, 196);
+          fctx.drawImage(fidPhotoImg, 34, 112, 156, 191);
         } else {
-          fctx.fillStyle = "#f3f4f6";
-          fctx.fillRect(38, 117, 161, 196);
+          fctx.fillStyle = "#f9fafb";
+          fctx.fillRect(34, 112, 156, 191);
           fctx.fillStyle = "#6b7280";
-          fctx.font = "bold 18px sans-serif";
-          fctx.fillText("PHOTO", 85, 220);
+          fctx.font = "bold 16px sans-serif";
+          fctx.fillText("PHOTO", 80, 212);
         }
 
-        // Farmer Details
         fctx.fillStyle = "#111827";
-        fctx.font = "bold 24px sans-serif";
-        fctx.fillText(`नाव / Name: ${nameMr}`, 230, 148);
-        fctx.font = "600 20px sans-serif";
+        fctx.font = "bold 22px sans-serif";
+        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 145);
         fctx.fillStyle = "#374151";
-        fctx.fillText(nameEn, 230, 180);
+        fctx.font = "18px sans-serif";
+        fctx.fillText(nameEn, 220, 175);
         fctx.fillStyle = "#111827";
-        fctx.font = "bold 20px sans-serif";
-        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 230, 222);
-        fctx.fillText(`लिंग / Gender: ${gender}`, 230, 260);
-        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 230, 298);
+        fctx.font = "bold 19px sans-serif";
+        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 215);
+        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 252);
+        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 289);
 
-        // QR Code Box placeholder on Front Right
-        fctx.strokeStyle = "#111827";
-        fctx.strokeRect(685, 120, 130, 130);
-        fctx.font = "bold 14px sans-serif";
-        fctx.fillText("FARMER QR", 708, 190);
-
-        // Bottom Green Farmer ID Strip
         fctx.fillStyle = "#15803d";
-        fctx.fillRect(36, 355, 784, 72);
+        fctx.fillRect(32, 350, 792, 70);
         fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 32px sans-serif";
-        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 65, 402);
+        fctx.font = "bold 30px sans-serif";
+        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 60, 396);
 
         fctx.fillStyle = "#4b5563";
-        fctx.font = "16px sans-serif";
+        fctx.font = "15px sans-serif";
         fctx.fillText(
           "शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | CSC केंद्र प्रिंट प्रत",
-          36,
+          32,
           485,
         );
 
-        // Back Side
         bCanvas.width = 856;
         bCanvas.height = 540;
         const bctx = bCanvas.getContext("2d");
         bctx.fillStyle = "#ffffff";
         bctx.fillRect(0, 0, 856, 540);
         bctx.fillStyle = "#166534";
-        bctx.fillRect(0, 0, 856, 65);
+        bctx.fillRect(0, 0, 856, 62);
         bctx.fillStyle = "#ffffff";
-        bctx.font = "bold 24px sans-serif";
+        bctx.font = "bold 22px sans-serif";
         bctx.fillText(
           "संपूर्ण पत्ता व जमिनीची माहिती (Address & Land Details)",
-          32,
-          42,
+          28,
+          40,
         );
-
         bctx.fillStyle = "#111827";
-        bctx.font = "bold 20px sans-serif";
-        bctx.fillText(`पत्ता / Address: ${addr}`, 36, 108);
+        bctx.font = "bold 19px sans-serif";
+        bctx.fillText(`पत्ता / Address: ${addr}`, 32, 102);
 
-        // Table Header
         bctx.fillStyle = "#dcfce7";
-        bctx.fillRect(36, 140, 784, 42);
+        bctx.fillRect(32, 132, 792, 38);
         bctx.fillStyle = "#14532d";
-        bctx.font = "bold 18px sans-serif";
-        bctx.fillText("जिल्हा", 48, 167);
-        bctx.fillText("तालुका", 180, 167);
-        bctx.fillText("गाव", 315, 167);
-        bctx.fillText("खाते नं", 500, 167);
-        bctx.fillText("गट नं", 610, 167);
-        bctx.fillText("क्षेत्र (हे.)", 720, 167);
+        bctx.font = "bold 17px sans-serif";
+        bctx.fillText("जिल्हा", 44, 157);
+        bctx.fillText("तालुका", 175, 157);
+        bctx.fillText("गाव", 310, 157);
+        bctx.fillText("खाते नं", 500, 157);
+        bctx.fillText("गट नं", 610, 157);
+        bctx.fillText("क्षेत्र (हे.)", 720, 157);
 
         bctx.fillStyle = "#111827";
-        bctx.font = "18px sans-serif";
+        bctx.font = "17px sans-serif";
         fidLandRows.slice(0, 5).forEach((r, idx) => {
-          const y = 215 + idx * 42;
-          bctx.fillText(r.dist, 48, y);
-          bctx.fillText(r.tal, 180, y);
-          bctx.fillText(r.vill, 315, y);
+          const y = 202 + idx * 40;
+          bctx.fillText(r.dist, 44, y);
+          bctx.fillText(r.tal, 175, y);
+          bctx.fillText(r.vill, 310, y);
           bctx.fillText(r.khata, 500, y);
           bctx.fillText(r.survey, 610, y);
           bctx.fillText(r.area, 720, y);
-          bctx.strokeStyle = "#e5e7eb";
-          bctx.beginPath();
-          bctx.moveTo(36, y + 12);
-          bctx.lineTo(820, y + 12);
-          bctx.stroke();
         });
-
-        bctx.fillStyle = "#6b7280";
-        bctx.font = "15px sans-serif";
-        bctx.fillText(
-          "टीप: हे कार्ड केवळ वैयक्तिक व संदर्भ वापरासाठी प्रिंट केले आहे.",
-          36,
-          500,
-        );
       }
 
       function downloadFarmerCardPng() {
@@ -1879,7 +1917,7 @@
         w.document.close();
       }
 
-      // === 2. Universal ID Card & PVC Cropper ===
+      // === ID / PVC Cropper ===
       let idFrontImg = null,
         idBackImg = null;
       function loadIdImages() {
@@ -1913,12 +1951,11 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, c.width, c.height);
         const copies = Math.min(
-          6,
+          3,
           Math.max(1, parseInt(document.getElementById("idCopies").value) || 1),
         );
         for (let i = 0; i < copies; i++) {
           const y = 15 + i * 130;
-          if (y + 120 > c.height) break;
           if (idFrontImg) {
             ctx.drawImage(idFrontImg, 25, y, 250, 115);
             ctx.strokeRect(25, y, 250, 115);
@@ -1944,7 +1981,7 @@
         w.document.close();
       }
 
-      // === 3. Image Suite (Compress / Resize / Increase KB / BG Fill) ===
+      // === Image Tool & Passport Photo ===
       let imgToolLoaded = null;
       function previewImgTool() {
         const f = document.getElementById("imgToolInput").files[0];
@@ -1998,7 +2035,6 @@
         document.getElementById("imgToolOutBox").classList.remove("hidden");
       }
 
-      // === Passport Photo Maker ===
       let oPassImg = null,
         oPassBg = "#ffffff";
       function oLoadPassport() {
@@ -2031,7 +2067,7 @@
         const contrast =
           parseFloat(document.getElementById("oPassContrast").value) || 105;
         const count = Math.min(
-          30,
+          24,
           Math.max(
             1,
             parseInt(document.getElementById("oPassCount").value) || 12,
@@ -2092,7 +2128,7 @@
         w.document.close();
       }
 
-      // === 4. PDF Tools (Image to PDF + Offline DSC Verifier) ===
+      // === PDF Tools ===
       async function runOwnerImgToPdf() {
         const files = document.getElementById("oImgPdfFiles").files;
         if (!files.length) return alert("किमान एक इमेज निवडा!");
@@ -2137,17 +2173,17 @@
           `फाईल: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
         const st = document.getElementById("dscStatusText");
         if (hasSig) {
-          st.className = "font-black text-green-700";
+          st.style.color = "#15803d";
           st.innerText =
             "✅ या PDF मध्ये प्रमाणित डिजिटल स्वाक्षरी (DSC / ByteRange) आढळली आहे.";
         } else {
-          st.className = "font-black text-red-600";
+          st.style.color = "#dc2626";
           st.innerText =
             "❌ या PDF मध्ये प्रमाणित डिजिटल स्वाक्षरी आढळली नाही.";
         }
       }
 
-      // === 5. Marriage Biodata / Patrika Maker ===
+      // === Biodata ===
       function renderBiodataCard() {
         const c = document.getElementById("bioCanvas");
         if (!c) return;
@@ -2165,8 +2201,6 @@
         ctx.font = "bold 24px sans-serif";
         ctx.fillText("विवाह परिचय पत्र (Biodata)", 115, 96);
 
-        ctx.fillStyle = "#111827";
-        ctx.font = "bold 16px sans-serif";
         const rows = [
           ["पूर्ण नाव:", document.getElementById("bioName").value || "-"],
           ["जन्म तारीख:", document.getElementById("bioDob").value || "-"],
@@ -2187,6 +2221,7 @@
         rows.forEach((r, idx) => {
           const y = 155 + idx * 52;
           ctx.fillStyle = "#7f1d1d";
+          ctx.font = "bold 16px sans-serif";
           ctx.fillText(r[0], 40, y);
           ctx.fillStyle = "#111827";
           ctx.fillText(r[1], 195, y);
@@ -2201,7 +2236,7 @@
         a.click();
       }
 
-      // === Existing Shop Rates, Orders, WhatsApp, Print, Udhari, Schemes & Recycle Bin ===
+      // === Rates, Orders, WhatsApp, Print, Udhari, Schemes & Recycle Bin ===
       async function fetchRates() {
         try {
           let res = await fetch(`${API_URL}/get-rates?t=${Date.now()}`);
@@ -2255,9 +2290,7 @@
           let previouslySelected = getCurrentlySelectedIds();
           let response = await fetch(
             `${API_URL}/owner-orders?t=${Date.now()}`,
-            {
-              cache: "no-store",
-            },
+            { cache: "no-store" },
           );
           let data = await response.json();
 
@@ -2365,11 +2398,7 @@
             display: block;
             margin: auto;
           }
-          iframe {
-            width: 100%;
-            height: 98vh;
-            border: none;
-          }
+          iframe { width: 100%; height: 98vh; border: none; }
         </style></head><body>`;
 
         files.forEach((url) => {
@@ -2380,7 +2409,7 @@
           }
         });
 
-        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 700); };<\/script></body></html>`;
+        html += `\<script\>window.onload = function() { setTimeout(function(){ window.print(); }, 700); };<\/script></body></html>`;
         printWin.document.write(html);
         printWin.document.close();
       }
@@ -2401,56 +2430,42 @@
         }
 
         if (filteredOrders.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="8" class="text-center p-6 text-gray-400 font-bold">कोणतीही ऑर्डर उपलब्ध नाही.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:#6b7280;font-weight:700">कोणतीही ऑर्डर उपलब्ध नाही.</td></tr>`;
           updateSelectedCounter();
           return;
         }
 
         filteredOrders.forEach((order) => {
           let tr = document.createElement("tr");
-          tr.className =
-            order.status === "Completed"
-              ? "bg-green-50/70 hover:bg-green-100/60 transition"
-              : order.status === "Due"
-                ? "bg-red-50/70 hover:bg-red-100/60 transition"
-                : "bg-gray-100 text-gray-400";
-
           let filesArray = order.file_names.split(",");
-          let fileListHTML = `<details class="bg-blue-50 border border-blue-200 rounded-xl p-2 cursor-pointer" open><summary class="font-bold text-blue-700 text-xs">📁 फाईल्स (${filesArray.length})</summary><div class="mt-1 space-y-1 pl-2 border-t border-blue-200 pt-1">`;
+          let fileListHTML = `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:6px">`;
           filesArray.forEach((f, index) => {
             let cleanName = f.trim();
-            fileListHTML += `<div><a href="${API_URL}/files/${cleanName}" target="_blank" class="text-blue-600 underline font-bold text-xs">📄 फाईल ${index + 1} उघडा</a></div>`;
+            fileListHTML += `<div style="margin-bottom:4px"><a href="${API_URL}/files/${cleanName}" target="_blank" style="color:#2563eb;font-weight:700">📄 फाईल ${index + 1} उघडा</a></div>`;
           });
-          fileListHTML += `</div><div class="mt-2 flex flex-wrap gap-1.5">
-            <button onclick="directPrintFiles('${order.file_names}', false)" class="bg-blue-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold hover:bg-blue-800 shadow-sm">🖨️ Print (${order.print_type})</button>
-            <button onclick="directPrintFiles('${order.file_names}', true)" class="bg-purple-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold hover:bg-purple-800 shadow-sm">🆔 Aadhaar 2-in-1</button>
-          </div></details>`;
+          fileListHTML += `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+            <button onclick="directPrintFiles('${order.file_names}', false)" class="btn-blue" style="padding:4px 8px;font-size:11px">🖨️ Print (${order.print_type})</button>
+            <button onclick="directPrintFiles('${order.file_names}', true)" class="btn-dark" style="padding:4px 8px;font-size:11px">🆔 Aadhaar 2-in-1</button>
+          </div></div>`;
 
           tr.innerHTML = `
-            <td class="p-3.5"><input type="checkbox" class="orderCheckbox w-4 h-4 cursor-pointer" value="${order.id}" onchange="updateSelectedCounter()"></td>
-            <td class="p-3.5 font-black text-red-600 text-sm">${order.token_no}</td>
-            <td class="p-3.5 font-bold text-blue-700 cursor-pointer underline" onclick="openCustomerLedger('${order.customer_name}')">${order.customer_name}<br><span class="text-[11px] text-gray-500 font-normal">${order.order_time}</span></td>
-            <td class="p-3.5 max-w-xs">${fileListHTML}</td>
-            <td class="p-3.5">
-              <span class="px-2.5 py-0.5 rounded-full font-black text-[11px] ${order.print_type.includes("Color") || order.print_type.includes("Photo") ? "bg-purple-600 text-white" : "bg-gray-800 text-white"}">${order.print_type}</span>
-              <div class="mt-1.5 font-semibold text-xs text-gray-700">${order.pages_info}</div>
-            </td>
-            <td class="p-3.5 font-extrabold text-xs md:text-sm">
-              <div>एकूण: ₹${order.amount}</div>
-              <div class="text-green-700 mt-0.5">जमा: ₹${order.paid_amount}</div>
-              <div class="text-red-600 text-xs">उधारी: ₹${order.due_amount}</div>
-            </td>
-            <td class="p-3.5">
-              <select onfocus="isDropdownOpen=true" onblur="setTimeout(()=>{isDropdownOpen=false}, 15000)" onchange="isDropdownOpen=false; changeOrderStatus(${order.id}, this.value)" class="border-2 rounded-xl p-1.5 font-bold text-xs ${order.status === "Completed" ? "bg-green-200 text-green-900 border-green-400" : order.status === "Due" ? "bg-red-200 text-red-900 border-red-400" : "bg-gray-300 text-gray-700"}">
+            <td><input type="checkbox" class="orderCheckbox" value="${order.id}" onchange="updateSelectedCounter()"></td>
+            <td style="font-weight:900;color:#dc2626">${order.token_no}</td>
+            <td><a href="javascript:void(0)" onclick="openCustomerLedger('${order.customer_name}')" style="font-weight:700;color:#1d4ed8">${order.customer_name}</a><br><span style="font-size:11px;color:#6b7280">${order.order_time}</span></td>
+            <td>${fileListHTML}</td>
+            <td><span style="font-weight:800">${order.print_type}</span><br><span style="font-size:11px;color:#4b5563">${order.pages_info}</span></td>
+            <td style="font-weight:700">एकूण: ₹${order.amount}<br><span style="color:#15803d">जमा: ₹${order.paid_amount}</span><br><span style="color:#dc2626">उधारी: ₹${order.due_amount}</span></td>
+            <td>
+              <select onfocus="isDropdownOpen=true" onblur="setTimeout(()=>{isDropdownOpen=false},15000)" onchange="isDropdownOpen=false;changeOrderStatus(${order.id},this.value)">
                 <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed (पूर्ण)</option>
                 <option value="Due" ${order.status === "Due" ? "selected" : ""}>Due (उधारी बाकी)</option>
                 <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled (रद्द)</option>
               </select>
             </td>
-            <td class="p-3.5 space-x-1 whitespace-nowrap">
-              <button onclick="promptWhatsAppChoice('${order.token_no}', '${order.customer_name}', '${order.print_type}', ${order.amount})" class="bg-green-600 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-green-700 text-xs shadow-sm">📲 WhatsApp बिल</button>
-              <button onclick="generateBill('${order.token_no}', '${order.customer_name}', ${order.amount}, '${order.order_time}')" class="bg-gray-900 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-black text-xs shadow-sm">📄 बिल</button>
-              <button onclick="deleteSingleOrder(${order.id})" class="bg-red-500 text-white px-2.5 py-1.5 rounded-xl font-bold hover:bg-red-600 text-xs shadow-sm">🗑️</button>
+            <td style="white-space:nowrap">
+              <button onclick="promptWhatsAppChoice('${order.token_no}','${order.customer_name}','${order.print_type}',${order.amount})" class="btn-green" style="padding:5px 8px;font-size:11px">📲 WhatsApp बिल</button>
+              <button onclick="generateBill('${order.token_no}','${order.customer_name}',${order.amount},'${order.order_time}')" class="btn-dark" style="padding:5px 8px;font-size:11px">📄 बिल</button>
+              <button onclick="deleteSingleOrder(${order.id})" class="btn-red" style="padding:5px 8px;font-size:11px">🗑️</button>
             </td>
           `;
           tbody.appendChild(tr);
@@ -2461,21 +2476,21 @@
         let tbody = document.getElementById("udhariTableBody");
         tbody.innerHTML = "";
         if (allUdhariData.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-gray-400 font-bold">कोणतीही उधारी नोंदवलेली नाही.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:16px;color:#6b7280">कोणतीही उधारी नोंदवलेली नाही.</td></tr>`;
           return;
         }
         allUdhariData.forEach((item) => {
           tbody.innerHTML += `
-            <tr class="border-b hover:bg-gray-50">
-              <td class="p-3 font-bold">${item.customer_name}</td>
-              <td class="p-3">${item.service_desc}</td>
-              <td class="p-3 font-bold">₹${item.total_amount}</td>
-              <td class="p-3 text-green-600 font-bold">₹${item.paid_amount}</td>
-              <td class="p-3 text-red-600 font-bold">₹${item.due_amount}</td>
-              <td class="p-3 text-gray-500">${item.entry_date}</td>
-              <td class="p-3 space-x-1 whitespace-nowrap">
-                <button onclick="openEditUdhari(${item.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">✏️ एडिट</button>
-                <button onclick="deleteUdhari(${item.id})" class="bg-red-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold">🗑️ डिलीट</button>
+            <tr>
+              <td style="font-weight:700">${item.customer_name}</td>
+              <td>${item.service_desc}</td>
+              <td style="font-weight:700">₹${item.total_amount}</td>
+              <td style="color:#15803d;font-weight:700">₹${item.paid_amount}</td>
+              <td style="color:#dc2626;font-weight:700">₹${item.due_amount}</td>
+              <td>${item.entry_date}</td>
+              <td>
+                <button onclick="openEditUdhari(${item.id})" class="btn-blue" style="padding:4px 8px;font-size:11px">✏️ एडिट</button>
+                <button onclick="deleteUdhari(${item.id})" class="btn-red" style="padding:4px 8px;font-size:11px">🗑️ डिलीट</button>
               </td>
             </tr>
           `;
@@ -2533,7 +2548,6 @@
         );
         formData.append("paid_amount", document.getElementById("u_paid").value);
         formData.append("entry_date", document.getElementById("u_date").value);
-
         let url = editId
           ? `${API_URL}/edit-udhari/${editId}`
           : `${API_URL}/add-udhari`;
@@ -2567,13 +2581,11 @@
         let selectedCheckboxes = document.querySelectorAll(
           ".orderCheckbox:checked",
         );
-        if (selectedCheckboxes.length === 0) {
-          alert("कृपया डिलीट करण्यासाठी किमान एक ऑर्डर निवडा!");
-          return;
-        }
+        if (selectedCheckboxes.length === 0)
+          return alert("कृपया किमान एक ऑर्डर निवडा!");
         if (
           confirm(
-            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स रिसायकल बिनमध्ये पाठवायच्या का?`,
+            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स डिलीट करायच्या का?`,
           )
         ) {
           for (let cb of selectedCheckboxes) {
@@ -2593,16 +2605,14 @@
         grid.innerHTML = "";
         allSchemesData.forEach((s) => {
           grid.innerHTML += `
-            <div class="bg-white border-2 border-gray-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between space-y-3 hover:border-red-400 transition">
-              <div>
-                <h4 class="font-black text-red-600 text-base">${s.title}</h4>
-                <p class="text-gray-600 mt-1 text-xs md:text-sm">${s.description}</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t">
-                <a href="${s.url}" target="_blank" class="bg-blue-600 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs hover:bg-blue-700 shadow-sm">🌐 वेबसाईट उघडा</a>
-                <div class="space-x-2">
-                  <button onclick="openEditScheme(${s.id})" class="text-blue-600 font-bold text-base">✏️</button>
-                  <button onclick="deleteScheme(${s.id})" class="text-red-500 font-bold text-base">🗑️</button>
+            <div class="card-box" style="margin:0">
+              <h4 style="margin:0 0 6px;color:#b91c1c;font-size:14px">${s.title}</h4>
+              <p style="margin:0 0 10px;font-size:12px;color:#4b5563">${s.description}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <a href="${s.url}" target="_blank" class="btn-blue">🌐 वेबसाईट उघडा</a>
+                <div>
+                  <button onclick="openEditScheme(${s.id})" class="nav-btn">✏️</button>
+                  <button onclick="deleteScheme(${s.id})" class="btn-red">🗑️</button>
                 </div>
               </div>
             </div>
@@ -2668,13 +2678,13 @@
         data.orders.forEach((o) => {
           hasItems = true;
           tbody.innerHTML += `
-            <tr class="border-b">
-              <td class="p-3 font-bold text-red-600">ऑर्डर (${o.token_no})</td>
-              <td class="p-3">${o.customer_name} (${o.print_type})</td>
-              <td class="p-3 font-bold">₹${o.amount}</td>
-              <td class="p-3 space-x-1">
-                <button onclick="restoreItem('order', ${o.id})" class="bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-bold">♻️ रिस्टोअर</button>
-                <button onclick="permanentDelete('order', ${o.id})" class="bg-red-600 text-white px-3 py-1 rounded-lg text-xs font-bold">❌ कायमचे डिलीट</button>
+            <tr>
+              <td style="font-weight:700;color:#dc2626">ऑर्डर (${o.token_no})</td>
+              <td>${o.customer_name} (${o.print_type})</td>
+              <td style="font-weight:700">₹${o.amount}</td>
+              <td>
+                <button onclick="restoreItem('order',${o.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button onclick="permanentDelete('order',${o.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
               </td>
             </tr>
           `;
@@ -2683,20 +2693,20 @@
         data.udhari.forEach((u) => {
           hasItems = true;
           tbody.innerHTML += `
-            <tr class="border-b">
-              <td class="p-3 font-bold text-blue-600">उधारी</td>
-              <td class="p-3">${u.customer_name} - ${u.service_desc}</td>
-              <td class="p-3 font-bold">₹${u.total_amount}</td>
-              <td class="p-3 space-x-1">
-                <button onclick="restoreItem('udhari', ${u.id})" class="bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-bold">♻️ रिस्टोअर</button>
-                <button onclick="permanentDelete('udhari', ${u.id})" class="bg-red-600 text-white px-3 py-1 rounded-lg text-xs font-bold">❌ कायमचे डिलीट</button>
+            <tr>
+              <td style="font-weight:700;color:#2563eb">उधारी</td>
+              <td>${u.customer_name} - ${u.service_desc}</td>
+              <td style="font-weight:700">₹${u.total_amount}</td>
+              <td>
+                <button onclick="restoreItem('udhari',${u.id})" class="btn-green" style="padding:4px 8px;font-size:11px">♻️ रिस्टोअर</button>
+                <button onclick="permanentDelete('udhari',${u.id})" class="btn-red" style="padding:4px 8px;font-size:11px">❌ डिलीट</button>
               </td>
             </tr>
           `;
         });
 
         if (!hasItems) {
-          tbody.innerHTML = `<tr><td colspan="4" class="text-center p-4 text-gray-400 font-bold">रिसायकल बिन रिकामी आहे.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:16px;color:#6b7280">रिसायकल बिन रिकामी आहे.</td></tr>`;
         }
       }
 
@@ -2709,7 +2719,7 @@
       }
 
       async function permanentDelete(type, id) {
-        if (confirm("ही नोंद कायमची डिलीट करायची का? पुन्हा मिळणार नाही!")) {
+        if (confirm("ही नोंद कायमची डिलीट करायची का?")) {
           await fetch(`${API_URL}/permanent-delete/${type}/${id}`, {
             method: "DELETE",
           });
@@ -2719,7 +2729,7 @@
 
       function openCustomerLedger(custName) {
         document.getElementById("modalCustomerName").innerText =
-          `ग्राहक: ${custName} यांची संपूर्ण हिस्ट्री`;
+          `ग्राहक: ${custName} यांची हिस्ट्री`;
         let content = document.getElementById("modalLedgerContent");
         content.innerHTML = "";
         let custOrders = allOrdersData.filter(
@@ -2734,15 +2744,15 @@
         custOrders.forEach((o) => {
           totalSpent += o.amount;
           totalDue += o.due_amount;
-          content.innerHTML += `<div class="border-b pb-1">⏱️ ${o.order_time} | टोकन: ${o.token_no} | बिल: ₹${o.amount} | जमा: ₹${o.paid_amount} | उधारी: ₹${o.due_amount} | स्टेटस: ${o.status}</div>`;
+          content.innerHTML += `<div style="border-bottom:1px solid #f3f4f6;padding:4px 0">⏱️ ${o.order_time} | ${o.token_no} | बिल: ₹${o.amount} | जमा: ₹${o.paid_amount} | उधारी: ₹${o.due_amount}</div>`;
         });
         custUdhari.forEach((u) => {
           totalSpent += u.total_amount;
           totalDue += u.due_amount;
-          content.innerHTML += `<div class="border-b pb-1">📒 (उधारी नोंद) ${u.entry_date} | सेवा: ${u.service_desc} | बिल: ₹${u.total_amount} | उधारी: ₹${u.due_amount}</div>`;
+          content.innerHTML += `<div style="border-bottom:1px solid #f3f4f6;padding:4px 0">📒 ${u.entry_date} | ${u.service_desc} | बिल: ₹${u.total_amount} | उधारी: ₹${u.due_amount}</div>`;
         });
 
-        content.innerHTML += `<div class="font-black text-base text-red-600 mt-2">एकूण व्यवहार: ₹${totalSpent} | एकूण उधारी बाकी: ₹${totalDue}</div>`;
+        content.innerHTML += `<div style="font-weight:900;color:#b91c1c;margin-top:8px">एकूण व्यवहार: ₹${totalSpent} | एकूण उधारी: ₹${totalDue}</div>`;
         document.getElementById("ledgerModal").classList.remove("hidden");
       }
       function closeLedger() {
@@ -2751,12 +2761,12 @@
 
       function generateBill(token, name, amount, time) {
         document.getElementById("billContent").innerHTML = `
-          <p><b>टोकन नंबर:</b> ${token}</p>
-          <p><b>ग्राहकाचे नाव:</b> ${name}</p>
-          <p><b>वेळ:</b> ${time}</p>
+          <p style="margin:4px 0"><b>टोकन नंबर:</b> ${token}</p>
+          <p style="margin:4px 0"><b>ग्राहकाचे नाव:</b> ${name}</p>
+          <p style="margin:4px 0"><b>वेळ:</b> ${time}</p>
           <hr>
-          <p class="font-bold"><b>सेवा:</b> झेरॉक्स / डिजिटल प्रिंटिंग</p>
-          <p class="text-lg font-black text-red-600 mt-2"><b>फायनल बिल रक्कम:</b> ₹${amount}</p>
+          <p style="margin:6px 0;font-weight:700">सेवा: झेरॉक्स / डिजिटल प्रिंटिंग</p>
+          <p style="margin:6px 0;font-size:15px;font-weight:900;color:#b91c1c">फायनल बिल रक्कम: ₹${amount}</p>
         `;
         document.getElementById("billModal").classList.remove("hidden");
       }
@@ -2764,7 +2774,6 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर १.५ सेकंदांनी जलद ऑटो-सिंक (बिना बटण)
       setInterval(() => {
         if (
           !document
@@ -2775,7 +2784,6 @@
         }
       }, 1500);
 
-      // सर्व्हर स्लीप होऊ नये म्हणून दर ४ मिनिटांनी पिंग
       setInterval(() => {
         fetch(`${API_URL}/ping`).catch(() => {});
       }, 240000);
