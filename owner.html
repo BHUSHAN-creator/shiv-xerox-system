@@ -1923,7 +1923,7 @@
         const aadhaarVal = document.getElementById("fidAadhaar").value.trim();
         const nameMr =
           document.getElementById("fidNameMr").value ||
-          "प्रशांत शिवशंकर राजगिरे";
+          "भुषण भिका भोई ";
         const nameEn =
           document.getElementById("fidNameEn").value ||
           "Prashant Shivshankar Rajgire";
@@ -1972,25 +1972,19 @@
         fctx.fillText(nameEn, 200, 144);
         fctx.fillStyle = "#111827";
         fctx.font = "bold 17px sans-serif";
-        fctx.fillText(`जन्म दि. / DOB: ${dob}   |   लिंग: ${gender}`, 200, 176);
+        fctx.fillText(`जन्म दि. / DOB: ${dob}`, 200, 164);
+        fctx.fillText(`लिंग: ${gender}`, 200, 176);
         fctx.fillText(`मोबाईल नं.: ${mobile}`, 200, 206);
         if (aadhaarVal) {
           fctx.fillText(`आधार क्र. / Aadhaar No: ${aadhaarVal}`, 200, 236);
         }
-
+        
         fctx.fillStyle = "#15803d";
         fctx.fillRect(28, 292, 800, 56);
         fctx.fillStyle = "#ffffff";
         fctx.font = "bold 26px sans-serif";
         fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 48, 329);
 
-        fctx.fillStyle = "#1f2937";
-        fctx.font = "13px sans-serif";
-        fctx.fillText(
-          "हे कार्ड फक्त वैयक्तिक वापरासाठी असणार आहे, सरकारी कामासाठी स्वीकृत नसेल. dropcard / agri stack संदर्भ.",
-          28,
-          374,
-        );
         fctx.fillStyle = "#991b1b";
         fctx.font = "bold 13px sans-serif";
         fctx.fillText(
@@ -2043,13 +2037,6 @@
           bctx.fillText(r.area, 715, y);
         });
 
-        bctx.fillStyle = "#374151";
-        bctx.font = "12.5px sans-serif";
-        bctx.fillText(
-          "कार्ड तयार करण्यासाठी dropcard वर खाते तयार करा; नाव, पत्ता, फोटो, आधार क्र., मोबाईल, फार्मर आयडी, जन्म दि. व जमीन माहिती agri stack वर उपलब्ध.",
-          28,
-          335,
-        );
         bctx.fillStyle = "#991b1b";
         bctx.font = "bold 13px sans-serif";
         bctx.fillText(
