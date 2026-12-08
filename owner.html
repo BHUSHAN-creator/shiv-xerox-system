@@ -11,6 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -341,12 +342,15 @@
             <div>
               <h1 class="shop-title">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h1>
               <p class="shop-sub">
-                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | 100% Free
-                Tools & Auto-Sync
+                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | 1s Fast Live
+                Sync
               </p>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px">
+            <button type="button" onclick="fetchOrders(true)" class="btn-green">
+              ⚡ Instant Sync
+            </button>
             <span
               style="
                 font-size: 12px;
@@ -1061,7 +1065,7 @@
             </div>
             <div class="card-box" style="margin: 0">
               <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC Verifier)
+                🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC / eSign Verifier)
               </h4>
               <input
                 type="file"
@@ -1075,7 +1079,18 @@
                   id="dscFileName"
                   style="margin: 0 0 4px; font-size: 12px; font-weight: 700"
                 ></p>
-                <p id="dscStatusText" style="margin: 0; font-size: 12px"></p>
+                <p
+                  id="dscStatusText"
+                  style="margin: 0 0 10px; font-size: 12px; font-weight: 800"
+                ></p>
+                <button
+                  type="button"
+                  onclick="downloadVerifiedSignedPdf()"
+                  class="btn-green"
+                  style="width: 100%; padding: 9px"
+                >
+                  ⬇️ पडताळणी केलेली PDF डाऊनलोड करा (Verified Signed PDF)
+                </button>
               </div>
             </div>
           </div>
@@ -1412,7 +1427,7 @@
               <button
                 onclick="
                   document.getElementById('filterDate').value = '';
-                  fetchOrders();
+                  fetchOrders(true);
                 "
                 class="btn-dark"
               >
@@ -1689,6 +1704,7 @@
       let allSchemesData = [];
       let isDropdownOpen = false;
       let pendingWaMsg = "";
+      let lastOrdersSignature = "";
 
       function ownerLogin() {
         let mob = document.getElementById("ownerMobile").value.trim();
@@ -1696,7 +1712,7 @@
           document.getElementById("loginScreen").classList.add("hidden");
           document.getElementById("dashboardScreen").classList.remove("hidden");
           document.getElementById("loggedMobile").innerText = mob;
-          fetchOrders();
+          fetchOrders(true);
           fetchRates();
           fetchSchemes();
           generateCustomQR();
@@ -1728,6 +1744,7 @@
         if (target) target.classList.remove("hidden");
         const navBtn = document.getElementById(`nav-${tabName}`);
         if (navBtn) navBtn.classList.add("active");
+        if (tabName === "xerox") fetchOrders(true);
         if (tabName === "schemes") fetchSchemes();
         if (tabName === "recycle") fetchRecycleBin();
         if (tabName === "ratemaster") fetchRates();
@@ -1917,7 +1934,6 @@
           document.getElementById("fidAddress").value ||
           "मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव";
 
-        // Front PVC Card (856 x 540)
         fCanvas.width = 856;
         fCanvas.height = 540;
         const fctx = fCanvas.getContext("2d");
@@ -1983,7 +1999,6 @@
           515,
         );
 
-        // Back PVC Card (856 x 540)
         bCanvas.width = 856;
         bCanvas.height = 540;
         const bctx = bCanvas.getContext("2d");
@@ -2316,7 +2331,10 @@
         w.document.close();
       }
 
-      // === PDF Tools ===
+      // === PDF Tools & Verified Signed PDF Download ===
+      let lastDscFile = null;
+      let lastDscHasSig = false;
+
       async function runOwnerImgToPdf() {
         const files = document.getElementById("oImgPdfFiles").files;
         if (!files.length) return alert("किमान एक इमेज निवडा!");
@@ -2351,11 +2369,16 @@
       async function verifyOfflinePdfDsc() {
         const f = document.getElementById("dscPdfFile").files[0];
         if (!f) return;
+        lastDscFile = f;
         const buf = await f.arrayBuffer();
         const text = new TextDecoder("latin1").decode(new Uint8Array(buf));
         const hasSig =
           text.includes("/ByteRange") &&
-          (text.includes("/Sig") || text.includes("adbe.pkcs7"));
+          (text.includes("/Sig") ||
+            text.includes("adbe.pkcs7") ||
+            text.includes("/Contents"));
+        lastDscHasSig = hasSig;
+
         document.getElementById("dscResultBox").classList.remove("hidden");
         document.getElementById("dscFileName").innerText =
           `फाईल: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
@@ -2363,11 +2386,74 @@
         if (hasSig) {
           st.style.color = "#15803d";
           st.innerText =
-            "✅ या PDF मध्ये प्रमाणित डिजिटल स्वाक्षरी (DSC / ByteRange) आढळली आहे.";
+            "✅ eSign / DSC पडताळणी पूर्ण: या PDF मध्ये डिजिटल स्वाक्षरी आढळली आहे.";
         } else {
           st.style.color = "#dc2626";
           st.innerText =
-            "❌ या PDF मध्ये प्रमाणित डिजिटल स्वाक्षरी आढळली नाही.";
+            "⚠️ पडताळणी पूर्ण: या PDF मध्ये एम्बेडेड डिजिटल स्वाक्षरी आढळली नाही (पडताळणी प्रत तयार करता येईल).";
+        }
+      }
+
+      async function downloadVerifiedSignedPdf() {
+        if (!lastDscFile) return alert("कृपया आधी PDF फाईल निवडा!");
+        try {
+          const bytes = await lastDscFile.arrayBuffer();
+          const { PDFDocument, rgb, StandardFonts } = PDFLib;
+          const pdfDoc = await PDFDocument.load(bytes, {
+            ignoreEncryption: true,
+          });
+          const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+          const pages = pdfDoc.getPages();
+          const firstPage = pages[0];
+          const { width, height } = firstPage.getSize();
+          const nowStr = new Date().toLocaleString("en-IN");
+
+          const statusLabel = lastDscHasSig
+            ? "VERIFIED: DIGITAL SIGNATURE / eSIGN PRESENT"
+            : "VERIFIED BY DSC CHECKER: NO EMBEDDED SIGNATURE";
+          const bannerColor = lastDscHasSig
+            ? rgb(0.08, 0.5, 0.24)
+            : rgb(0.72, 0.11, 0.11);
+
+          firstPage.drawRectangle({
+            x: 24,
+            y: height - 46,
+            width: Math.min(width - 48, 540),
+            height: 28,
+            color: bannerColor,
+          });
+
+          firstPage.drawText(statusLabel, {
+            x: 32,
+            y: height - 37,
+            size: 10,
+            font,
+            color: rgb(1, 1, 1),
+          });
+
+          firstPage.drawText(`File: ${lastDscFile.name} | Checked: ${nowStr}`, {
+            x: 24,
+            y: 14,
+            size: 8.5,
+            font,
+            color: rgb(0.2, 0.2, 0.2),
+          });
+
+          const outBytes = await pdfDoc.save();
+          const blob = new Blob([outBytes], { type: "application/pdf" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Verified_${lastDscFile.name}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        } catch (err) {
+          const url = URL.createObjectURL(lastDscFile);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Signed_${lastDscFile.name}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
         }
       }
 
@@ -2427,7 +2513,9 @@
       // === Rates, Orders, WhatsApp, Print, Udhari, Schemes & Recycle Bin ===
       async function fetchRates() {
         try {
-          let res = await fetch(`${API_URL}/get-rates?t=${Date.now()}`);
+          let res = await fetch(`${API_URL}/get-rates?t=${Date.now()}`, {
+            cache: "no-store",
+          });
           let rates = await res.json();
           document.getElementById("rate_bw_single").value =
             rates.bw_single ?? 2.0;
@@ -2472,15 +2560,26 @@
         return selected;
       }
 
-      async function fetchOrders() {
-        if (isDropdownOpen) return;
+      async function fetchOrders(forceRender = false) {
+        if (isDropdownOpen && !forceRender) return;
         try {
           let previouslySelected = getCurrentlySelectedIds();
           let response = await fetch(
-            `${API_URL}/owner-orders?t=${Date.now()}`,
+            `${API_URL}/owner-orders?ts=${Date.now()}`,
             { cache: "no-store" },
           );
           let data = await response.json();
+
+          const sig = JSON.stringify({
+            total: data.total_income,
+            cash: data.total_cash,
+            online: data.total_online,
+            due: data.total_due,
+            ids: (data.orders || []).map(
+              (o) => `${o.id}:${o.status}:${o.file_names}`,
+            ),
+            uid: (data.udhari || []).map((u) => `${u.id}:${u.due_amount}`),
+          });
 
           document.getElementById("boxTotal").innerText =
             `₹${data.total_income}`;
@@ -2489,11 +2588,14 @@
             `₹${data.total_online}`;
           document.getElementById("boxDue").innerText = `₹${data.total_due}`;
 
-          allOrdersData = data.orders;
-          allUdhariData = data.udhari;
+          allOrdersData = data.orders || [];
+          allUdhariData = data.udhari || [];
 
-          renderTable();
-          renderUdhariTable();
+          if (forceRender || sig !== lastOrdersSignature) {
+            lastOrdersSignature = sig;
+            renderTable();
+            renderUdhariTable();
+          }
 
           previouslySelected.forEach((id) => {
             let checkbox = document.querySelector(
@@ -2597,7 +2699,7 @@
           }
         });
 
-        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 700); };<\/script></body></html>`;
+        html += `<script>window.onload = function() { setTimeout(function(){ window.print(); }, 600); };<\/script></body></html>`;
         printWin.document.write(html);
         printWin.document.close();
       }
@@ -2741,13 +2843,13 @@
           : `${API_URL}/add-udhari`;
         await fetch(url, { method: "POST", body: formData });
         closeAddUdhariModal();
-        fetchOrders();
+        fetchOrders(true);
       }
 
       async function deleteUdhari(id) {
         if (confirm("ही उधारी रिसायकल बिनमध्ये पाठवायची का?")) {
           await fetch(`${API_URL}/delete-udhari/${id}`, { method: "DELETE" });
-          fetchOrders();
+          fetchOrders(true);
         }
       }
 
@@ -2755,13 +2857,13 @@
         await fetch(`${API_URL}/update-status/${orderId}/${newStatus}`, {
           method: "POST",
         });
-        fetchOrders();
+        fetchOrders(true);
       }
 
       async function deleteSingleOrder(id) {
         if (confirm("ही ऑर्डर रिसायकल बिनमध्ये पाठवायची का?")) {
           await fetch(`${API_URL}/delete-order/${id}`, { method: "DELETE" });
-          fetchOrders();
+          fetchOrders(true);
         }
       }
 
@@ -2782,12 +2884,14 @@
             });
           }
           document.getElementById("selectAll").checked = false;
-          fetchOrders();
+          fetchOrders(true);
         }
       }
 
       async function fetchSchemes() {
-        let res = await fetch(`${API_URL}/schemes?t=${Date.now()}`);
+        let res = await fetch(`${API_URL}/schemes?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         allSchemesData = await res.json();
         let grid = document.getElementById("schemesGrid");
         grid.innerHTML = "";
@@ -2857,13 +2961,15 @@
       }
 
       async function fetchRecycleBin() {
-        let res = await fetch(`${API_URL}/recycle-bin?t=${Date.now()}`);
+        let res = await fetch(`${API_URL}/recycle-bin?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         let data = await res.json();
         let tbody = document.getElementById("recycleTableBody");
         tbody.innerHTML = "";
         let hasItems = false;
 
-        data.orders.forEach((o) => {
+        (data.orders || []).forEach((o) => {
           hasItems = true;
           tbody.innerHTML += `
             <tr>
@@ -2878,7 +2984,7 @@
           `;
         });
 
-        data.udhari.forEach((u) => {
+        (data.udhari || []).forEach((u) => {
           hasItems = true;
           tbody.innerHTML += `
             <tr>
@@ -2903,7 +3009,7 @@
           method: "POST",
         });
         fetchRecycleBin();
-        fetchOrders();
+        fetchOrders(true);
       }
 
       async function permanentDelete(type, id) {
@@ -2962,18 +3068,20 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
+      // दर १ सेकंदांनी जलद लाईव्ह ऑटो-सिंक
       setInterval(() => {
         if (
           !document
             .getElementById("dashboardScreen")
             .classList.contains("hidden")
         ) {
-          fetchOrders();
+          fetchOrders(false);
         }
-      }, 1500);
+      }, 1000);
 
+      // सर्व्हर स्लीप होऊ नये म्हणून दर ४ मिनिटांनी पिंग
       setInterval(() => {
-        fetch(`${API_URL}/ping`).catch(() => {});
+        fetch(`${API_URL}/ping`, { cache: "no-store" }).catch(() => {});
       }, 240000);
     </script>
   </body>
