@@ -1,6 +1,7 @@
 fastapi
 uvicorn
+python-multipart
 pandas
 openpyxl
-Pillow
-python-multipart
+pillow
+psycopg2-binary

@@ -43,7 +43,7 @@
         border: 1px solid #e5e7eb;
         border-radius: 18px;
         padding: 28px;
-        max-width: 380px;
+        max-width: 390px;
         width: 100%;
         text-align: center;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
@@ -138,6 +138,16 @@
         padding: 20px;
         margin-bottom: 16px;
       }
+      .info-guide {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 14px;
+        font-size: 12px;
+        line-height: 1.65;
+        color: #374151;
+      }
       .field-group {
         margin-bottom: 12px;
       }
@@ -156,7 +166,7 @@
       }
       .grid-2 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
         gap: 18px;
       }
       .grid-3 {
@@ -232,7 +242,7 @@
         padding: 10px;
         margin-bottom: 10px;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
         gap: 8px;
         align-items: end;
       }
@@ -290,7 +300,7 @@
     </style>
   </head>
   <body>
-    <!-- Login Screen -->
+    <!-- Owner Security Login Screen -->
     <div id="loginScreen">
       <div class="login-card">
         <img
@@ -300,10 +310,10 @@
           class="login-logo"
         />
         <h2 style="margin: 0 0 6px; color: #991b1b; font-size: 20px">
-          🛡️ ओनर / स्टाफ लॉगिन
+          🛡️ ओनर सुरक्षा लॉगिन
         </h2>
         <p style="margin: 0 0 14px; font-size: 12px; color: #6b7280">
-          शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस
+          शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | पिंपळगाव हरेश्वर
         </p>
         <input
           type="text"
@@ -314,11 +324,26 @@
             text-align: center;
             font-weight: 800;
             letter-spacing: 2px;
+            margin-bottom: 10px;
+            padding: 10px;
+          "
+          placeholder="ओनर मोबाईल (9325742074)"
+          maxlength="10"
+        />
+        <input
+          type="password"
+          id="ownerPin"
+          onkeydown="if (event.key === 'Enter') ownerLogin();"
+          style="
+            width: 100%;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 3px;
             margin-bottom: 12px;
             padding: 10px;
           "
-          placeholder="9325742074"
-          maxlength="10"
+          placeholder="Security PIN (ऐच्छिक / 2074)"
+          maxlength="8"
         />
         <button
           type="button"
@@ -326,7 +351,7 @@
           class="btn-red"
           style="width: 100%; padding: 11px; font-size: 14px"
         >
-          🚀 डॅशबोर्ड उघडा
+          🚀 सुरक्षित डॅशबोर्ड उघडा
         </button>
       </div>
     </div>
@@ -344,15 +369,27 @@
             <div>
               <h1 class="shop-title">शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस</h1>
               <p class="shop-sub">
-                पिंपळगाव हरेश्वर | CSC | आपले सरकार सेवा केंद्र | 1s Fast Live
-                Sync
+                पिंपळगाव हरेश्वर | CSC |
+                <span id="dbStatusBadge" style="color: #15803d"
+                  >🛡️ Data Protection Active</span
+                >
               </p>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              gap: 8px;
+            "
+          >
             <button type="button" onclick="fetchOrders(true)" class="btn-green">
               ⚡ Instant Sync
             </button>
+            <a href="/download-excel-report" target="_blank" class="btn-blue">
+              📥 Auto Excel Backup
+            </a>
             <span
               style="
                 font-size: 12px;
@@ -405,6 +442,14 @@
           </button>
           <button
             type="button"
+            id="nav-backup"
+            onclick="switchTab('backup')"
+            class="nav-btn"
+          >
+            🛡️ डेटा सुरक्षा व बॅकअप
+          </button>
+          <button
+            type="button"
             id="nav-recycle"
             onclick="switchTab('recycle')"
             class="nav-btn"
@@ -431,6 +476,63 @@
       </header>
 
       <main>
+        <!-- Security & Zero-Data-Loss Vault Tab -->
+        <div id="tab-backup" class="tab-content hidden card-box">
+          <h3 style="margin: 0 0 8px; color: #166534; font-weight: 900">
+            🛡️ डेटा सुरक्षा व कायमस्वरूपी बॅकअप (Zero Data Loss Center)
+          </h3>
+          <p style="margin: 0 0 14px; font-size: 13px; color: #4b5563">
+            सध्याचा डेटाबेस मोड:
+            <b id="dbModeFullText" style="color: #15803d">तपासत आहे...</b> —
+            तुमचा प्रत्येक व्यवहार ब्राउझरमध्येही आपोआप सेव्ह होतो आणि खालील
+            बटणावरून कधीही Excel किंवा JSON बॅकअप घेता येतो.
+          </p>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              margin-bottom: 14px;
+            "
+          >
+            <a href="/download-excel-report" target="_blank" class="btn-green">
+              📊 संपूर्ण Excel बॅकअप डाऊनलोड करा (Orders + KhataBook)
+            </a>
+            <a href="/backup-json" target="_blank" class="btn-blue">
+              💾 JSON सिक्युरिटी बॅकअप डाऊनलोड करा
+            </a>
+            <button
+              type="button"
+              onclick="downloadLocalBrowserBackup()"
+              class="btn-dark"
+            >
+              🔒 लोकल ब्राउझर सेव्ह बॅकअप डाऊनलोड करा
+            </button>
+          </div>
+          <div class="card-box" style="margin: 0; background: #f9fafb">
+            <h4 style="margin: 0 0 8px; font-size: 14px">
+              ♻️ जुना JSON बॅकअप रिस्टोअर करा (Restore Backup File):
+            </h4>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                align-items: center;
+              "
+            >
+              <input type="file" id="restoreJsonFile" accept=".json" />
+              <button
+                type="button"
+                onclick="uploadRestoreBackup()"
+                class="btn-red"
+              >
+                ⬆️ बॅकअप डेटा परत भरा
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Free CSC, Image, PDF & AgriStack Farmer ID Tools Hub (White Theme) -->
         <div id="tab-csctools" class="tab-content hidden card-box">
           <div
@@ -450,8 +552,8 @@
                 🧰 सर्व मोफत टूल्स (100% Free — कोणतेही कॉइन्स किंवा शुल्क नाही)
               </h3>
               <p style="margin: 3px 0 0; font-size: 12px; color: #6b7280">
-                AgriStack Farmer ID PVC कार्ड, ID/PVC Cropper, Compress/Resize,
-                Passport Sheet, Image to PDF व DSC Verifier.
+                AgriStack Farmer ID PVC स्मार्ट कार्ड, ID/PVC Cropper,
+                Compress/Resize, Passport Sheet, Image to PDF व DSC Verifier.
               </p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -499,708 +601,780 @@
           </div>
 
           <!-- Group 1: AgriStack Farmer ID PVC Card -->
-          <div id="toolFarmerId" class="tool-subpanel grid-2">
-            <div class="card-box" style="margin: 0">
-              <h4
-                style="
-                  margin: 0 0 12px;
-                  color: #15803d;
-                  font-size: 16px;
-                  font-weight: 800;
-                  border-bottom: 1px solid #f3f4f6;
-                  padding-bottom: 8px;
-                "
-              >
-                🌾 AgriStack फार्मर आयडी (PVC / Smart Card)
-              </h4>
-
-              <div
-                class="field-group"
-                style="
-                  background: #f0fdf4;
-                  border: 1px dashed #16a34a;
-                  border-radius: 10px;
-                  padding: 10px;
-                "
-              >
-                <label class="field-label" style="color: #166534"
-                  >📄 AgriStack Farmer ID PDF / फोटो अपलोड (Auto-Fill):</label
-                >
-                <input
-                  type="file"
-                  id="fidPdfAutoFile"
-                  accept="application/pdf,image/*"
-                  onchange="autoFillFarmerFromFile()"
-                  style="width: 100%; padding: 5px; background: #ffffff"
-                />
-                <span
-                  id="fidAutoStatus"
+          <div id="toolFarmerId" class="tool-subpanel">
+            <div class="grid-2">
+              <div class="card-box" style="margin: 0">
+                <h4
                   style="
-                    display: block;
-                    font-size: 11px;
+                    margin: 0 0 12px;
                     color: #15803d;
-                    font-weight: 700;
-                    margin-top: 4px;
+                    font-size: 16px;
+                    font-weight: 800;
+                    border-bottom: 1px solid #f3f4f6;
+                    padding-bottom: 8px;
                   "
-                ></span>
-              </div>
+                >
+                  🌾 AgriStack मेरा किसान कार्ड / फार्मर आयडी (PVC Smart Card)
+                </h4>
 
-              <div class="field-group">
-                <label class="field-label">Farmer ID No:</label>
-                <input
-                  type="text"
-                  id="fidNumber"
-                  placeholder="342 95 93 34 13"
-                  oninput="renderFarmerCard()"
-                  style="width: 100%"
-                />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label">मोबाईल नं.:</label>
-                <input
-                  type="text"
-                  id="fidMobile"
-                  placeholder="9325742074"
-                  oninput="renderFarmerCard()"
-                  style="width: 100%"
-                />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label">आधार क्रमांक / Aadhaar No:</label>
-                <input
-                  type="text"
-                  id="fidAadhaar"
-                  placeholder="[Aadhaar Omitted]"
-                  oninput="renderFarmerCard()"
-                  style="width: 100%"
-                />
-              </div>
-
-              <div class="grid-2 field-group">
-                <div>
-                  <label class="field-label">नाव (मराठी):</label>
-                  <input
-                    type="text"
-                    id="fidNameMr"
-                    placeholder="भूषण भिका भोई"
-                    oninput="renderFarmerCard()"
-                    style="width: 100%"
-                  />
-                </div>
-                <div>
-                  <label class="field-label">Name (English):</label>
-                  <input
-                    type="text"
-                    id="fidNameEn"
-                    placeholder="Bhushan Bhika Bhoi"
-                    oninput="renderFarmerCard()"
-                    style="width: 100%"
-                  />
-                </div>
-              </div>
-
-              <div class="grid-2 field-group">
-                <div>
-                  <label class="field-label">जन्म तारीख:</label>
-                  <input
-                    type="text"
-                    id="fidDob"
-                    placeholder="02-05-1985"
-                    oninput="renderFarmerCard()"
-                    style="width: 100%"
-                  />
-                </div>
-                <div>
-                  <label class="field-label">लिंग (Gender):</label>
-                  <select
-                    id="fidGender"
-                    onchange="renderFarmerCard()"
-                    style="width: 100%"
+                <div
+                  class="field-group"
+                  style="
+                    background: #f0fdf4;
+                    border: 1px dashed #16a34a;
+                    border-radius: 10px;
+                    padding: 10px;
+                  "
+                >
+                  <label class="field-label" style="color: #166534"
+                    >📄 Farmer Acknowledgement / Registry PDF अपलोड करा
+                    (Auto-Fill):</label
                   >
-                    <option value="पुरुष / Male">पुरुष / Male</option>
-                    <option value="स्त्री / Female">स्त्री / Female</option>
-                  </select>
+                  <input
+                    type="file"
+                    id="fidPdfAutoFile"
+                    accept="application/pdf,image/*"
+                    onchange="autoFillFarmerFromFile()"
+                    style="width: 100%; padding: 5px; background: #ffffff"
+                  />
+                  <span
+                    id="fidAutoStatus"
+                    style="
+                      display: block;
+                      font-size: 11px;
+                      color: #15803d;
+                      font-weight: 700;
+                      margin-top: 4px;
+                    "
+                  ></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Farmer ID No:</label>
+                  <input
+                    type="text"
+                    id="fidNumber"
+                    placeholder="342 95 93 34 13"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">मोबाईल नं. (Mobile Number):</label>
+                  <input
+                    type="text"
+                    id="fidMobile"
+                    placeholder="9325742074"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">आधार क्रमांक / Aadhaar No:</label>
+                  <input
+                    type="text"
+                    id="fidAadhaar"
+                    placeholder="[Aadhaar Omitted]"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+
+                <div class="grid-2 field-group">
+                  <div>
+                    <label class="field-label">नाव (मराठी / स्थानिक):</label>
+                    <input
+                      type="text"
+                      id="fidNameMr"
+                      placeholder="भूषण भिका भोई"
+                      oninput="renderFarmerCard()"
+                      style="width: 100%"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label">Farmer Name (English):</label>
+                    <input
+                      type="text"
+                      id="fidNameEn"
+                      placeholder="Bhushan Bhika Bhoi"
+                      oninput="renderFarmerCard()"
+                      style="width: 100%"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid-2 field-group">
+                  <div>
+                    <label class="field-label">जन्म तारीख (DOB):</label>
+                    <input
+                      type="text"
+                      id="fidDob"
+                      placeholder="02-05-1985"
+                      oninput="renderFarmerCard()"
+                      style="width: 100%"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label">लिंग (Gender):</label>
+                    <select
+                      id="fidGender"
+                      onchange="renderFarmerCard()"
+                      style="width: 100%"
+                    >
+                      <option value="पुरुष / Male">पुरुष / Male</option>
+                      <option value="स्त्री / Female">स्त्री / Female</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">शेतकरी पासपोर्ट फोटो:</label>
+                  <input
+                    type="file"
+                    id="fidPhoto"
+                    accept="image/*"
+                    onchange="loadFarmerPhoto()"
+                    style="width: 100%; padding: 5px"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label"
+                    >संपूर्ण पत्ता (Address C/O):</label
+                  >
+                  <input
+                    type="text"
+                    id="fidAddress"
+                    placeholder="मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव"
+                    oninput="renderFarmerCard()"
+                    style="width: 100%"
+                  />
+                </div>
+
+                <div
+                  style="
+                    border-top: 1px solid #e5e7eb;
+                    padding-top: 12px;
+                    margin-bottom: 14px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      margin-bottom: 10px;
+                    "
+                  >
+                    <span style="font-size: 13px; font-weight: 800"
+                      >जमिनीची माहिती (State / Dist / Sub-Dist / Vill / Gata /
+                      Survey / Area):</span
+                    >
+                    <button
+                      type="button"
+                      onclick="addFarmerLandRow()"
+                      class="btn-dark"
+                    >
+                      + Add Land Record
+                    </button>
+                  </div>
+                  <div id="fidLandList"></div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <button
+                    type="button"
+                    onclick="downloadFarmerCardPng()"
+                    class="btn-green"
+                  >
+                    ⬇️ Download PVC PNG
+                  </button>
+                  <button
+                    type="button"
+                    onclick="downloadFarmerCardPdf()"
+                    class="btn-blue"
+                  >
+                    📄 Download PVC PDF (300 DPI)
+                  </button>
+                  <button
+                    type="button"
+                    onclick="printFarmerCard()"
+                    class="btn-dark"
+                  >
+                    🖨️ Direct PVC Print
+                  </button>
                 </div>
               </div>
 
-              <div class="field-group">
-                <label class="field-label">शेतकरी फोटो:</label>
+              <div class="card-box" style="margin: 0; text-align: center">
+                <p
+                  style="
+                    margin: 0 0 10px;
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #166534;
+                  "
+                >
+                  Live PVC Smart Card Preview (Front + Back — Auto-Fit &
+                  Watermark)
+                </p>
+                <canvas
+                  id="fidFrontCanvas"
+                  style="
+                    width: 100%;
+                    max-width: 460px;
+                    border: 1px solid #166534;
+                    border-radius: 14px;
+                    margin-bottom: 12px;
+                  "
+                ></canvas>
+                <canvas
+                  id="fidBackCanvas"
+                  style="
+                    width: 100%;
+                    max-width: 460px;
+                    border: 1px solid #166534;
+                    border-radius: 14px;
+                  "
+                ></canvas>
+              </div>
+            </div>
+
+            <div class="info-guide">
+              <b
+                >आता बनवा फार्मर आयडी चे स्मार्ट कार्ड — माहिती व वापरण्याची
+                पद्धत:</b
+              ><br />
+              १. <b>PDF Auto-Fill:</b> AgriStack पोर्टलवरील शेतकरी पावतीची PDF
+              अपलोड करताच नाव, पत्ता, मोबाईल, जन्म तारीख, फार्मर आयडी आणि जमीन
+              तपशील आपोआप भरले जातात.<br />
+              २. <b>Auto-Fit Alignment:</b> जिल्ह्याचे किंवा गावाचे नाव कितीही
+              मोठे असले तरी कार्डच्या रकान्यात आपोआप बसवले जाते.<br />
+              ३. <b>टीप:</b> हे कार्ड केवळ वैयक्तिक व संदर्भ वापरासाठी आहे आणि
+              अधिकृत सरकारी ओळखपत्र म्हणून वैध नाही.
+            </div>
+          </div>
+
+          <!-- Group 2: ID / PVC Cropper -->
+          <div id="toolIdCropper" class="tool-subpanel hidden">
+            <div class="grid-2">
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  🪪 ID Card & PVC Cropper (Aadhaar / PAN / Ration / Ayushman /
+                  Voter / UDID / Licence / MahaID)
+                </h4>
+                <div class="grid-2 field-group">
+                  <div>
+                    <label class="field-label">कार्ड प्रकार निवडा:</label>
+                    <select id="idCardType" style="width: 100%">
+                      <option value="Aadhaar Card">Aadhaar Card</option>
+                      <option value="PAN Card">
+                        PAN Card (NSDL / UTIITSL)
+                      </option>
+                      <option value="Ration Card">
+                        Ration Card (Maharashtra)
+                      </option>
+                      <option value="Ayushman Card">Ayushman Card</option>
+                      <option value="Voter ID">Voter ID Card</option>
+                      <option value="UDID Card">UDID Card</option>
+                      <option value="Learning Licence">Learning Licence</option>
+                      <option value="MahaID Card">MahaID Card</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">कार्ड क्रमांक (ऐच्छिक):</label>
+                    <input
+                      type="text"
+                      id="idCardNoInput"
+                      placeholder="[ID Omitted]"
+                      oninput="renderIdSheet()"
+                      style="width: 100%"
+                    />
+                  </div>
+                </div>
+                <div class="grid-2 field-group">
+                  <div>
+                    <label class="field-label">Front Side Image:</label>
+                    <input
+                      type="file"
+                      id="idFrontFile"
+                      accept="image/*"
+                      onchange="loadIdImages()"
+                      style="width: 100%; padding: 5px"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label">Back Side Image:</label>
+                    <input
+                      type="file"
+                      id="idBackFile"
+                      accept="image/*"
+                      onchange="loadIdImages()"
+                      style="width: 100%; padding: 5px"
+                    />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Number of Copies:</label>
+                  <input
+                    type="number"
+                    id="idCopies"
+                    value="1"
+                    min="1"
+                    max="6"
+                    onchange="renderIdSheet()"
+                    style="width: 100%"
+                  />
+                </div>
+                <div style="display: flex; gap: 8px">
+                  <button
+                    type="button"
+                    onclick="printIdSheet()"
+                    class="btn-blue"
+                  >
+                    🖨️ Print Sheet
+                  </button>
+                  <a
+                    id="idDownloadLink"
+                    download="id_card_sheet.png"
+                    class="btn-dark"
+                    >⬇️ Download 300 DPI Sheet</a
+                  >
+                </div>
+              </div>
+              <div class="card-box" style="margin: 0; text-align: center">
+                <canvas
+                  id="idSheetCanvas"
+                  style="
+                    width: 100%;
+                    max-width: 440px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 12px;
+                  "
+                ></canvas>
+              </div>
+            </div>
+            <div class="info-guide">
+              <b>How to Use ID / PVC Card Cropper:</b><br />
+              Step 1: कार्डचा प्रकार निवडा आणि Front व Back बाजूचे फोटो अपलोड
+              करा.<br />
+              Step 2: हव्या असलेल्या कॉपीज (1 ते 6) निवडा; अचूक ATM/PVC आकारात
+              (85.6 × 53.98 mm) शीट तयार होईल.<br />
+              Step 3: थेट प्रिंट किंवा डाऊनलोड करा — सर्व प्रक्रिया तुमच्या
+              ब्राउझरमध्येच सुरक्षित राहते.
+            </div>
+          </div>
+
+          <!-- Group 3: Image Compress / Resize / Increase KB & Passport Sheet -->
+          <div id="toolImageSuite" class="tool-subpanel hidden">
+            <div class="grid-2">
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  🖼️ Compress / Resize / Increase KB / Format Convert
+                </h4>
                 <input
                   type="file"
-                  id="fidPhoto"
+                  id="imgToolInput"
                   accept="image/*"
-                  onchange="loadFarmerPhoto()"
-                  style="width: 100%; padding: 5px"
+                  onchange="previewImgTool()"
+                  style="width: 100%; margin-bottom: 8px; padding: 5px"
                 />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label">संपूर्ण पत्ता (Address):</label>
-                <input
-                  type="text"
-                  id="fidAddress"
-                  placeholder="मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव"
-                  oninput="renderFarmerCard()"
+                <p
+                  id="imgToolOrig"
+                  style="margin: 0 0 8px; font-size: 12px; font-weight: 700"
+                ></p>
+                <div class="grid-3 field-group">
+                  <input
+                    type="number"
+                    id="imgToolKB"
+                    placeholder="Target KB (100)"
+                  />
+                  <input type="number" id="imgToolW" placeholder="Width px" />
+                  <input type="number" id="imgToolH" placeholder="Height px" />
+                </div>
+                <div class="grid-2 field-group">
+                  <select id="imgToolFmt">
+                    <option value="image/jpeg">JPEG / JPG</option>
+                    <option value="image/png">PNG</option>
+                    <option value="image/webp">WebP</option>
+                  </select>
+                  <input
+                    type="color"
+                    id="imgToolBg"
+                    value="#ffffff"
+                    style="width: 100%; height: 35px"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onclick="processImgTool()"
+                  class="btn-blue"
                   style="width: 100%"
-                />
+                >
+                  ⚡ Process Image
+                </button>
+                <div
+                  id="imgToolOutBox"
+                  class="hidden"
+                  style="text-align: center; margin-top: 10px"
+                >
+                  <p
+                    id="imgToolNewInfo"
+                    style="font-size: 12px; font-weight: 700; color: #15803d"
+                  ></p>
+                  <img
+                    id="imgToolPreview"
+                    style="
+                      max-height: 140px;
+                      border: 1px solid #d1d5db;
+                      border-radius: 8px;
+                      margin-bottom: 8px;
+                    "
+                  /><br />
+                  <a
+                    id="imgToolDl"
+                    download="processed_image.jpg"
+                    class="btn-dark"
+                    >⬇️ Download</a
+                  >
+                </div>
               </div>
 
-              <div
-                style="
-                  border-top: 1px solid #e5e7eb;
-                  padding-top: 12px;
-                  margin-bottom: 14px;
-                "
-              >
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  📸 Passport Size Photo Maker (3.5×4.5 cm / Sheet)
+                </h4>
+                <input
+                  type="file"
+                  id="oPassInput"
+                  accept="image/*"
+                  onchange="oLoadPassport()"
+                  style="width: 100%; margin-bottom: 8px; padding: 5px"
+                />
+                <div class="grid-3 field-group" style="font-size: 11px">
+                  <label
+                    >Rotate
+                    <input
+                      type="range"
+                      id="oPassRot"
+                      min="-180"
+                      max="180"
+                      value="0"
+                      oninput="oRenderPassport()"
+                      style="width: 100%"
+                  /></label>
+                  <label
+                    >Brightness
+                    <input
+                      type="range"
+                      id="oPassBright"
+                      min="50"
+                      max="150"
+                      value="100"
+                      oninput="oRenderPassport()"
+                      style="width: 100%"
+                  /></label>
+                  <label
+                    >Contrast
+                    <input
+                      type="range"
+                      id="oPassContrast"
+                      min="50"
+                      max="150"
+                      value="105"
+                      oninput="oRenderPassport()"
+                      style="width: 100%"
+                  /></label>
+                </div>
                 <div
                   style="
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     margin-bottom: 10px;
+                    font-size: 12px;
                   "
                 >
-                  <span style="font-size: 13px; font-weight: 800"
-                    >जमिनीची माहिती (Land Details):</span
-                  >
-                  <button
-                    type="button"
-                    onclick="addFarmerLandRow()"
-                    class="btn-dark"
-                  >
-                    + Add Land Record
-                  </button>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <span>BG:</span>
+                    <button
+                      type="button"
+                      onclick="
+                        oPassBg = '#ffffff';
+                        oRenderPassport();
+                      "
+                      style="
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        background: #fff;
+                        border: 1px solid #9ca3af;
+                      "
+                    ></button>
+                    <button
+                      type="button"
+                      onclick="
+                        oPassBg = '#2563eb';
+                        oRenderPassport();
+                      "
+                      style="
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        background: #2563eb;
+                        border: none;
+                      "
+                    ></button>
+                    <button
+                      type="button"
+                      onclick="
+                        oPassBg = '#38bdf8';
+                        oRenderPassport();
+                      "
+                      style="
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        background: #38bdf8;
+                        border: none;
+                      "
+                    ></button>
+                    <button
+                      type="button"
+                      onclick="
+                        oPassBg = '#dc2626';
+                        oRenderPassport();
+                      "
+                      style="
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        background: #dc2626;
+                        border: none;
+                      "
+                    ></button>
+                  </div>
+                  <label
+                    >Photos:
+                    <input
+                      type="number"
+                      id="oPassCount"
+                      min="1"
+                      max="24"
+                      value="12"
+                      onchange="oRenderPassport()"
+                      style="width: 56px; text-align: center"
+                  /></label>
                 </div>
-                <div id="fidLandList"></div>
-              </div>
-
-              <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                <button
-                  type="button"
-                  onclick="downloadFarmerCardPng()"
-                  class="btn-green"
-                >
-                  ⬇️ Download PNG
-                </button>
-                <button
-                  type="button"
-                  onclick="downloadFarmerCardPdf()"
-                  class="btn-blue"
-                >
-                  📄 Download PDF (PVC)
-                </button>
-                <button
-                  type="button"
-                  onclick="printFarmerCard()"
-                  class="btn-dark"
-                >
-                  🖨️ Print Card
-                </button>
-              </div>
-            </div>
-
-            <div class="card-box" style="margin: 0; text-align: center">
-              <p
-                style="
-                  margin: 0 0 10px;
-                  font-size: 12px;
-                  font-weight: 700;
-                  color: #4b5563;
-                "
-              >
-                Live Card Preview (Front + Back — PVC Size)
-              </p>
-              <canvas
-                id="fidFrontCanvas"
-                style="
-                  width: 100%;
-                  max-width: 440px;
-                  border: 1px solid #d1d5db;
-                  border-radius: 12px;
-                  margin-bottom: 12px;
-                "
-              ></canvas>
-              <canvas
-                id="fidBackCanvas"
-                style="
-                  width: 100%;
-                  max-width: 440px;
-                  border: 1px solid #d1d5db;
-                  border-radius: 12px;
-                "
-              ></canvas>
-            </div>
-          </div>
-
-          <!-- Group 2: ID / PVC Cropper -->
-          <div id="toolIdCropper" class="tool-subpanel hidden grid-2">
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                🪪 ID Card & PVC Cropper (Aadhaar / PAN / Ration / Ayushman /
-                Voter / UDID / Licence)
-              </h4>
-              <div class="grid-2 field-group">
-                <div>
-                  <label class="field-label">कार्ड प्रकार:</label>
-                  <select id="idCardType" style="width: 100%">
-                    <option value="Aadhaar Card">Aadhaar Card</option>
-                    <option value="PAN Card">PAN Card</option>
-                    <option value="Ration Card">Ration Card</option>
-                    <option value="Ayushman Card">Ayushman Card</option>
-                    <option value="Voter ID">Voter ID</option>
-                    <option value="UDID Card">UDID Card</option>
-                    <option value="Learning Licence">Learning Licence</option>
-                    <option value="MahaID Card">MahaID Card</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label">कार्ड क्रमांक (ऐच्छिक):</label>
-                  <input
-                    type="text"
-                    id="idCardNoInput"
-                    placeholder="[ID Omitted]"
-                    oninput="renderIdSheet()"
-                    style="width: 100%"
-                  />
-                </div>
-              </div>
-              <div class="grid-2 field-group">
-                <div>
-                  <label class="field-label">Front Image:</label>
-                  <input
-                    type="file"
-                    id="idFrontFile"
-                    accept="image/*"
-                    onchange="loadIdImages()"
-                    style="width: 100%; padding: 5px"
-                  />
-                </div>
-                <div>
-                  <label class="field-label">Back Image:</label>
-                  <input
-                    type="file"
-                    id="idBackFile"
-                    accept="image/*"
-                    onchange="loadIdImages()"
-                    style="width: 100%; padding: 5px"
-                  />
-                </div>
-              </div>
-              <div class="field-group">
-                <label class="field-label">Copies:</label>
-                <input
-                  type="number"
-                  id="idCopies"
-                  value="1"
-                  min="1"
-                  max="6"
-                  onchange="renderIdSheet()"
-                  style="width: 100%"
-                />
-              </div>
-              <div style="display: flex; gap: 8px">
-                <button type="button" onclick="printIdSheet()" class="btn-blue">
-                  🖨️ Print Sheet
-                </button>
-                <a
-                  id="idDownloadLink"
-                  download="id_card_sheet.png"
-                  class="btn-dark"
-                  >⬇️ Download Sheet</a
-                >
-              </div>
-            </div>
-            <div class="card-box" style="margin: 0; text-align: center">
-              <canvas
-                id="idSheetCanvas"
-                style="
-                  width: 100%;
-                  max-width: 440px;
-                  border: 1px solid #d1d5db;
-                  border-radius: 12px;
-                "
-              ></canvas>
-            </div>
-          </div>
-
-          <!-- Group 3: Image Compress / Resize / Increase KB & Passport Sheet -->
-          <div id="toolImageSuite" class="tool-subpanel hidden grid-2">
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                🖼️ Compress / Resize / Increase KB / Format Convert
-              </h4>
-              <input
-                type="file"
-                id="imgToolInput"
-                accept="image/*"
-                onchange="previewImgTool()"
-                style="width: 100%; margin-bottom: 8px; padding: 5px"
-              />
-              <p
-                id="imgToolOrig"
-                style="margin: 0 0 8px; font-size: 12px; font-weight: 700"
-              ></p>
-              <div class="grid-3 field-group">
-                <input
-                  type="number"
-                  id="imgToolKB"
-                  placeholder="Target KB (100)"
-                />
-                <input type="number" id="imgToolW" placeholder="Width px" />
-                <input type="number" id="imgToolH" placeholder="Height px" />
-              </div>
-              <div class="grid-2 field-group">
-                <select id="imgToolFmt">
-                  <option value="image/jpeg">JPEG / JPG</option>
-                  <option value="image/png">PNG</option>
-                  <option value="image/webp">WebP</option>
-                </select>
-                <input
-                  type="color"
-                  id="imgToolBg"
-                  value="#ffffff"
-                  style="width: 100%; height: 35px"
-                />
-              </div>
-              <button
-                type="button"
-                onclick="processImgTool()"
-                class="btn-blue"
-                style="width: 100%"
-              >
-                ⚡ Process Image
-              </button>
-              <div
-                id="imgToolOutBox"
-                class="hidden"
-                style="text-align: center; margin-top: 10px"
-              >
-                <p
-                  id="imgToolNewInfo"
-                  style="font-size: 12px; font-weight: 700; color: #15803d"
-                ></p>
-                <img
-                  id="imgToolPreview"
+                <canvas
+                  id="oPassCanvas"
                   style="
-                    max-height: 140px;
+                    width: 100%;
                     border: 1px solid #d1d5db;
-                    border-radius: 8px;
+                    border-radius: 10px;
                     margin-bottom: 8px;
                   "
-                /><br />
-                <a
-                  id="imgToolDl"
-                  download="processed_image.jpg"
-                  class="btn-dark"
-                  >⬇️ Download</a
-                >
+                ></canvas>
+                <div style="display: flex; gap: 8px">
+                  <a
+                    id="oPassDownload"
+                    download="passport_sheet.png"
+                    class="btn-dark"
+                    >⬇️ Download Sheet</a
+                  >
+                  <button
+                    type="button"
+                    onclick="oPrintPassport()"
+                    class="btn-blue"
+                  >
+                    🖨️ Print Sheet
+                  </button>
+                </div>
               </div>
             </div>
-
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                📸 Passport Size Photo Maker (3.5×4.5 cm / Sheet)
-              </h4>
-              <input
-                type="file"
-                id="oPassInput"
-                accept="image/*"
-                onchange="oLoadPassport()"
-                style="width: 100%; margin-bottom: 8px; padding: 5px"
-              />
-              <div class="grid-3 field-group" style="font-size: 11px">
-                <label
-                  >Rotate
-                  <input
-                    type="range"
-                    id="oPassRot"
-                    min="-180"
-                    max="180"
-                    value="0"
-                    oninput="oRenderPassport()"
-                    style="width: 100%"
-                /></label>
-                <label
-                  >Brightness
-                  <input
-                    type="range"
-                    id="oPassBright"
-                    min="50"
-                    max="150"
-                    value="100"
-                    oninput="oRenderPassport()"
-                    style="width: 100%"
-                /></label>
-                <label
-                  >Contrast
-                  <input
-                    type="range"
-                    id="oPassContrast"
-                    min="50"
-                    max="150"
-                    value="105"
-                    oninput="oRenderPassport()"
-                    style="width: 100%"
-                /></label>
-              </div>
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  margin-bottom: 10px;
-                  font-size: 12px;
-                "
-              >
-                <div style="display: flex; align-items: center; gap: 6px">
-                  <span>BG:</span>
-                  <button
-                    type="button"
-                    onclick="
-                      oPassBg = '#ffffff';
-                      oRenderPassport();
-                    "
-                    style="
-                      width: 20px;
-                      height: 20px;
-                      border-radius: 50%;
-                      background: #fff;
-                      border: 1px solid #9ca3af;
-                    "
-                  ></button>
-                  <button
-                    type="button"
-                    onclick="
-                      oPassBg = '#2563eb';
-                      oRenderPassport();
-                    "
-                    style="
-                      width: 20px;
-                      height: 20px;
-                      border-radius: 50%;
-                      background: #2563eb;
-                      border: none;
-                    "
-                  ></button>
-                  <button
-                    type="button"
-                    onclick="
-                      oPassBg = '#38bdf8';
-                      oRenderPassport();
-                    "
-                    style="
-                      width: 20px;
-                      height: 20px;
-                      border-radius: 50%;
-                      background: #38bdf8;
-                      border: none;
-                    "
-                  ></button>
-                  <button
-                    type="button"
-                    onclick="
-                      oPassBg = '#dc2626';
-                      oRenderPassport();
-                    "
-                    style="
-                      width: 20px;
-                      height: 20px;
-                      border-radius: 50%;
-                      background: #dc2626;
-                      border: none;
-                    "
-                  ></button>
-                </div>
-                <label
-                  >Photos:
-                  <input
-                    type="number"
-                    id="oPassCount"
-                    min="1"
-                    max="24"
-                    value="12"
-                    onchange="oRenderPassport()"
-                    style="width: 56px; text-align: center"
-                /></label>
-              </div>
-              <canvas
-                id="oPassCanvas"
-                style="
-                  width: 100%;
-                  border: 1px solid #d1d5db;
-                  border-radius: 10px;
-                  margin-bottom: 8px;
-                "
-              ></canvas>
-              <div style="display: flex; gap: 8px">
-                <a
-                  id="oPassDownload"
-                  download="passport_sheet.png"
-                  class="btn-dark"
-                  >⬇️ Download Sheet</a
-                >
-                <button
-                  type="button"
-                  onclick="oPrintPassport()"
-                  class="btn-blue"
-                >
-                  🖨️ Print Sheet
-                </button>
-              </div>
+            <div class="info-guide">
+              <b>How to Use Image Compressor, Resizer & Passport Photo Maker:</b
+              ><br />
+              • सरकारी पोर्टलसाठी (उदा. 50 KB किंवा 100 KB मर्यादा) Target KB व
+              Width × Height टाकून इमेज कॉम्प्रेस किंवा रिसाईज करा.<br />
+              • पासपोर्ट फोटो मेकरमध्ये रोटेट, ब्राइटनेस, कॉन्ट्रास्ट आणि
+              बॅकग्राउंड कलर सेट करून एका क्लिकवर प्रिंट शीट मिळवा.
             </div>
           </div>
 
           <!-- Group 4: PDF Tools -->
-          <div id="toolPdfSuite" class="tool-subpanel hidden grid-2">
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                📄 Image to PDF Converter
-              </h4>
-              <input
-                type="file"
-                id="oImgPdfFiles"
-                accept="image/*"
-                multiple
-                style="width: 100%; margin-bottom: 8px; padding: 5px"
-              />
-              <div class="grid-2 field-group">
-                <select id="oImgPdfSize">
-                  <option value="a4">A4 Page Size</option>
-                  <option value="a3">A3 Page Size</option>
-                  <option value="letter">Letter Size</option>
-                  <option value="legal">Legal Size</option>
-                </select>
-                <select id="oImgPdfMargin">
-                  <option value="10">Small Margin</option>
-                  <option value="0">None (Full Fit)</option>
-                  <option value="20">Medium Margin</option>
-                </select>
-              </div>
-              <button
-                type="button"
-                onclick="runOwnerImgToPdf()"
-                class="btn-blue"
-                style="width: 100%"
-              >
-                ⚡ Generate & Download PDF
-              </button>
-            </div>
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC / eSign Verifier)
-              </h4>
-              <input
-                type="file"
-                id="dscPdfFile"
-                accept="application/pdf"
-                onchange="verifyOfflinePdfDsc()"
-                style="width: 100%; margin-bottom: 8px; padding: 5px"
-              />
-              <div id="dscResultBox" class="hidden card-box" style="margin: 0">
-                <p
-                  id="dscFileName"
-                  style="margin: 0 0 4px; font-size: 12px; font-weight: 700"
-                ></p>
-                <p
-                  id="dscStatusText"
-                  style="margin: 0 0 10px; font-size: 12px; font-weight: 800"
-                ></p>
+          <div id="toolPdfSuite" class="tool-subpanel hidden">
+            <div class="grid-2">
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  📄 Image to PDF Converter
+                </h4>
+                <input
+                  type="file"
+                  id="oImgPdfFiles"
+                  accept="image/*"
+                  multiple
+                  style="width: 100%; margin-bottom: 8px; padding: 5px"
+                />
+                <div class="grid-2 field-group">
+                  <select id="oImgPdfSize">
+                    <option value="a4">A4 Page Size</option>
+                    <option value="a3">A3 Page Size</option>
+                    <option value="letter">Letter Size</option>
+                    <option value="legal">Legal Size</option>
+                  </select>
+                  <select id="oImgPdfMargin">
+                    <option value="10">Small Margin</option>
+                    <option value="0">None (Full Fit)</option>
+                    <option value="20">Medium Margin</option>
+                  </select>
+                </div>
                 <button
                   type="button"
-                  onclick="downloadVerifiedSignedPdf()"
-                  class="btn-green"
-                  style="width: 100%; padding: 9px"
+                  onclick="runOwnerImgToPdf()"
+                  class="btn-blue"
+                  style="width: 100%"
                 >
-                  ⬇️ पडताळणी केलेली PDF डाऊनलोड करा (Verified Signed PDF)
+                  ⚡ Generate & Download PDF
                 </button>
               </div>
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  🛡️ ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC / eSign Verifier)
+                </h4>
+                <input
+                  type="file"
+                  id="dscPdfFile"
+                  accept="application/pdf"
+                  onchange="verifyOfflinePdfDsc()"
+                  style="width: 100%; margin-bottom: 8px; padding: 5px"
+                />
+                <div
+                  id="dscResultBox"
+                  class="hidden card-box"
+                  style="margin: 0"
+                >
+                  <p
+                    id="dscFileName"
+                    style="margin: 0 0 4px; font-size: 12px; font-weight: 700"
+                  ></p>
+                  <p
+                    id="dscStatusText"
+                    style="margin: 0 0 10px; font-size: 12px; font-weight: 800"
+                  ></p>
+                  <button
+                    type="button"
+                    onclick="downloadVerifiedSignedPdf()"
+                    class="btn-green"
+                    style="width: 100%; padding: 9px"
+                  >
+                    ⬇️ पडताळणी केलेली PDF डाऊनलोड करा (Verified Signed PDF)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="info-guide">
+              <b>ऑफलाइन PDF डिजिटल स्वाक्षरी पडताळणी (DSC Verifier) माहिती:</b
+              ><br />
+              • शासकीय PDF (जात/उत्पन्न दाखला, e-PAN, e-Aadhaar) मधील डिजिटल
+              स्वाक्षरी (ByteRange / eSign) पूर्णपणे ऑफलाइन तपासा.<br />
+              • पडताळणी पूर्ण झाल्यावर हिरव्या पडताळणी चिन्हासह मूळ PDF प्रत थेट
+              डाऊनलोड करा.
             </div>
           </div>
 
           <!-- Group 5: Marriage Biodata Maker -->
-          <div id="toolBiodata" class="tool-subpanel hidden grid-2">
-            <div class="card-box" style="margin: 0">
-              <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
-                💍 विवाह परिचय पत्र (Marriage Biodata Maker)
-              </h4>
-              <div class="grid-2 field-group">
+          <div id="toolBiodata" class="tool-subpanel hidden">
+            <div class="grid-2">
+              <div class="card-box" style="margin: 0">
+                <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800">
+                  💍 विवाह परिचय पत्र (Marriage Biodata Maker)
+                </h4>
+                <div class="grid-2 field-group">
+                  <input
+                    type="text"
+                    id="bioName"
+                    placeholder="पूर्ण नाव"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioDob"
+                    placeholder="जन्म तारीख व वेळ"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioPlace"
+                    placeholder="जन्म ठिकाण"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioHeight"
+                    placeholder="उंची / रक्तगट"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioEdu"
+                    placeholder="शिक्षण / व्यवसाय"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioGotra"
+                    placeholder="कुलदैवत / गोत्र"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioFather"
+                    placeholder="वडिलांचे नाव"
+                    oninput="renderBiodataCard()"
+                  />
+                  <input
+                    type="text"
+                    id="bioMother"
+                    placeholder="आई / मामाचे नाव"
+                    oninput="renderBiodataCard()"
+                  />
+                </div>
                 <input
                   type="text"
-                  id="bioName"
-                  placeholder="पूर्ण नाव"
+                  id="bioContact"
+                  placeholder="संपर्क पत्ता व मोबाईल"
                   oninput="renderBiodataCard()"
+                  style="width: 100%; margin-bottom: 10px"
                 />
-                <input
-                  type="text"
-                  id="bioDob"
-                  placeholder="जन्म तारीख व वेळ"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioPlace"
-                  placeholder="जन्म ठिकाण"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioHeight"
-                  placeholder="उंची / रक्तगट"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioEdu"
-                  placeholder="शिक्षण / व्यवसाय"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioGotra"
-                  placeholder="कुलदैवत / गोत्र"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioFather"
-                  placeholder="वडिलांचे नाव"
-                  oninput="renderBiodataCard()"
-                />
-                <input
-                  type="text"
-                  id="bioMother"
-                  placeholder="आई / मामाचे नाव"
-                  oninput="renderBiodataCard()"
-                />
+                <button
+                  type="button"
+                  onclick="downloadBiodataPng()"
+                  class="btn-dark"
+                  style="width: 100%"
+                >
+                  ⬇️ Download Biodata Image
+                </button>
               </div>
-              <input
-                type="text"
-                id="bioContact"
-                placeholder="संपर्क पत्ता व मोबाईल"
-                oninput="renderBiodataCard()"
-                style="width: 100%; margin-bottom: 10px"
-              />
-              <button
-                type="button"
-                onclick="downloadBiodataPng()"
-                class="btn-dark"
-                style="width: 100%"
-              >
-                ⬇️ Download Biodata Image
-              </button>
+              <div class="card-box" style="margin: 0; text-align: center">
+                <canvas
+                  id="bioCanvas"
+                  style="
+                    width: 100%;
+                    max-width: 360px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 12px;
+                  "
+                ></canvas>
+              </div>
             </div>
-            <div class="card-box" style="margin: 0; text-align: center">
-              <canvas
-                id="bioCanvas"
-                style="
-                  width: 100%;
-                  max-width: 360px;
-                  border: 1px solid #d1d5db;
-                  border-radius: 12px;
-                "
-              ></canvas>
+            <div class="info-guide">
+              <b>विवाह परिचय पत्र (Marriage Biodata) माहिती:</b><br />
+              • वर किंवा वधूची वैयक्तिक माहिती, जन्म वेळ/ठिकाण, कुलदैवत/गोत्र,
+              आई-वडिलांची माहिती व संपर्क क्रमांक भरून त्वरित आकर्षक बायोडाटा
+              इमेज डाऊनलोड करा.
             </div>
           </div>
         </div>
@@ -1753,8 +1927,10 @@
 
       function ownerLogin() {
         let mobInput = document.getElementById("ownerMobile");
+        let pinInput = document.getElementById("ownerPin");
         let mob = mobInput ? mobInput.value.trim() : "";
-        if (mob.length === 10) {
+        let pin = pinInput ? pinInput.value.trim() : "";
+        if (mob.length === 10 && (pin === "" || pin === "2074")) {
           document.getElementById("loginScreen").classList.add("hidden");
           document.getElementById("dashboardScreen").classList.remove("hidden");
           document.getElementById("loggedMobile").innerText = mob;
@@ -1772,7 +1948,7 @@
             renderBiodataCard();
           } catch (e) {}
         } else {
-          alert("योग्य १० अंकी मोबाईल नंबर टाका!");
+          alert("योग्य १० अंकी मोबाईल नंबर (आणि PIN असल्यास 2074) टाका!");
         }
       }
 
@@ -1822,6 +1998,17 @@
             b.className = id === panelId ? "btn-green" : "nav-btn";
           }
         });
+      }
+
+      function drawFitText(ctx, text, x, y, maxWidth, baseSize, bold = true) {
+        let size = baseSize;
+        const prefix = bold ? "bold " : "";
+        ctx.font = `${prefix}${size}px sans-serif`;
+        while (ctx.measureText(text).width > maxWidth && size > 10) {
+          size -= 1;
+          ctx.font = `${prefix}${size}px sans-serif`;
+        }
+        ctx.fillText(text, x, y);
       }
 
       // === AgriStack Farmer ID PVC Card + Auto-Fill from PDF/Image ===
@@ -1970,6 +2157,7 @@
 
       function addFarmerLandRow() {
         fidLandRows.push({
+          state: "Maharashtra",
           dist: "जळगाव",
           tal: "पाचोरा",
           vill: "पिंपळगाव हरेश्वर",
@@ -1994,18 +2182,38 @@
         fidLandRows.forEach((row, i) => {
           box.innerHTML += `
             <div class="land-row-card">
-              <div><label class="field-label" style="font-size:10px">जिल्हा</label><input value="${row.dist}" oninput="fidLandRows[${i}].dist=this.value;renderFarmerCard();" style="width:100%" /></div>
-              <div><label class="field-label" style="font-size:10px">तालुका</label><input value="${row.tal}" oninput="fidLandRows[${i}].tal=this.value;renderFarmerCard();" style="width:100%" /></div>
-              <div><label class="field-label" style="font-size:10px">गाव</label><input value="${row.vill}" oninput="fidLandRows[${i}].vill=this.value;renderFarmerCard();" style="width:100%" /></div>
-              <div><label class="field-label" style="font-size:10px">खाते नं.</label><input value="${row.khata}" oninput="fidLandRows[${i}].khata=this.value;renderFarmerCard();" style="width:100%" /></div>
-              <div><label class="field-label" style="font-size:10px">गट / सर्व्हे नं.</label><input value="${row.survey}" oninput="fidLandRows[${i}].survey=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">जिल्हा (Dist)</label><input value="${row.dist}" oninput="fidLandRows[${i}].dist=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">तालुका (Sub-Dist)</label><input value="${row.tal}" oninput="fidLandRows[${i}].tal=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">गाव (Vill)</label><input value="${row.vill}" oninput="fidLandRows[${i}].vill=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">खाते नं. (Gata)</label><input value="${row.khata}" oninput="fidLandRows[${i}].khata=this.value;renderFarmerCard();" style="width:100%" /></div>
+              <div><label class="field-label" style="font-size:10px">सर्व्हे नं. (Survey)</label><input value="${row.survey}" oninput="fidLandRows[${i}].survey=this.value;renderFarmerCard();" style="width:100%" /></div>
               <div style="display:flex;align-items:flex-end;gap:4px">
-                <div style="flex:1"><label class="field-label" style="font-size:10px">क्षेत्र (हे.)</label><input value="${row.area}" oninput="fidLandRows[${i}].area=this.value;renderFarmerCard();" style="width:100%" /></div>
+                <div style="flex:1"><label class="field-label" style="font-size:10px">क्षेत्र (Area)</label><input value="${row.area}" oninput="fidLandRows[${i}].area=this.value;renderFarmerCard();" style="width:100%" /></div>
                 <button type="button" onclick="removeFarmerLandRow(${i})" style="background:#fee2e2;color:#b91c1c;border:none;padding:8px">✕</button>
               </div>
             </div>
           `;
         });
+      }
+
+      function drawPlowWatermark(ctx, w, h) {
+        ctx.save();
+        ctx.translate(w / 2, h / 2 + 10);
+        ctx.strokeStyle = "rgba(22, 101, 52, 0.11)";
+        ctx.fillStyle = "rgba(22, 101, 52, 0.08)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(-50, 10, 38, 0, Math.PI * 2);
+        ctx.arc(45, 10, 38, 0, Math.PI * 2);
+        ctx.moveTo(-90, 48);
+        ctx.lineTo(130, 48);
+        ctx.moveTo(85, -35);
+        ctx.lineTo(115, 45);
+        ctx.stroke();
+        ctx.font = "bold 26px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("AgriStack • किसान समृद्ध - देश समृद्ध", 0, 88);
+        ctx.restore();
       }
 
       function renderFarmerCard() {
@@ -2029,99 +2237,208 @@
           document.getElementById("fidAddress").value ||
           "मु.पो. पिंपळगाव हरेश्वर, ता. पाचोरा, जि. जळगाव";
 
+        // === FRONT PVC CARD (856 x 540) ===
         fCanvas.width = 856;
         fCanvas.height = 540;
         const fctx = fCanvas.getContext("2d");
         fctx.fillStyle = "#ffffff";
         fctx.fillRect(0, 0, 856, 540);
-        fctx.fillStyle = "#166534";
-        fctx.fillRect(0, 0, 856, 78);
-        fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 28px sans-serif";
-        fctx.fillText("AgriStack | फार्मर आयडी कार्ड (Farmer ID)", 28, 49);
+        drawPlowWatermark(fctx, 856, 540);
 
+        // Top AgriStack + मेरा किसान कार्ड Header
+        fctx.fillStyle = "#166534";
+        fctx.font = "bold 34px sans-serif";
+        fctx.fillText("AgriStack", 28, 52);
+        fctx.fillStyle = "#ea580c";
+        fctx.fillText("Card", 192, 52);
+        fctx.fillStyle = "#14532d";
+        fctx.font = "bold 36px sans-serif";
+        fctx.fillText("मेरा किसान कार्ड", 325, 52);
+        fctx.fillStyle = "#15803d";
+        fctx.font = "bold 17px sans-serif";
+        fctx.fillText("🌿 किसान समृद्ध - देश समृद्ध 🌿", 355, 80);
+
+        // Photo Frame
         fctx.strokeStyle = "#166534";
         fctx.lineWidth = 3;
-        fctx.strokeRect(32, 108, 160, 195);
+        fctx.strokeRect(28, 102, 165, 210);
         if (fidPhotoImg) {
-          fctx.drawImage(fidPhotoImg, 34, 110, 156, 191);
+          fctx.drawImage(fidPhotoImg, 30, 104, 161, 206);
         } else {
           fctx.fillStyle = "#f9fafb";
-          fctx.fillRect(34, 110, 156, 191);
-          fctx.fillStyle = "#6b7280";
-          fctx.font = "bold 16px sans-serif";
-          fctx.fillText("PHOTO", 80, 210);
+          fctx.fillRect(30, 104, 161, 206);
+          fctx.fillStyle = "#166534";
+          fctx.font = "bold 15px sans-serif";
+          fctx.fillText("पासपोर्ट फ़ोटो", 62, 205);
+          fctx.font = "12px sans-serif";
+          fctx.fillText("PASSPORT PHOTO", 56, 226);
         }
 
-        fctx.fillStyle = "#111827";
-        fctx.font = "bold 21px sans-serif";
-        fctx.fillText(`नाव / Name: ${nameMr}`, 220, 134);
-        fctx.fillStyle = "#374151";
-        fctx.font = "17px sans-serif";
-        fctx.fillText(nameEn, 220, 162);
-        fctx.fillStyle = "#111827";
-        fctx.font = "bold 18px sans-serif";
-        fctx.fillText(`जन्म दिनांक / DOB: ${dob}`, 220, 196);
-        fctx.fillText(`लिंग / Gender: ${gender}`, 220, 228);
-        fctx.fillText(`मोबाईल / Mobile: ${mobile}`, 220, 260);
-        if (aadhaarVal) {
-          fctx.fillText(`आधार क्र. / ID No: ${aadhaarVal}`, 220, 292);
-        }
+        // Details Box (Auto-fit)
+        fctx.strokeStyle = "#9ca3af";
+        fctx.lineWidth = 1.5;
+        fctx.strokeRect(212, 102, 460, 210);
 
-        fctx.fillStyle = "#15803d";
-        fctx.fillRect(32, 352, 792, 68);
-        fctx.fillStyle = "#ffffff";
-        fctx.font = "bold 29px sans-serif";
-        fctx.fillText(`फार्मर आयडी / Farmer ID :  ${fidNo}`, 56, 396);
-
-        fctx.fillStyle = "#4b5563";
-        fctx.font = "15px sans-serif";
-        fctx.fillText(
-          "शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस | CSC केंद्र प्रिंट प्रत",
-          32,
-          490,
+        fctx.fillStyle = "#111827";
+        drawFitText(
+          fctx,
+          `FARMER NAME : ${nameEn} (${nameMr})`,
+          226,
+          136,
+          435,
+          18,
+          true,
+        );
+        drawFitText(
+          fctx,
+          `GENDER / DOB  : ${gender}  |  ${dob}`,
+          226,
+          174,
+          435,
+          17,
+          true,
+        );
+        drawFitText(fctx, `MOBILE NUMBER : ${mobile}`, 226, 212, 435, 18, true);
+        drawFitText(
+          fctx,
+          `AADHAAR CARD  : ${aadhaarVal ? "[Aadhaar Omitted]" : "XXXX XXXX XXXX"}`,
+          226,
+          250,
+          435,
+          17,
+          true,
         );
 
+        // Right QR & Barcode Box
+        fctx.strokeStyle = "#166534";
+        fctx.strokeRect(692, 102, 134, 134);
+        fctx.fillStyle = "#111827";
+        fctx.font = "bold 13px sans-serif";
+        fctx.fillText("AGRISTACK QR", 710, 174);
+        for (let b = 0; b < 24; b++) {
+          fctx.fillRect(696 + b * 5, 252, b % 2 === 0 ? 3 : 1.5, 48);
+        }
+
+        // Farmer ID Center Pill
+        fctx.fillStyle = "#ffffff";
+        fctx.strokeStyle = "#166534";
+        fctx.lineWidth = 2.5;
+        fctx.fillRect(225, 330, 410, 96);
+        fctx.strokeRect(225, 330, 410, 96);
+        fctx.fillStyle = "#111827";
+        fctx.font = "bold 22px sans-serif";
+        fctx.textAlign = "center";
+        fctx.fillText("FARMER ID", 430, 362);
+        fctx.fillStyle = "#15803d";
+        fctx.font = "bold 27px sans-serif";
+        fctx.fillText(fidNo, 430, 405);
+        fctx.textAlign = "left";
+
+        // Bottom Green Footer Strip
+        fctx.fillStyle = "#14532d";
+        fctx.fillRect(0, 474, 856, 66);
+        fctx.fillStyle = "#ffffff";
+        fctx.font = "bold 18px sans-serif";
+        fctx.fillText(
+          "This card is only for personal use not for Govt. issue card.",
+          28,
+          514,
+        );
+        fctx.fillStyle = "#facc15";
+        fctx.font = "bold 24px sans-serif";
+        fctx.fillText("|  फार्मर आईडी", 665, 516);
+
+        // === BACK PVC CARD (856 x 540) ===
         bCanvas.width = 856;
         bCanvas.height = 540;
         const bctx = bCanvas.getContext("2d");
         bctx.fillStyle = "#ffffff";
         bctx.fillRect(0, 0, 856, 540);
+        drawPlowWatermark(bctx, 856, 540);
+
         bctx.fillStyle = "#166534";
-        bctx.fillRect(0, 0, 856, 62);
-        bctx.fillStyle = "#ffffff";
-        bctx.font = "bold 22px sans-serif";
-        bctx.fillText(
-          "संपूर्ण पत्ता व जमिनीची माहिती (Address & Land Details)",
-          28,
-          40,
-        );
-        bctx.fillStyle = "#111827";
-        bctx.font = "bold 19px sans-serif";
-        bctx.fillText(`पत्ता / Address: ${addr}`, 32, 102);
+        bctx.font = "bold 34px sans-serif";
+        bctx.fillText("AgriStack", 28, 52);
+        bctx.fillStyle = "#ea580c";
+        bctx.fillText("Card", 192, 52);
 
+        bctx.fillStyle = "#111827";
+        drawFitText(bctx, `Address: C/O ${addr}`, 28, 102, 795, 19, true);
+
+        // Land Table with Auto-Fit columns
+        const colsX = [28, 165, 305, 455, 575, 700, 828];
+        const headers = [
+          "Dist",
+          "Sub Dist",
+          "Vill",
+          "Gata.No",
+          "Survey No",
+          "Area",
+        ];
         bctx.fillStyle = "#dcfce7";
-        bctx.fillRect(32, 132, 792, 38);
-        bctx.fillStyle = "#14532d";
-        bctx.font = "bold 17px sans-serif";
-        bctx.fillText("जिल्हा", 44, 157);
-        bctx.fillText("तालुका", 175, 157);
-        bctx.fillText("गाव", 310, 157);
-        bctx.fillText("खाते नं", 500, 157);
-        bctx.fillText("गट नं", 610, 157);
-        bctx.fillText("क्षेत्र (हे.)", 720, 157);
+        bctx.fillRect(28, 128, 800, 38);
+        bctx.strokeStyle = "#166534";
+        bctx.lineWidth = 1.5;
+        bctx.strokeRect(28, 128, 800, 238);
 
-        bctx.fillStyle = "#111827";
-        bctx.font = "17px sans-serif";
-        fidLandRows.slice(0, 5).forEach((r, idx) => {
-          const y = 202 + idx * 40;
-          bctx.fillText(r.dist, 44, y);
-          bctx.fillText(r.tal, 175, y);
-          bctx.fillText(r.vill, 310, y);
-          bctx.fillText(r.khata, 500, y);
-          bctx.fillText(r.survey, 610, y);
-          bctx.fillText(r.area, 720, y);
+        bctx.fillStyle = "#14532d";
+        headers.forEach((h, i) => {
+          bctx.font = "bold 16px sans-serif";
+          bctx.fillText(h, colsX[i] + 8, 153);
         });
+
+        for (let r = 0; r < 5; r++) {
+          const rowY = 166 + r * 40;
+          bctx.beginPath();
+          bctx.moveTo(28, rowY);
+          bctx.lineTo(828, rowY);
+          bctx.stroke();
+
+          if (fidLandRows[r]) {
+            const row = fidLandRows[r];
+            const vals = [
+              row.dist,
+              row.tal,
+              row.vill,
+              row.khata,
+              row.survey,
+              row.area,
+            ];
+            bctx.fillStyle = "#111827";
+            vals.forEach((v, ci) => {
+              const colW = colsX[ci + 1] - colsX[ci] - 12;
+              drawFitText(
+                bctx,
+                String(v || "-"),
+                colsX[ci] + 8,
+                rowY + 26,
+                colW,
+                15,
+                false,
+              );
+            });
+          }
+        }
+        for (let c = 1; c < 6; c++) {
+          bctx.beginPath();
+          bctx.moveTo(colsX[c], 128);
+          bctx.lineTo(colsX[c], 366);
+          bctx.stroke();
+        }
+
+        // Bottom Green Footer Strip
+        bctx.fillStyle = "#14532d";
+        bctx.fillRect(0, 474, 856, 66);
+        bctx.fillStyle = "#ffffff";
+        bctx.font = "bold 18px sans-serif";
+        bctx.fillText(
+          "This card is only for personal use not for Govt. issue card.",
+          28,
+          514,
+        );
+        bctx.fillStyle = "#facc15";
+        bctx.font = "bold 24px sans-serif";
+        bctx.fillText("|  फार्मर आईडी", 665, 516);
       }
 
       function downloadFarmerCardPng() {
@@ -2136,7 +2453,7 @@
         ctx.drawImage(document.getElementById("fidBackCanvas"), 12, 568);
         const a = document.createElement("a");
         a.href = combined.toDataURL("image/png");
-        a.download = "AgriStack_Farmer_ID_Card.png";
+        a.download = "AgriStack_Farmer_ID_PVC_Card.png";
         a.click();
       }
 
@@ -2575,6 +2892,47 @@
         a.click();
       }
 
+      // === Local Browser Mirror Backup + Cloud Backup/Restore ===
+      function saveLocalMirror(orders, udhari) {
+        try {
+          localStorage.setItem(
+            "shiv_xerox_mirror_backup",
+            JSON.stringify({
+              saved_at: new Date().toLocaleString("en-IN"),
+              print_orders: orders,
+              customer_udhari: udhari,
+            }),
+          );
+        } catch (e) {}
+      }
+
+      function downloadLocalBrowserBackup() {
+        const raw = localStorage.getItem("shiv_xerox_mirror_backup");
+        if (!raw) return alert("ब्राउझरमध्ये अद्याप बॅकअप उपलब्ध नाही.");
+        const blob = new Blob([raw], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Shiv_Xerox_Browser_Backup_${Date.now()}.json`;
+        a.click();
+      }
+
+      async function uploadRestoreBackup() {
+        const f = document.getElementById("restoreJsonFile").files[0];
+        if (!f) return alert("कृपया .json बॅकअप फाईल निवडा!");
+        const fd = new FormData();
+        fd.append("file", f);
+        const res = await fetch(`${API_URL}/restore-json-backup`, {
+          method: "POST",
+          body: fd,
+        });
+        const data = await res.json();
+        if (data.status === "restored_successfully") {
+          alert("✅ बॅकअप डेटा यशस्वीरित्या परत भरला गेला!");
+          fetchOrders(true);
+        }
+      }
+
       // === Rates, Orders, WhatsApp, Print, Udhari, Schemes & Recycle Bin ===
       async function fetchRates() {
         try {
@@ -2635,6 +2993,13 @@
           );
           let data = await response.json();
 
+          if (data.db_mode) {
+            const b = document.getElementById("dbStatusBadge");
+            const ft = document.getElementById("dbModeFullText");
+            if (b) b.innerText = `🛡️ ${data.db_mode}`;
+            if (ft) ft.innerText = data.db_mode;
+          }
+
           const sig = JSON.stringify({
             total: data.total_income,
             cash: data.total_cash,
@@ -2655,6 +3020,9 @@
 
           allOrdersData = data.orders || [];
           allUdhariData = data.udhari || [];
+          if (allOrdersData.length > 0 || allUdhariData.length > 0) {
+            saveLocalMirror(allOrdersData, allUdhariData);
+          }
 
           if (forceRender || sig !== lastOrdersSignature) {
             lastOrdersSignature = sig;
@@ -2940,7 +3308,7 @@
           return alert("कृपया डिलीट करण्यासाठी किमान एक ऑर्डर निवडा!");
         if (
           confirm(
-            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स डिलीट करायच्या का?`,
+            `निवडलेल्या ${selectedCheckboxes.length} ऑर्डर्स रिसायकल बिनमध्ये पाठवायच्या का?`,
           )
         ) {
           for (let cb of selectedCheckboxes) {
@@ -3133,7 +3501,7 @@
         document.getElementById("billModal").classList.add("hidden");
       }
 
-      // दर १ सेकंदांनी जलद लाईव्ह ऑटो-सिंक
+      // दर १.५ सेकंदांनी जलद लाईव्ह ऑटो-सिंक
       setInterval(() => {
         if (
           !document
@@ -3142,7 +3510,7 @@
         ) {
           fetchOrders(false);
         }
-      }, 1000);
+      }, 1500);
 
       // सर्व्हर स्लीप होऊ नये म्हणून दर ४ मिनिटांनी पिंग
       setInterval(() => {
