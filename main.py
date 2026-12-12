@@ -42,7 +42,7 @@ def normalize_pg_url(raw_url: str) -> str:
     if not raw_url:
         return ""
     if raw_url.startswith("postgres://"):
-        raw_url = "postgresql://" + raw_url[len("postgres://"):]
+        raw_url = "postgresql://" + raw_url[len("postgres://") :]
     if "://" in raw_url and "@" in raw_url:
         scheme, rest = raw_url.split("://", 1)
         userinfo, hostpart = rest.rsplit("@", 1)
@@ -240,7 +240,10 @@ def init_db():
     conn.close()
 
 
-init_db()
+try:
+    init_db()
+except Exception as e:
+    print("Startup DB init warning:", e)
 
 
 @app.get("/ping")
