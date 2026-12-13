@@ -1,7 +1,7 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 import sqlite3
 import os
 import shutil
@@ -302,6 +302,13 @@ try:
     init_db()
 except Exception as e:
     print("Startup DB init warning:", e)
+
+
+@app.get("/favicon.ico")
+def serve_favicon():
+    if os.path.exists("logo.png"):
+        return FileResponse("logo.png")
+    return Response(status_code=204)
 
 
 @app.get("/ping")
