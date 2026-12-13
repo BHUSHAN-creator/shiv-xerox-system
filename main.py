@@ -6,6 +6,7 @@ import sqlite3
 import os
 import shutil
 import json
+import threading
 from datetime import datetime
 from typing import List, Optional
 import pandas as pd
@@ -14,8 +15,10 @@ from PIL import Image, ImageEnhance, ImageOps
 try:
     import psycopg2
     from psycopg2.extras import RealDictCursor
+    from psycopg2.pool import ThreadedConnectionPool
 except ImportError:
     psycopg2 = None
+    ThreadedConnectionPool = None
 
 app = FastAPI(title="शिव झेरॉक्स अँड डिजिटल मल्टी सर्व्हिस - Smart Business Kiosk")
 
@@ -55,11 +58,59 @@ def normalize_pg_url(raw_url: str) -> str:
 
 DATABASE_URL = normalize_pg_url(os.environ.get("DATABASE_URL", "").strip())
 USE_PG = bool(DATABASE_URL and psycopg2 is not None)
+PG_POOL = None
+
+
+def get_pg_pool():
+    global PG_POOL
+    if USE_PG and PG_POOL is None and ThreadedConnectionPool is not None:
+        PG_POOL = ThreadedConnectionPool(
+            minconn=1,
+            maxconn=10,
+            dsn=DATABASE_URL,
+            sslmode="require",
+            connect_timeout=10,
+        )
+    return PG_POOL
+
+
+class PooledConnection:
+    def __init__(self, conn, pool=None):
+        self._conn = conn
+        self._pool = pool
+
+    def cursor(self, *args, **kwargs):
+        return self._conn.cursor(*args, **kwargs)
+
+    def commit(self):
+        return self._conn.commit()
+
+    def rollback(self):
+        return self._conn.rollback()
+
+    def close(self):
+        if self._pool is not None:
+            try:
+                self._pool.putconn(self._conn)
+                return
+            except Exception:
+                pass
+        self._conn.close()
 
 
 def get_db():
     if USE_PG:
-        return psycopg2.connect(DATABASE_URL, sslmode="require")
+        pool = get_pg_pool()
+        if pool is not None:
+            try:
+                conn = pool.getconn()
+                if conn.closed:
+                    pool.putconn(conn, close=True)
+                    conn = pool.getconn()
+                return PooledConnection(conn, pool)
+            except Exception:
+                pass
+        return PooledConnection(psycopg2.connect(DATABASE_URL, sslmode="require"))
     conn = sqlite3.connect("shiv_xerox_smart.db")
     conn.row_factory = sqlite3.Row
     return conn
@@ -69,7 +120,7 @@ def q_sql(sql: str) -> str:
     return sql.replace("?", "%s") if USE_PG else sql
 
 
-def save_auto_backup_snapshot():
+def _backup_worker():
     try:
         conn = get_db()
         cur = conn.cursor(cursor_factory=RealDictCursor) if USE_PG else conn.cursor()
@@ -91,6 +142,13 @@ def save_auto_backup_snapshot():
             json.dump(snap, f, ensure_ascii=False, indent=2)
     except Exception as e:
         print("Backup note:", e)
+
+
+def save_auto_backup_snapshot(async_mode: bool = True):
+    if async_mode:
+        threading.Thread(target=_backup_worker, daemon=True).start()
+    else:
+        _backup_worker()
 
 
 def init_db():
@@ -275,7 +333,7 @@ def serve_logo():
 
 @app.get("/backup-json")
 def download_json_backup():
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=False)
     path = os.path.join(BACKUP_DIR, "latest_full_backup.json")
     return FileResponse(path, media_type="application/json", filename=f"Shiv_Xerox_Backup_{datetime.now().strftime('%Y%m%d')}.json")
 
@@ -322,7 +380,7 @@ async def restore_json_backup(file: UploadFile = File(...)):
         )
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "restored_successfully"}
 
 
@@ -352,7 +410,7 @@ def update_rate(service_name: str, new_rate: float):
         )
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "success"}
 
 
@@ -436,7 +494,7 @@ async def upload_order(
 
         conn.commit()
         conn.close()
-        save_auto_backup_snapshot()
+        save_auto_backup_snapshot(async_mode=True)
         return {"status": "success", "token_no": token_no}
     except Exception as e:
         print("CRITICAL ERROR:", str(e))
@@ -497,10 +555,16 @@ def download_excel_report():
     udhari_rows = [dict(r) for r in cursor.fetchall()]
     conn.close()
 
+    order_cols = ["token_no", "customer_name", "print_type", "total_pages", "amount", "paid_amount", "due_amount", "payment_mode", "status", "order_time"]
+    udhari_cols = ["customer_name", "service_desc", "total_amount", "paid_amount", "due_amount", "entry_date", "status"]
+
+    df_orders = pd.DataFrame(orders_rows, columns=order_cols)
+    df_udhari = pd.DataFrame(udhari_rows, columns=udhari_cols)
+
     file_path = os.path.join(REPORT_DIR, "Shiv_Xerox_Complete_Report.xlsx")
     with pd.ExcelWriter(file_path, engine="openpyxl") as writer:
-        pd.DataFrame(orders_rows).to_excel(writer, sheet_name="Print_Orders", index=False)
-        pd.DataFrame(udhari_rows).to_excel(writer, sheet_name="Udhari_KhataBook", index=False)
+        df_orders.to_excel(writer, sheet_name="Print_Orders", index=False)
+        df_udhari.to_excel(writer, sheet_name="Udhari_KhataBook", index=False)
     return FileResponse(
         file_path,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -520,7 +584,7 @@ def update_status(order_id: int, new_status: str):
         cursor.execute(q_sql("UPDATE print_orders SET status = ?, paid_amount = 0.0, due_amount = 0.0 WHERE id = ?"), (new_status, order_id))
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "success"}
 
 
@@ -548,7 +612,7 @@ def add_udhari(
     )
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "success"}
 
 
@@ -576,7 +640,7 @@ def edit_udhari(
     )
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "edited"}
 
 
@@ -587,7 +651,7 @@ def delete_order(order_id: int):
     cursor.execute(q_sql("UPDATE print_orders SET is_deleted = 1 WHERE id = ?"), (order_id,))
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "moved_to_recycle_bin"}
 
 
@@ -598,7 +662,7 @@ def delete_udhari(udhari_id: int):
     cursor.execute(q_sql("UPDATE customer_udhari SET is_deleted = 1 WHERE id = ?"), (udhari_id,))
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "moved_to_recycle_bin"}
 
 
@@ -624,7 +688,7 @@ def restore_item(item_type: str, item_id: int):
         cursor.execute(q_sql("UPDATE customer_udhari SET is_deleted = 0 WHERE id = ?"), (item_id,))
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "restored"}
 
 
@@ -638,7 +702,7 @@ def permanent_delete_item(item_type: str, item_id: int):
         cursor.execute(q_sql("DELETE FROM customer_udhari WHERE id = ?"), (item_id,))
     conn.commit()
     conn.close()
-    save_auto_backup_snapshot()
+    save_auto_backup_snapshot(async_mode=True)
     return {"status": "permanently_deleted"}
 
 
