@@ -2018,6 +2018,9 @@
 
         let extractedText = "";
         try {
+          if (!window.pdfjsLib) {
+            throw new Error("PDF.js लायब्ररी लोड झालेली नाही.");
+          }
           if (
             f.type === "application/pdf" ||
             f.name.toLowerCase().endsWith(".pdf")
@@ -2127,7 +2130,7 @@
               ? "✅ PDF मधील माहिती ऑटो-फिल केली आहे (आवश्यक असल्यास दुरुस्ती करा)."
               : "ℹ️ PDF स्कॅन/इमेज स्वरूपात असल्यास माहिती मॅन्युअली भरा.";
         } catch (err) {
-          statusEl.innerText = "ℹ️ PDF वाचताना अडचण आल्यास माहिती टाइप करा.";
+          statusEl.innerText = `⚠️ PDF वाचताना त्रुटी: ${err && err.message ? err.message : "स्कॅन PDF असल्यास माहिती मॅन्युअली भरा."}`;
         }
         renderFarmerCard();
       }
